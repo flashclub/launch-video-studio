@@ -31,7 +31,7 @@
 macOS 一键准备环境：
 ```bash
 brew install ffmpeg
-pip3 install numpy edge-tts
+pip3 install -r requirements.txt
 ```
 
 ### 2. 克隆与初始化
