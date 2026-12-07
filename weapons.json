@@ -28,21 +28,21 @@
       "category": "Visual & Weapon Decision Engine",
       "provider": "255-Video / 2,661-Shot Corpus (`scripts/recommend_visual_plan.py`)",
       "useFor": "Zero-context-bias scoring across 15 pure visual styles, linking single-video 640×360 HD storyboards (`assets/style-atlas/videos/*.jpg`), and enforcing `weapon_routing_plan`.",
-      "highlight": "Eliminates chat-recency style carryover and blocks inappropriate talking-heads or generic AI B-roll."
+      "highlight": "Eliminates chat-recency style carryover and prevents inappropriate synthetic assets on authentic product catalogs."
     },
     {
       "key": "f0_locked_audio_and_sidechain_mix",
       "category": "Voiceover, BGM & Broadcast Mix",
-      "provider": "Fish Audio / OpenAI / Free Edge-TTS + Suno V6 / Bundled BGM (`scripts/build_audio.py` & `scripts/render_and_mix.py`)",
+      "provider": "Fish Audio (`FISHAUDIO_API_KEY`, required) + Bundled 6 BGMs / Optional Paid Suno V6 (`scripts/build_audio.py` & `scripts/render_and_mix.py`)",
       "useFor": "DSP autocorrelation F0-pitch-locked narration, BPM-matched instrumental BGM archiving, synced tactile UI SFX, and 3.1kHz vocal-pocket sidechain ducking.",
-      "highlight": "Works out-of-the-box with zero API keys (`edge-tts` + 6 starter BGMs + 20 SFX) or Pro Fish Audio + Suno V6."
+      "highlight": "Free-tier Fish Audio multi-take F0 lock + 6 bundled studio BGM masters + 20 SFX clips (optional paid `KIE_API_KEY` for custom Suno V6)."
     },
     {
-      "key": "mulerun_video_and_greenscreen",
-      "category": "Optional AI Video & Keylight Cutout",
-      "provider": "MuleRun Multimodal Studio (`scripts/mulerun_video_studio.py` + `AlphaPresenterOverlay.tsx`)",
-      "useFor": "Borderless VP9 Alpha green-screen presenter cutouts and physical/lifestyle B-roll ONLY when explicitly permitted by `visual-match-plan.json`.",
-      "highlight": "3-frame border chroma sampling + adaptive despill + permanent local archiving in `assets/video-library/`."
+      "key": "magpie_gpt_image_pool",
+      "category": "Optional AI 2D Props & Cover Backdrops",
+      "provider": "Magpie GPT Account-Pool Gateway (`scripts/magpie_image_gen.py`)",
+      "useFor": "Native transparent RGBA PNG 3D props, conceptual pain-point icons, and cover backdrop reinforcement via `/v1/images/generations` & `/v1/images/edits` ONLY when permitted by `visual-match-plan.json`.",
+      "highlight": "Reuses your local Magpie OpenAI-compatible GPT pool (`http://127.0.0.1:3425/v1`) with weapon-gate enforcement and local archiving."
     },
     {
       "key": "five_gate_delivery_qa",

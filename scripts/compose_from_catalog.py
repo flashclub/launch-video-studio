@@ -263,27 +263,7 @@ def compile_and_render(
         vplan = json.loads(plan_path.read_text(encoding="utf-8"))
         wmods = ((vplan.get("weapon_routing_plan") or {}).get("modalities")) or {}
         shots_list = pack.get("shots", [])
-        presenter_shots = [s["id"] for s in shots_list if s.get("cutoutPresenter") or s.get("brick") == "aroll-anchor"]
-        broll_shots = [s["id"] for s in shots_list if s.get("backdropVideo")]
         livedemo_shots = [s["id"] for s in shots_list if s.get("brick") == "live-demo-stage"]
-
-        p_rule = wmods.get("mulerun_greenscreen_talking_head") or {}
-        if p_rule.get("decision") == "FORBIDDEN" and presenter_shots:
-            raise RuntimeError(
-                f"WEAPON_POLICY_VIOLATION in '{slug}': cutoutPresenter/aroll-anchor mounted on {presenter_shots}, "
-                f"but visual-match-plan.json marks mulerun_greenscreen_talking_head FORBIDDEN ({p_rule.get('reason')})"
-            )
-        if p_rule.get("max_clips") is not None and len(presenter_shots) > int(p_rule["max_clips"]):
-            raise RuntimeError(
-                f"WEAPON_QUOTA_EXCEEDED in '{slug}': {len(presenter_shots)} presenter shots > max_clips={p_rule['max_clips']}"
-            )
-
-        b_rule = wmods.get("mulerun_ai_broll_or_morph") or {}
-        if b_rule.get("decision") == "FORBIDDEN" and broll_shots:
-            raise RuntimeError(
-                f"WEAPON_POLICY_VIOLATION in '{slug}': backdropVideo mounted on {broll_shots}, "
-                f"but visual-match-plan.json marks mulerun_ai_broll_or_morph FORBIDDEN ({b_rule.get('reason')})"
-            )
 
         l_rule = wmods.get("headless_live_screen_demo") or {}
         if l_rule.get("decision") == "FORBIDDEN" and livedemo_shots:

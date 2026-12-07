@@ -53,8 +53,6 @@
         "magpie_2d_image_props"
       ],
       "forbidden": [
-        "mulerun_greenscreen_talking_head",
-        "mulerun_ai_broll_or_morph",
         "forma_blender_3d_stage"
       ]
     },
@@ -70,23 +68,11 @@
         "max_timeline_share_pct": 25,
         "reason": "Measured high live DOM interactivity (interactivityScore=44 >= 20); real speed-ramped cursor interaction provides authentic product proof."
       },
-      "mulerun_greenscreen_talking_head": {
-        "decision": "FORBIDDEN",
-        "max_clips": 0,
-        "max_timeline_share_pct": 0,
-        "reason": "VETOED by project archetype (b2b_saas_workspace, persona_score=0): 82% of top-tier tech/catalog launch films use ZERO corner talking head. On developer CLI, B2B SaaS, or visual garment/design catalogs, an AI corner host clutters primary cards/code and forces cramped caption shifts."
-      },
-      "mulerun_ai_broll_or_morph": {
-        "decision": "FORBIDDEN",
-        "allowed_submodes": [],
-        "max_clips": 0,
-        "max_timeline_share_pct": 0,
-        "reason": "VETOED for b2b_saas_workspace on warm_light canvas: pure software/API/SaaS/docs films must use real product UI & crisp programmatic motion, never synthetic AI stock footage."
-      },
       "magpie_2d_image_props": {
         "decision": "SELECTIVE",
         "max_assets": 2,
-        "reason": "Allowed ONLY for conceptual pain-point icons or cover backdrop reinforcement; NEVER generate fake product UI screenshots."
+        "reason": "Allowed ONLY for conceptual pain-point icons or cover backdrop reinforcement; NEVER generate fake product UI screenshots.",
+        "provider": "Magpie GPT Image Pool (`scripts/magpie_image_gen.py`)"
       },
       "forma_blender_3d_stage": {
         "decision": "FORBIDDEN",
@@ -127,54 +113,6 @@
           "tag_hits": 2
         }
       ],
-      "reusable_video_assets": [
-        {
-          "asset_id": null,
-          "category": "talking-head",
-          "aspect": null,
-          "alpha_file": null,
-          "raw_file": "assets/video-library/talking-head/tech-founder-presenter-1080p-851e5785.mp4",
-          "tags": [
-            "founder",
-            "talking-head",
-            "presenter",
-            "cutout",
-            "reusable",
-            "green-screen"
-          ]
-        },
-        {
-          "asset_id": null,
-          "category": "broll",
-          "aspect": null,
-          "alpha_file": null,
-          "raw_file": "assets/video-library/broll/nvzhuang-pastel-lookbook-9x16-28af7780.mp4",
-          "tags": [
-            "fashion",
-            "lookbook",
-            "runway",
-            "9x16",
-            "pastel",
-            "nvzhuang"
-          ]
-        },
-        {
-          "asset_id": null,
-          "category": "talking-head",
-          "aspect": null,
-          "alpha_file": null,
-          "raw_file": "assets/video-library/talking-head/nvzhuang-fashion-host-1080p-f5b1ea8d.mp4",
-          "tags": [
-            "fashion",
-            "stylist",
-            "female-host",
-            "talking-head",
-            "cutout",
-            "nvzhuang",
-            "green-screen"
-          ]
-        }
-      ],
       "reusable_sfx_files": [
         "el_brand_chime.mp3",
         "el_cert_lock_v2.mp3",
@@ -188,7 +126,8 @@
         "el_whip_whoosh.mp3",
         "elevenlabs-glass-whoosh-lock.mp3",
         "evolink_crystalline_resolve.mp3"
-      ]
+      ],
+      "reusable_magpie_images": []
     }
   },
   "recommended_visual_styles": [
@@ -388,7 +327,7 @@
       "beat": 3,
       "role": "live_product_proof",
       "recommended_module": "live-demo-stage",
-      "why": "Real speed-ramped headless interaction capture (NO corner talking head — keep UI unobstructed)."
+      "why": "Real speed-ramped headless interaction capture keeping product UI unobstructed."
     },
     {
       "beat": 4,

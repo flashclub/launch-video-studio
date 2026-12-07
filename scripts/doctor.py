@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Environment & Readiness Doctor for Launch Video Studio (`pnpm run doctor`).
+Environment & Readiness Doctor for Launch Video Studio (`python3 scripts/doctor.py`).
 
 Verifies:
-  1. Node.js, pnpm, Python 3, NumPy
+  1. Node.js, Python 3, NumPy, Pillow
   2. FFmpeg & FFprobe (`sidechaincompress` filter + `aac_at` / `aac` encoder)
   3. Isolated `chrome-headless-shell` (`npx remotion browser ensure`)
   4. 255-Video Pure-Style Atlas + 6 Starter BGM Masters + 20 UI SFX Clips
-  5. Voiceover & Multimodal API Readiness (Zero-Key Free `edge-tts` vs Pro `.env` keys)
+  5. Required Fish Audio TTS (`FISHAUDIO_API_KEY`), Optional Paid Suno V6 (`KIE_API_KEY`),
+     and Optional Magpie GPT Image Pool (`MAGPIE_BASE_URL` / `MAGPIE_IMAGE_MODEL`)
 """
 from __future__ import annotations
 
@@ -61,7 +62,7 @@ def main() -> None:
     errors: list[str] = []
     warnings: list[str] = []
 
-    # 1. Node & Python & NumPy
+    # 1. Node, Remotion & Python
     node_bin = shutil.which("node")
     if node_bin:
         nv = subprocess.check_output([node_bin, "-v"], text=True).strip()
@@ -69,12 +70,24 @@ def main() -> None:
     else:
         errors.append("Node.js (>=20) not found in PATH.")
 
+    remotion_bin = STUDIO_ROOT / "node_modules" / ".bin" / ("remotion.cmd" if platform.system() == "Windows" else "remotion")
+    if remotion_bin.exists():
+        print(f"  [OK] Remotion CLI     : installed ({remotion_bin.relative_to(STUDIO_ROOT)})")
+    else:
+        errors.append("Remotion dependencies not installed. Run `./setup.sh` (or `npm install`).")
+
     print(f"  [OK] Python           : {platform.python_version()} ({sys.executable})")
     try:
         import numpy as np  # noqa: F401
         print(f"  [OK] NumPy            : {np.__version__}")
     except ImportError:
-        errors.append("Python `numpy` missing. Install with: pip3 install numpy edge-tts")
+        errors.append("Python `numpy` missing. Run `./setup.sh` or `pip3 install -r requirements.txt`.")
+
+    try:
+        import PIL  # noqa: F401
+        print(f"  [OK] Pillow           : {PIL.__version__}")
+    except ImportError:
+        warnings.append("Python `Pillow` not installed (optional for image dimension probing). Run `pip3 install -r requirements.txt`.")
 
     # 2. FFmpeg & FFprobe
     ffmpeg_bin = os.environ.get("FFMPEG_BIN") or shutil.which("ffmpeg")
@@ -88,15 +101,15 @@ def main() -> None:
         if not has_sc:
             errors.append("FFmpeg is missing `sidechaincompress` filter.")
     else:
-        errors.append("`ffmpeg` / `ffprobe` not found in PATH. Install via `brew install ffmpeg` or `apt install ffmpeg`.")
+        errors.append("`ffmpeg` / `ffprobe` not found in PATH. Run `./setup.sh` or `brew install ffmpeg`.")
 
     # 3. Isolated Headless Browser
     hs = find_headless_shell()
     if hs:
         print(f"  [OK] Isolated Browser : {hs}")
     else:
-        warnings.append("Isolated `chrome-headless-shell` not downloaded yet. Run: npx remotion browser ensure")
-        print("  [!!] Isolated Browser : MISSING (run `pnpm run setup` or `npx remotion browser ensure`)")
+        errors.append("Isolated `chrome-headless-shell` missing. Run `./setup.sh` or `npx remotion browser ensure`.")
+        print("  [!!] Isolated Browser : MISSING (run `./setup.sh`)")
 
     # 4. Bundled Corpus & Audio Libraries
     atlas_jpgs = list((STUDIO_ROOT / "assets" / "style-atlas" / "videos").glob("*.jpg"))
@@ -109,34 +122,30 @@ def main() -> None:
         errors.append(f"Style Atlas incomplete ({len(atlas_jpgs)} storyboards).")
     print(f"  [OK] Starter Audio    : {len(bgms)} full-length BGM masters + {len(sfxs)} tactile UI SFX clips")
 
-    # 5. TTS & Optional Pro API Keys
+    # 5. API Keys & Magpie GPT Image Pool Config
     env = load_env()
     has_fish = bool(env.get("FISHAUDIO_API_KEY") or env.get("FISH_AUDIO_API_KEY"))
-    has_openai = bool(env.get("OPENAI_API_KEY"))
-    has_edge = bool(shutil.which("edge-tts")) or (subprocess.run([sys.executable, "-c", "import edge_tts"], capture_output=True).returncode == 0)
-    has_say = platform.system() == "Darwin" and bool(shutil.which("say"))
     has_kie = bool(env.get("KIE_API_KEY"))
-    has_mulerun = bool(env.get("MULERUN_API_KEY"))
+    magpie_url = (env.get("MAGPIE_BASE_URL") or "http://127.0.0.1:3425/v1").strip()
+    magpie_model = (env.get("MAGPIE_IMAGE_MODEL") or "gptfree-pool/gpt-image-2.6").strip()
+    magpie_key_set = bool(env.get("MAGPIE_API_KEY"))
 
     if has_fish:
-        tts_status = "Pro Studio Fish Audio (Multi-take DSP F0 Pitch-Locked)"
-    elif has_openai:
-        tts_status = "OpenAI TTS (`tts-1-hd`)"
-    elif has_edge:
-        tts_status = "Zero-Key Free Neural TTS (`edge-tts`)"
-    elif has_say:
-        tts_status = "Offline macOS `say` (tip: `pip3 install edge-tts` for much better free neural voices)"
-        warnings.append("Install free neural TTS for better zero-key voiceover: pip3 install edge-tts")
+        print("  [OK] Voiceover (Fish) : Configured (`FISHAUDIO_API_KEY`, Multi-take DSP F0 Pitch-Locked)")
     else:
-        tts_status = "NONE"
-        errors.append("No TTS engine available. Run `pip3 install edge-tts` or configure `FISHAUDIO_API_KEY` in `.env`.")
+        print("  [!!] Voiceover (Fish) : MISSING (`FISHAUDIO_API_KEY` is REQUIRED — free at https://fish.audio/zh-CN/app/api-keys/)")
+        errors.append("Missing required `FISHAUDIO_API_KEY` in `.env`. Run `./setup.sh` to configure it.")
 
-    bgm_status = "Custom Suno V6 (`KIE_API_KEY`) + 6 Bundled Masters" if has_kie else "6 Bundled Studio Masters (set `KIE_API_KEY` in `.env` for custom Suno V6 generation)"
-    mulerun_status = "Enabled (`MULERUN_API_KEY`, gated by visual-match-plan.json)" if has_mulerun else "Optional / Not set (not needed for 85%+ software/GitHub/SaaS videos)"
+    bgm_status = (
+        "Custom Suno V6 (`KIE_API_KEY`) + 6 Bundled Masters"
+        if has_kie
+        else "6 Bundled Studio Masters (optional paid `KIE_API_KEY` not set)"
+    )
+    magpie_auth = "key set" if magpie_key_set else "local no-key"
+    magpie_status = f"Optional ({magpie_url}, model={magpie_model}, {magpie_auth}; test with `python3 scripts/magpie_image_gen.py --check`)"
 
-    print(f"  [OK] Voiceover Mode   : {tts_status}")
     print(f"  [OK] BGM Mode         : {bgm_status}")
-    print(f"  [OK] AI Video Arsenal : {mulerun_status}")
+    print(f"  [OK] Image Gen (Pool) : {magpie_status}")
     print("=" * 72)
 
     for w in warnings:

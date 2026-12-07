@@ -19,7 +19,7 @@ From the user's message, resolve:
 - **Language**: `zh` (`中文`) or `en` (`English`).
 - **Project Slug**: `<brand>-<lang>-<9x16|16x9>` (e.g. `handraw-style-zh-9x16`, `acme-ai-en-16x9`).
 
-If running in a fresh clone for the first time, run `python3 scripts/doctor.py` (`pnpm run doctor`) to confirm FFmpeg, isolated `chrome-headless-shell`, and TTS readiness.
+If running in a fresh clone for the first time, run `./setup.sh` (or `python3 scripts/doctor.py`) to confirm FFmpeg, Remotion, isolated `chrome-headless-shell`, and required `FISHAUDIO_API_KEY` readiness.
 
 ---
 
@@ -77,8 +77,9 @@ python3 scripts/recommend_visual_plan.py \
          --out public/<slug>/live-demo.mp4
        ```
      - Extract 1 check frame from `public/<slug>/live-demo.mp4` and inspect via `read_file` to verify clean Chinese/English UI rendering.
-   - **`mulerun_greenscreen_talking_head` & `mulerun_ai_broll_or_morph`**:
-     - When `FORBIDDEN` (default for developer tools, CLI/APIs, B2B SaaS, and visual catalogs), **DO NOT** call `mulerun_video_studio.py` or mount `AlphaPresenterOverlay`. `qa_video.py` will fail the build with `WEAPON_POLICY_VIOLATION`.
+   - **`magpie_2d_image_props`**:
+     - When `FORBIDDEN` (sites/repos that already provide abundant authentic visuals), **DO NOT** call `scripts/magpie_image_gen.py`. `qa_video.py` will fail the build with `WEAPON_POLICY_VIOLATION`.
+     - When `SELECTIVE` (up to `max_assets: 2`), you may generate transparent RGBA 3D props, conceptual pain-point icons, or cover backdrops via `python3 scripts/magpie_image_gen.py --project <slug> --name <asset> --prompt "..." --background transparent` (see `prompts/magpie-image-guide.md`). Never generate fake product UI screenshots.
 
 ---
 
@@ -149,7 +150,7 @@ Create `remotion/projects/<slug>/tokens.ts` (frame-locked 1:1 to `audio-manifest
 
 1. **Typecheck & Render + Sidechain Mix + Automated 5-Gate QA**:
    ```bash
-   pnpm run typecheck && \
+   npx tsc -p tsconfig.remotion.json --noEmit && \
    python3 scripts/render_and_mix.py \
      --project <slug> \
      --comp <MainCompId> \
@@ -166,6 +167,5 @@ Create `remotion/projects/<slug>/tokens.ts` (frame-locked 1:1 to `audio-manifest
      - Cursor click misalignment or unresponsive UI state
      - Excessive empty whitespace inside cards or overlapping elements
    - If ANY visual defect is spotted, fix the TSX/SVG and re-run `python3 scripts/render_and_mix.py` (`Pass-2` polish) + re-verify the affected frames!
-3. **Final Build Check & Delivery**:
-   - Run `pnpm run build` to ensure the Next.js Studio showcase compiles cleanly.
-   - Deliver clickable `file://` links to `out/<slug>.mp4`, `out/<slug>-cover.png`, `projects/<slug>/qa/<slug>-1fps.png`, and `projects/<slug>/visual-match-plan.json`.
+3. **Final Delivery**:
+   - Deliver clickable `file://` links to `out/<slug>.mp4`, `out/<slug>-cover.png`, `projects/<slug>/qa/<slug>-1fps.png`, and `projects/<slug>/visual-match-plan.json`. (Run `pnpm run build` only if you also modified the optional Next.js showcase under `src/`.)

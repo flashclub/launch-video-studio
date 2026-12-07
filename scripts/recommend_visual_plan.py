@@ -10,8 +10,8 @@ Hard Engineering Guardrails:
   2. BILINGUAL (EN + ZH) WORD-BOUNDARY DOM PHYSICS: Eliminates naive substring collisions
      (e.g. `"cost"` never false-matches `"COSTUME-DB-01"`) and reads full H1/H2/CTA/interactivity/scroll telemetry.
   3. HARD ENFORCEMENT CONTRACT: Outputs `weapon_routing_plan` consumed directly by
-     `mulerun_video_studio.py`, `compose_from_catalog.py`, and `qa_video.py` to block `FORBIDDEN`
-     weapons (such as slapping a corner talking-head presenter onto a developer CLI or visual garment catalog).
+     `magpie_image_gen.py`, `compose_from_catalog.py`, and `qa_video.py` to block `FORBIDDEN`
+     weapons (such as injecting synthetic AI props onto visual catalogs that already ship real art).
   4. DIRECT HD PER-VIDEO STORYBOARD LINKING: Links every matched reference video from the 255-video corpus
      to its dedicated full-shot `640x360`-per-frame HD storyboard (`assets/style-atlas/videos/<video_uid>.jpg`).
 
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS_PATH = ROOT / "catalog-data" / "corpus-255-visual-audit.json"
 ATOMIC_PATH = ROOT / "catalog-data" / "atomic-shot-index.json"
 BGM_MANIFEST_PATH = ROOT / "assets" / "bgm-library" / "manifest.json"
-VIDEO_MANIFEST_PATH = ROOT / "assets" / "video-library" / "manifest.json"
+IMAGE_MANIFEST_PATH = ROOT / "assets" / "image-library" / "manifest.json"
 SFX_DIR = ROOT / "assets" / "sfx-library"
 
 
@@ -379,19 +379,18 @@ def search_local_library_candidates(physics: dict[str, Any]) -> dict[str, list[d
         except Exception:
             pass
 
-    video_matches: list[dict[str, Any]] = []
-    if VIDEO_MANIFEST_PATH.exists():
+    image_matches: list[dict[str, Any]] = []
+    if IMAGE_MANIFEST_PATH.exists():
         try:
-            vdata = json.loads(VIDEO_MANIFEST_PATH.read_text(encoding="utf-8"))
-            assets = vdata.get("assets") or []
+            idata = json.loads(IMAGE_MANIFEST_PATH.read_text(encoding="utf-8"))
+            assets = idata.get("assets") or []
             for a in assets:
-                video_matches.append({
-                    "asset_id": a.get("asset_id"),
-                    "category": a.get("category"),
-                    "aspect": a.get("aspect"),
-                    "alpha_file": a.get("alpha_file"),
-                    "raw_file": a.get("raw_file"),
-                    "tags": a.get("tags", []),
+                image_matches.append({
+                    "project": a.get("project"),
+                    "path": a.get("path"),
+                    "model": a.get("model"),
+                    "dimensions": a.get("dimensions"),
+                    "background": a.get("background"),
                 })
         except Exception:
             pass
@@ -399,7 +398,7 @@ def search_local_library_candidates(physics: dict[str, Any]) -> dict[str, list[d
     sfx_files = sorted([p.name for p in SFX_DIR.glob("*.mp3")])[:12] if SFX_DIR.exists() else []
     return {
         "reusable_bgm_candidates": bgm_matches[:4],
-        "reusable_video_assets": video_matches[:6],
+        "reusable_magpie_images": image_matches[:6],
         "reusable_sfx_files": sfx_files,
     }
 
@@ -409,7 +408,6 @@ def decide_weapon_arsenal(
     top_style_ids: list[str],
     aspect: str,
     lang: str,
-    brief_allow_presenter: bool = False,
     brief_mute_vo: bool = False,
 ) -> dict[str, Any]:
     """
@@ -453,75 +451,23 @@ def decide_weapon_arsenal(
             "reason": f"Low interactivity (interactivityScore={inter} < 6): static prose/pricing/docs page. Lazy scroll-recording is FORBIDDEN — redraw structured facts via native AE bricks.",
         }
 
-    # 3. MuleRun Green-Screen Talking-Head Presenter (.alpha.webm)
-    # DEFAULT = FORBIDDEN unless product is intrinsically human-avatar/coach/creator OR explicit brief flag!
-    if brief_allow_presenter or arch == "ai_avatar_or_creator_social" or persona_score >= 2:
-        presenter_decision = {
-            "decision": "SELECTIVE",
-            "max_clips": 2,
-            "max_timeline_share_pct": 24,
-            "reason": (
-                "Explicitly enabled by client brief (--brief-allow-presenter)."
-                if brief_allow_presenter
-                else f"Product intrinsically centers a human/avatar/coach persona (archetype={arch}, persona_score={persona_score}). Cap at <=2 short hook/CTA appearances."
-            ),
-        }
-    else:
-        presenter_decision = {
-            "decision": "FORBIDDEN",
-            "max_clips": 0,
-            "max_timeline_share_pct": 0,
-            "reason": (
-                f"VETOED by project archetype ({arch}, persona_score={persona_score}): "
-                "82% of top-tier tech/catalog launch films use ZERO corner talking head. "
-                "On developer CLI, B2B SaaS, or visual garment/design catalogs, an AI corner host clutters primary cards/code and forces cramped caption shifts."
-            ),
-        }
-
-    # 4. MuleRun AI Live-Action B-Roll / Keyframe Morph / Black-Screen VFX
-    if arch == "physical_hardware_or_lifestyle" or (arch == "visual_catalog_or_creative_tool" and has_wearable):
-        broll_decision = {
-            "decision": "SELECTIVE",
-            "allowed_submodes": ["subject_motion_broll", "keyframe_morph"],
-            "max_clips": 1,
-            "max_timeline_share_pct": 14,
-            "reason": (
-                f"Product involves physical/wearable/experiential subject ({arch}, wearable_or_physical=True) "
-                "where official repo assets are static stills: at most 1 short (<=5s, <=14% timeline) garment/subject-matched motion clip is allowed. Generic stock B-roll is FORBIDDEN."
-            ),
-        }
-    elif pol in ("dark", "obsidian_dark") and ("neon-frosted-glass" in top_style_ids[:2] or "ultraviolet-hype-glow" in top_style_ids[:2]):
-        broll_decision = {
-            "decision": "SELECTIVE",
-            "allowed_submodes": ["black_screen_vfx_only"],
-            "max_clips": 1,
-            "max_timeline_share_pct": 15,
-            "reason": "Pure software on dark optical stage: live-action stock B-roll is FORBIDDEN, but 1 subtle black-background particle/light-streak VFX layer (blendMode='screen', opacity<=0.45) is optional.",
-        }
-    else:
-        broll_decision = {
-            "decision": "FORBIDDEN",
-            "allowed_submodes": [],
-            "max_clips": 0,
-            "max_timeline_share_pct": 0,
-            "reason": f"VETOED for {arch} on {pol} canvas: pure software/API/SaaS/docs films must use real product UI & crisp programmatic motion, never synthetic AI stock footage.",
-        }
-
-    # 5. Magpie 2D Image Generation Props
+    # 3. Magpie GPT Account-Pool 2D Image Props (`scripts/magpie_image_gen.py`)
     if inter >= 80 or (arch == "visual_catalog_or_creative_tool" and physics["max_scroll_height_px"] >= 10000):
         image_gen_decision = {
             "decision": "FORBIDDEN",
             "max_assets": 0,
+            "provider": "Magpie GPT Image Pool (`scripts/magpie_image_gen.py`)",
             "reason": f"Target site/repo already provides abundant authentic visual cards (interactivityScore={inter}, scrollHeight={physics['max_scroll_height_px']}px). Never dilute real catalog/UI imagery with synthetic AI 2D props.",
         }
     else:
         image_gen_decision = {
             "decision": "SELECTIVE",
             "max_assets": 2,
-            "reason": "Allowed ONLY for conceptual pain-point icons or cover backdrop reinforcement; NEVER generate fake product UI screenshots.",
+            "provider": "Magpie GPT Image Pool (`scripts/magpie_image_gen.py`)",
+            "reason": "Allowed ONLY for conceptual pain-point icons, transparent RGBA 3D props, or cover backdrop reinforcement via Magpie GPT pool; NEVER generate fake product UI screenshots.",
         }
 
-    # 6. Forma / Blender 3D Stage
+    # 4. Forma / Blender 3D Stage
     if any(s in top_style_ids[:2] for s in ("isometric-spatial-diorama", "obsidian-specular-matte")) and (
         physics["has_hub_routing_story"] or arch == "physical_hardware_or_lifestyle"
     ):
@@ -537,7 +483,7 @@ def decide_weapon_arsenal(
             "reason": f"2D/editorial/catalog product ({arch}) on {pol} canvas is sharper and cleaner with native Remotion Stage3D planes & SVG vector depth.",
         }
 
-    # 7. Audio Stack (Voiceover TTS + Suno BGM + SFX Foley)
+    # 5. Audio Stack (Fish Audio F0-Locked Voiceover + Bundled/Suno BGM + SFX Foley)
     if brief_mute_vo:
         audio_mode = "kinetic_bgm_plus_sfx_only"
         voice_profile = "none"
@@ -552,14 +498,12 @@ def decide_weapon_arsenal(
         "decision": "REQUIRED",
         "audio_mode": audio_mode,
         "recommended_voice_profile": voice_profile,
-        "library_first_rule": "Search local_library_candidates FIRST; only call kie.ai Suno V6 or ElevenLabs SFX if no archived master matches BPM & mood.",
+        "library_first_rule": "Use Fish Audio (`FISHAUDIO_API_KEY`) for F0-locked narration; match local 6-track BGM library FIRST, calling optional paid kie.ai Suno V6 only if `KIE_API_KEY` is configured.",
     }
 
     modalities = {
         "programmatic_remotion_motion": remotion_decision,
         "headless_live_screen_demo": live_demo_decision,
-        "mulerun_greenscreen_talking_head": presenter_decision,
-        "mulerun_ai_broll_or_morph": broll_decision,
         "magpie_2d_image_props": image_gen_decision,
         "forma_blender_3d_stage": blender_decision,
         "audio_vo_bgm_sfx": audio_decision,
@@ -622,7 +566,6 @@ def match_corpus_reference_videos(physics: dict[str, Any], top_style_ids: list[s
 
 def recommend_shot_modules(physics: dict[str, Any], weapon_plan: dict[str, Any], aspect: str, lang: str) -> list[dict[str, Any]]:
     live_allowed = weapon_plan["modalities"]["headless_live_screen_demo"]["decision"] in ("REQUIRED", "SELECTIVE")
-    presenter_allowed = weapon_plan["modalities"]["mulerun_greenscreen_talking_head"]["decision"] != "FORBIDDEN"
 
     plan: list[dict[str, Any]] = [
         {
@@ -656,12 +599,11 @@ def recommend_shot_modules(physics: dict[str, Any], weapon_plan: dict[str, Any],
         })
 
     if live_allowed:
-        note = " paired with optional borderless cutoutPresenter" if presenter_allowed else " (NO corner talking head — keep UI unobstructed)"
         plan.append({
             "beat": len(plan) + 1,
             "role": "live_product_proof",
             "recommended_module": "live-demo-stage",
-            "why": f"Real speed-ramped headless interaction capture{note}.",
+            "why": "Real speed-ramped headless interaction capture keeping product UI unobstructed.",
         })
 
     if not physics["is_devtool_or_infra"]:
@@ -709,7 +651,6 @@ def main() -> None:
     parser.add_argument("--site-intel", type=Path, required=True, help="Path to site-intelligence.json")
     parser.add_argument("--aspect", default="16:9", choices=["16:9", "9:16", "1:1"])
     parser.add_argument("--lang", default="en", choices=["en", "zh"])
-    parser.add_argument("--brief-allow-presenter", action="store_true", help="Explicit client brief override allowing talking-head host")
     parser.add_argument("--brief-mute-vo", action="store_true", help="Explicit client brief override for BGM+kinetic-type only")
     parser.add_argument("--out", type=Path, required=True, help="Output visual-match-plan.json")
     args = parser.parse_args()
@@ -723,7 +664,6 @@ def main() -> None:
         top_style_ids,
         args.aspect,
         args.lang,
-        brief_allow_presenter=args.brief_allow_presenter,
         brief_mute_vo=args.brief_mute_vo,
     )
     matched_videos = match_corpus_reference_videos(physics, top_style_ids)

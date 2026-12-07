@@ -149,10 +149,9 @@ python3 scripts/recommend_visual_plan.py \
 该脚本完全脱离会话上下文，仅读取目标站 `site-intelligence.json`（实测 CSS 相对亮度、中英双语词边界信号、`interactivityScore`、页面滚动深度、代码块与价格信号）及本地资产库清单，一次性输出三大硬约束：
 1. **15 套纯视觉与动效风格打分与禁用表**（零工作室分桶！自动对与目标站亮暗极性冲突的风格判低分拉黑）。
 2. **项目级武器与模态路由表（`weapon_routing_plan`：`REQUIRED` | `SELECTIVE` | `FORBIDDEN`）**：
-   - `mulerun_greenscreen_talking_head` **默认 `FORBIDDEN`**（255 部标杆片中 82%+ 无角落真人主讲；仅当产品本身是数字人/口语教练/出镜创作者工具，或客户显式传 `--brief-allow-presenter` 时才放行 `SELECTIVE`）；
-   - `mulerun_ai_broll_or_morph` 对纯软件 / CLI / B2B SaaS / 金融安全站一律 **`FORBIDDEN`**，仅对实体硬件/穿搭试穿/线下场馆放行最多 1 段 `<=14%` 时长的主题动态镜头；
+   - `magpie_2d_image_props`：通过 `scripts/magpie_image_gen.py` 调用本地 Magpie GPT 号池生图；高密度真实图库/画廊站默认 `FORBIDDEN`，其余项目按 `SELECTIVE`（上限 `<= 2` 张）仅用于概念图标、透明底 RGBA 道具或封面氛围补强，严禁生成伪造产品 UI；
    - `headless_live_screen_demo` 按 `interactivityScore` 自动判定（`>=20` `REQUIRED`，`6..19` `SELECTIVE`，`<6` 静态文案站 `FORBIDDEN` 严禁滚屏糊弄）；
-   - **三道代码级强拦截**：`mulerun_video_studio.py`、`compose_from_catalog.py`、`qa_video.py` 均会自动读取 `projects/<slug>/visual-match-plan.json`，一旦挂载 `FORBIDDEN` 武器直接报错阻断！
+   - **三道代码级强拦截**：`magpie_image_gen.py`、`compose_from_catalog.py`、`qa_video.py` 均会自动读取 `projects/<slug>/visual-match-plan.json`，一旦挂载 `FORBIDDEN` 武器直接报错阻断！
 3. **255 部全量高清单视频分镜表直链（`assets/style-atlas/videos/v001_*.jpg .. v255_*.jpg`）**：
    - 每部参考视频独占 1 张 `2584px` 宽高清分镜表（**每视频 12–32 帧全镜头抽帧，单帧真 `640×360` 高清分辨率**，绝不用 24 合 1 缩略邮票图）；
    - 动工写镜头前，**必须用 `read_file` 亲眼查看 `mandatory_hd_reference_inspection.top_2_hd_storyboards` 中的 2 张单视频高清分镜表**，对齐字号层级、留白比例与转场节奏。

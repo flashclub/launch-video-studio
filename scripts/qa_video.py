@@ -391,37 +391,20 @@ def check_weapon_plan_compliance(mp4_path: Path, explicit_plan: Optional[Path] =
 
     violations: List[str] = []
 
-    p_rule = mods.get("mulerun_greenscreen_talking_head") or {}
-    uses_presenter = (
-        ("AlphaPresenterOverlay" in tsx_blob or ".alpha.webm" in tsx_blob)
-        or any(s.get("cutoutPresenter") or s.get("brick") == "aroll-anchor" for s in pack_shots)
-    )
-    if p_rule.get("decision") == "FORBIDDEN" and uses_presenter:
-        violations.append(
-            f"WEAPON_POLICY_VIOLATION: Mounted green-screen talking-head presenter, "
-            f"which is FORBIDDEN by {plan_path.name} ({p_rule.get('reason')})"
-        )
-
-    b_rule = mods.get("mulerun_ai_broll_or_morph") or {}
-    broll_refs = set()
-    for line in tsx_blob.splitlines():
-        if "video-assets/" in line and ".mp4" in line:
-            broll_refs.add(line.strip())
-    for s in pack_shots:
-        if s.get("backdropVideo"):
-            broll_refs.add(str(s["backdropVideo"]))
-    if b_rule.get("decision") == "FORBIDDEN" and len(broll_refs) > 0:
-        violations.append(
-            f"WEAPON_POLICY_VIOLATION: Mounted AI B-roll video ({len(broll_refs)} refs), "
-            f"which is FORBIDDEN by {plan_path.name} ({b_rule.get('reason')})"
-        )
-
     l_rule = mods.get("headless_live_screen_demo") or {}
     uses_live_demo = ("live-demo.mp4" in tsx_blob) or any(s.get("brick") == "live-demo-stage" for s in pack_shots)
     if l_rule.get("decision") == "FORBIDDEN" and uses_live_demo:
         violations.append(
             f"WEAPON_POLICY_VIOLATION: Mounted headless live-demo recording on low-interactivity static site "
             f"({l_rule.get('reason')})"
+        )
+
+    img_rule = mods.get("magpie_2d_image_props") or {}
+    uses_magpie_img = (f"{slug}/magpie/" in tsx_blob) or ("/magpie/" in tsx_blob)
+    if img_rule.get("decision") == "FORBIDDEN" and uses_magpie_img:
+        violations.append(
+            f"WEAPON_POLICY_VIOLATION: Mounted Magpie AI 2D image props when FORBIDDEN by {plan_path.name} "
+            f"({img_rule.get('reason')})"
         )
 
     return {

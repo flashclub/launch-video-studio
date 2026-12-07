@@ -1,135 +1,214 @@
-# Launch Video Studio 🎬
+<div align="center">
 
-> **Antigravity 原生开源产品宣传片生产引擎** —— 克隆仓库后在 **Google Antigravity** 中打开，直接发一个 **GitHub 仓库链接 / 官网链接 / 本地应用地址** 并说一句方向（如 `竖版 中文` 或 `16:9 英文`），即可自动完成源码与光学采集、255 部纯视觉标杆匹配、F0 锁频配音、Remotion 帧级交互编排、侧链闪避混音与五重 QA 验收，确定性产出 `1080p` 成片与封面。
+# 🎬 Launch Video Studio
+
+**丢给 AI 一个网址或 GitHub 链接，几分钟自动产出 1080p 产品宣传片 + 封面图**
+
+<p>
+  <a href="#-快速启动"><img src="https://img.shields.io/badge/Antigravity-Native-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Antigravity Native" /></a>
+  <a href="#-为什么用-launch-video-studio"><img src="https://img.shields.io/badge/Remotion-4.0-0B84F3?style=for-the-badge&logo=react&logoColor=white" alt="Remotion 4" /></a>
+  <a href="#-怎么让-ai-帮你生片"><img src="https://img.shields.io/badge/Format-9%3A16%20%7C%2016%3A9%201080p-111827?style=for-the-badge" alt="1080p Vertical & Horizontal" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="MIT License" /></a>
+</p>
+
+<p>
+  <a href="#-为什么用-launch-video-studio">✨ 核心能力</a> ·
+  <a href="#-快速启动">🚀 快速启动</a> ·
+  <a href="#-密钥与配置说明">🔑 密钥说明</a> ·
+  <a href="#-怎么让-ai-帮你生片">🎬 一句话生片</a> ·
+  <a href="#-可选3-分钟搭一个-gpt-生图号池">🎨 免费生图号池</a> ·
+  <a href="#-开发者与进阶用法">🛠️ 进阶命令</a>
+</p>
+
+<br />
+
+<img src="./docs/images/hero-infographic.jpg" alt="Launch Video Studio — 发一个链接，自动生成 1080p 产品宣传片" width="920" />
+
+</div>
 
 ---
 
-## ✨ 为什么做出来的视频不像“套壳模板”？
+## 💡 为什么用 Launch Video Studio？
 
-1. **零上下文惯性 + 255 部高清单视频分镜图谱（`assets/style-atlas/`）**
-   - 每次接新链接时完全脱离聊天历史，由 `scripts/capture_site.mjs`（内置隔离无头浏览器，绝不触碰个人 Chrome）实测目标页面背景相对亮度、主色饱和度、代码块与交互评分；
-   - 由 `scripts/recommend_visual_plan.py` 在 **15 大纯视觉与动效风格** × **255 部单视频独立高清分镜表（共 7,218 帧 `640×360` 实测镜头）** 中客观打分匹配，并强制 Agent 动工前目检 Top-2 高清参考分镜表。
-2. **源码级真实资产提取（拒绝假 Logo 与编造数据）**
-   - 面对 GitHub 仓库会自动浅克隆提取真实官方 SVG 图标、真实样张/数据集甚至直接将核心算法（如 Swift 骨骼动捕与编舞逻辑）1:1 移植进 Remotion 舞台；若仓库内置离线 HTML 画廊，则自动本地起服务做无头真机交互变速录屏（`scripts/record_live_demo.mjs`）。
-3. **项目级确定性武器门禁（`REQUIRED` / `SELECTIVE` / `FORBIDDEN`）**
-   - 由目标产品形态自动决定该启用哪些武器（例如开发者 CLI / 提示词图鉴默认 `FORBIDDEN` 角落真人口播与泛化 AI 视频素材，高交互页面 `REQUIRED` 真机无头录屏），并由 `scripts/qa_video.py` 做代码级拦截。
-4. **同帧级光标点击联动 + F0 基频锁死旁白 + 广播级侧链混音**
-   - `MultiStopCursor` 与 UI 卡片共享同一摄像机变换坐标系，点击瞬间零帧延迟切换页面状态且同步触发触感音效；
-   - `scripts/build_audio.py` 内置 `16kHz` 自相关基频（F0）一致性门禁，彻底杜绝神经 TTS 中途破音或变调；
-   - `scripts/render_and_mix.py` 自动执行 `3.1kHz` 人声避让 EQ + `sidechaincompress` 动态压限 + 全平台快启兼容封装（macOS 自动启用 `aac_at` 2-byte AAC-LC，完美兼容微信 / Telegram Web / Safari / iOS）。
+| 能力 | 传统剪辑 / 模板工具 | Launch Video Studio |
+| --- | --- | --- |
+| **素材来源** | 手动截屏、抠 Logo、挨个贴文案 | 自动读取你的官网页面或 GitHub 源码，提取真实图标、界面与数据 |
+| **视觉风格** | 套固定 PPT 模板，换个项目长得一样 | 内置 **255 支**商业参考图谱，按产品真实配色与气质自动定调 |
+| **交互与节奏** | 干瘪的图片淡入淡出 | 真实录制网页交互，支持光标点击与界面状态同帧切换 |
+| **声音与成片** | 自己找配音、踩点剪配乐、调音量 | 自动生成自然中英旁白、自动配乐避让人声、自带 **6 首配乐 + 20 组音效** |
+| **交付质检** | 肉眼翻看，发朋友圈才发现黑屏/静音 | 出片前自动检测停顿帧、音画同步与微信/手机兼容封装 |
 
 ---
 
-## 🚀 3 分钟快速上手（支持零 API Key 免费开箱即用！）
+## 🚀 快速启动
 
-### 1. 环境前置依赖
-
-- **Node.js** `>= 20` & **pnpm**
-- **Python** `>= 3.10` + `numpy` + `edge-tts`（免费神经网络中英配音）
-- **FFmpeg**（含 `ffprobe` 与 `sidechaincompress` 滤镜）
-
-macOS 一键准备环境：
-```bash
-brew install ffmpeg
-pip3 install -r requirements.txt
-```
-
-### 2. 克隆与初始化
+### 第 1 步：克隆项目
 
 ```bash
 git clone <your-fork-or-repo-url> launch-video-studio
 cd launch-video-studio
-
-pnpm install
-pnpm run setup   # 自动下载隔离版 chrome-headless-shell 并运行 doctor 环境自检
 ```
 
-> 💡 **零密钥免费模式 vs 专业工作室模式（`.env`）**
-> - **不配置任何 API Key 也能直接出片**：默认自动使用免费 `edge-tts` 神经网络配音 + 仓库自带的 **6 首跨风格完整器乐母带（`112–130 BPM`）** + **20 组高品质交互/转场音效**。
-> - **追求商业级音色与定制配乐**：执行 `cp .env.example .env`，按需填入 `FISHAUDIO_API_KEY`（启用多抽 F0 基频锁死配音）、`KIE_API_KEY`（Suno V6 定制生成并永久归档配乐）或 `MULERUN_API_KEY`（受门禁控制的绿幕真人口播/AI 动态镜头）。
+### 第 2 步：一键初始化并启动（任选一种方式）
 
-### 3. 在 Antigravity 中一句话生片
+#### 方式 A：直接让 AI 帮你启动（推荐 · 零命令）
 
-用 **Google Antigravity** 打开 `launch-video-studio` 目录（仓库根目录的 [`GEMINI.md`](./GEMINI.md)、[`AGENTS.md`](./AGENTS.md) 与 [`.agents/skills/launch-video-producer/SKILL.md`](./.agents/skills/launch-video-producer/SKILL.md) 会被自动识别挂载），直接在对话框发送：
+用 **Google Antigravity** 打开 `launch-video-studio` 文件夹，直接在对话框发一句：
 
 ```text
-竖版 中文
-https://github.com/yang0/handraw-style
+帮我启动项目
 ```
 
-或指定更多方向：
+AI 会自动帮你完成全部准备工作：
+- **智能检测包管理器**：本机有 `pnpm` 自动用 `pnpm`，没装 `pnpm` 自动用 Node 自带 `npm`，不用额外折腾；
+- **智能检测 Python 与 FFmpeg**：自动寻找 `Python >= 3.10`、安装所需依赖（自动兼容 `uv` / `pip` / 虚拟环境），macOS 缺 FFmpeg 会自动补齐；
+- **下载独立无头浏览器**：完全隔离运行，绝不触碰你自己的 Chrome 浏览器；
+- **创建并引导配置 `.env`**：缺配音密钥时直接告诉你怎么免费获取并帮你写进 `.env`。
 
-```text
-给 https://github.com/paipiange/desktopdance 做个中文竖版视频，重点展示真实打篮球动捕、桌面文件当球和音乐节拍同步
-```
+#### 方式 B：终端一条命令一键启动
 
-```text
-Make a 45-second 16:9 English launch film for https://your-product.com focusing on developer DX and live playground
-```
-
----
-
-## 📦 内置 3 个真实标杆案例（含完整源码与真实素材）
-
-| 项目 Slug | 目标产品 / 仓库 | 实测命中纯视觉风格 | 亮点特征 |
-| --- | --- | --- | --- |
-| `handraw-style-zh-9x16` | [`yang0/handraw-style`](https://github.com/yang0/handraw-style)（手绘风 8.6K★） | `warm-archival-paper` (`#F7F5F0 × #B74227`) | 内置离线 HTML 画廊无头录屏 + `372×170×36` 三元提示词组装 + 1:1 无裁切样张展示 |
-| `desktopdance-zh-9x16` | [`paipiange/desktopdance`](https://github.com/paipiange/desktopdance)（桌面图标跳舞） | `crisp-daylight-hairline × airy-cobalt-elevation` | 1:1 移植 Swift `Choreo.swift` 骨骼分配算法、420 帧 17 关节真实打篮球动捕与 99 组手绘线稿 |
-| `laughing-code-zh-9x16` | `@laughing_code` 年度创作者总结 Web App | `warm-archival-paper × Dark-Ember SSR` | 多区块 DOM 实测数据提取、暖宣纸与暗金 SSR 战报双极反差、四季三部曲点击联动 |
-
-本地预览工作台或单项目重渲：
+如果你习惯在终端操作，在仓库根目录直接运行：
 
 ```bash
-pnpm dev          # 启动 Web 展映台与 255 视频纯视觉分镜浏览器 -> http://localhost:3025
-pnpm studio       # 启动 Remotion Studio 逐帧时间轴预览
+./setup.sh
+```
 
-# 一键重渲任意内置标杆成片 + 封面 + 侧链混音 + 五重 QA 验收
-python3 scripts/render_and_mix.py \
-  --project handraw-style-zh-9x16 \
-  --comp HandrawStyleZh9x16 \
-  --cover-comp HandrawStyleZhCover9x16
+脚本会交互式完成环境检测、依赖安装、`.env` 密钥配置与最终自检；看到 `READY!` 即表示准备就绪。
+
+> **日常只用来做视频？到这里就结束了！** 直接跳到下面「[一句话生片](#-怎么让-ai-帮你生片)」，**不需要启动任何 Web 前端服务**。
+
+#### 可选：启动本地展映台 / 动画时间轴预览
+
+如果你想在浏览器里浏览作品、查看 255 套风格图谱，或逐帧微调某个动画镜头，可按需运行：
+
+```bash
+npm run dev      # 启动本地作品展映台与风格图谱浏览器 -> http://localhost:3025
+npm run studio   # 启动 Remotion Studio 逐帧预览时间轴
 ```
 
 ---
 
-## 🛠️ 核心流水线 CLI 工具箱
+## 🔑 密钥与配置说明
 
-| 脚本 | 作用 |
-| --- | --- |
-| `python3 scripts/doctor.py` | 检查 Node、Python、FFmpeg 编码器、隔离无头浏览器、255 视觉图谱与 TTS/BGM 模式 |
-| `node scripts/capture_site.mjs` | 隔离无头浏览器多页 `2x Retina` 懒加载水合抓拍、CSS 亮度/色板提取与交互评分 |
-| `node scripts/record_live_demo.mjs` | 真实 CDP 光标交互录屏 + 静止等待帧最高 `5×` 自适应变速抽帧 |
-| `python3 scripts/recommend_visual_plan.py` | 零上下文偏见计算 15 套纯视觉风格得分、链接单视频高清分镜表并生成 `weapon_routing_plan` |
-| `python3 scripts/build_audio.py` | 读取 `voiceover-script.json` 合成 F0 锁频旁白、匹配/生成 BGM 并同步交互音效 |
-| `python3 scripts/render_and_mix.py` | 一键渲染封面与 H.264 视频、执行 3.1kHz 避让侧链混音快启封装并运行五重 QA |
-| `python3 scripts/qa_video.py` | 检测静止停顿帧（`>1.5s` / 片尾 `>0.5s`）、音轨掉底与外放频段、快启编码兼容与武器违规 |
+所有配置统一放在根目录的 `.env` 中（由「帮我启动项目」或 `./setup.sh` 自动生成，模板见 [`.env.example`](./.env.example)）：
+
+| 配置项 | 是否必填 | 费用 | 作用 |
+| --- | :---: | :---: | --- |
+| **`FISHAUDIO_API_KEY`** | **必填** | **免费额度** | 生成自然流畅的中英文解说配音，在 [fish.audio](https://fish.audio/zh-CN/app/api-keys) 注册即可免费获取 |
+| **`KIE_API_KEY`** | 可选 | 付费 | 想为每支视频单独定制全新配乐时填写；**留空也能直接出片**（自动匹配仓库自带的 6 首高质量配乐 + 20 组音效） |
+| **Magpie GPT 生图号池** | 可选 | 复用号池 | 需要额外生成透明底 3D 道具、概念图标或封面氛围图时使用，接本机 Magpie 即可 |
 
 ---
 
-## 📁 目录结构
+## 🎬 怎么让 AI 帮你生片
+
+环境就绪后，在 Antigravity 对话框里把 **链接 + 你想要的风格/方向** 直接发给 AI 即可：
+
+**示例 1：中文竖版短视频（适合抖音 / 小红书 / 视频号）**
+```text
+竖版 中文
+https://github.com/your-org/your-repo
+```
+
+**示例 2：指定重点卖点**
+```text
+给 https://your-product.com 做个 45 秒中文竖版宣传片，
+重点突出一键上手、实时预览和开源免费三大卖点
+```
+
+**示例 3：英文横版发布片（适合 YouTube / X / Product Hunt）**
+```text
+Make a 45-second 16:9 English launch video for https://your-product.com
+focusing on developer experience and live interactive playground
+```
+
+制作完成后，AI 会自动把成片与封面放到 `out/` 目录并给出直达链接：
+- 🎞️ 成片视频：`out/<项目名>.mp4`（`1080p`、`30fps`、兼容微信 / Telegram / Safari / iOS 秒开播放）
+- 🖼️ 配套封面：`out/<项目名>-cover.png`
+
+---
+
+## 🎨 可选：3 分钟搭一个 GPT 生图号池
+
+如果想让 AI 在制作视频时能随时调用最新 GPT 生图模型生成透明底道具或封面氛围背景，推荐使用开源 Magpie 插件 [**`yang0/magpie-gptfree`**](https://github.com/yang0/magpie-gptfree) 搭建本地多账号轮询号池：
+
+1. **安装插件**：打开 [Magpie](https://github.com/yetone/magpie) → 点击顶部 **「插件」→「发现」** → 在底部输入框填入仓库地址：
+   ```text
+   https://github.com/yang0/magpie-gptfree
+   ```
+   （简写 `github:yang0/magpie-gptfree` 同样有效）→ 点击 **「安装」**。
+2. **导入账号入池**：点击 **「GPT号池」→「批量导入」**，粘贴账号文本（支持 `邮箱----密码----2FA密钥`）或网页授权登录；插件自动接管后台登录、多账号轮询、限流自动切换和实时生图额度统计。
+3. **验证连通**：本项目默认已指向本地 Magpie 地址（`http://127.0.0.1:3425/v1`）及 **`gptfree-pool/gpt-image-2.6`** 模型（亦支持 `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst` / `gpt-image-2`），运行以下命令即可测试：
+   ```bash
+   python3 scripts/magpie_image_gen.py --check
+   ```
+
+---
+
+## 🛠️ 开发者与进阶用法
+
+<details>
+<summary>展开查看常用 CLI 工具、渲染命令与项目目录结构</summary>
+
+### 常用维护命令
+
+```bash
+./setup.sh                    # 交互式一键检测环境、安装依赖与配置 .env
+./setup.sh --reconfigure      # 重新配置 .env 中的各项密钥
+./setup.sh --check            # 仅运行环境就绪体检（scripts/doctor.py）
+npm run typecheck             # 检查 TypeScript 与 Remotion 类型
+```
+
+### 一键渲染并混音任意项目
+
+```bash
+python3 scripts/render_and_mix.py \
+  --project <project-slug> \
+  --comp <MainCompId> \
+  --cover-comp <CoverCompId>
+```
+
+### 核心脚本工具箱
+
+| 脚本 | 说明 |
+| --- | --- |
+| `./setup.sh` | 自动检测 Node（`pnpm`/`npm`）、Python（`uv`/`pip`/`.venv`）、FFmpeg 与无头浏览器并配置 `.env` |
+| `scripts/doctor.py` | 一键体检全部依赖、素材图谱、Fish Audio 密钥与 Magpie 网关配置 |
+| `scripts/capture_site.mjs` | 隔离无头浏览器抓取页面多屏截图、配色、文案与交互评分 |
+| `scripts/record_live_demo.mjs` | 无头真机交互录屏（自动加速等待帧） |
+| `scripts/recommend_visual_plan.py` | 按页面实测特征匹配 255 套视觉参考并生成项目武器方案 |
+| `scripts/build_audio.py` | 合成 Fish Audio 稳音高旁白、匹配/生成 BGM 并准备交互音效 |
+| `scripts/magpie_image_gen.py` | 调用本地 Magpie GPT 号池生成/编辑图片（支持透明底 RGBA PNG） |
+| `scripts/render_and_mix.py` | 一键渲染封面与 1080p 成片、执行人声避让混音并运行自动质检 |
+| `scripts/qa_video.py` | 检查静止停顿帧、音轨连续性与全平台兼容编码，导出质检关键帧 |
+
+### 目录结构
 
 ```text
 launch-video-studio/
-├── GEMINI.md / AGENTS.md                 # Antigravity / Coding Agent 自动加载工作区规则
-├── .agents/skills/launch-video-producer/ # 核心五阶段确定性生片 Skill 与核验清单
+├── setup.sh                              # 智能一键初始化脚本
+├── GEMINI.md / AGENTS.md                 # Antigravity 自动加载规则（含「帮我启动项目」响应）
+├── .agents/skills/launch-video-producer/ # 核心五阶段出片工作流 Skill
 ├── assets/
-│   ├── style-atlas/                      # 255 部单视频 640×360 高清分镜表 + index.json
-│   ├── bgm-library/                      # 6 首跨风格 (112–130 BPM) 完整器乐配乐母带
-│   ├── sfx-library/                      # 20 组触感点击、丝滑转场、印章锁定等 UI 音效
-│   └── video-library/                    # 可选绿幕抠像 / AI 动态素材归档目录
-├── catalog-data/                         # 255 视频光学审计表与 2,661 镜头原子检索索引
-├── projects/<slug>/                      # 每个视频项目的采集档案、视觉武器方案与配音脚本
-├── public/<slug>/                        # 供 Remotion 加载的真实官方 SVG/图片、旁白与音效
-├── remotion/
-│   ├── shared/                           # MultiStopCursor、转场、透明绿幕图层等共享原语
-│   ├── catalog/                          # 28 核心原子镜头模块 × 15 纯视觉风格主题引擎
-│   └── projects/<slug>/                  # 各视频项目的帧级确定性 Remotion 组件源码
-├── scripts/                              # 跨平台采集、路由、F0 锁频配音、混音与 QA 脚本
-└── src/                                  # Next.js 16 本地展映与 255 纯视觉图谱浏览界面
+│   ├── style-atlas/                      # 255 套视觉参考分镜图谱
+│   ├── bgm-library/                      # 6 首完整高质量器乐配乐
+│   └── sfx-library/                      # 20 组交互与转场音效
+├── docs/images/                          # README 宣传信息图
+├── projects/<slug>/                      # 各视频项目的采集档案、视觉方案与配音脚本
+├── public/<slug>/                        # Remotion 加载的官方素材、旁白与音效
+├── remotion/                             # Remotion 动画共享组件、风格引擎与各项目源码
+├── scripts/                              # 全流程自动化 CLI 脚本
+└── src/                                  # 可选的本地作品展映与风格图谱 Web 界面
 ```
+
+</details>
 
 ---
 
-## 📄 License
+<div align="center">
 
-[MIT License](./LICENSE)
+如果这个项目帮你省下了做产品宣传片的时间，欢迎点一颗 ⭐ **Star** 支持！
+
+MIT License © Launch Video Studio
+
+</div>

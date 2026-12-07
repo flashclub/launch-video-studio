@@ -3,21 +3,17 @@
 Universal Declarative Voiceover (F0-Pitch-Locked), BGM Selector/Generator & SFX Stager
 (`scripts/build_audio.py`).
 
-Supports both:
-  - Pro Studio Mode (`.env`):
+Audio Stack:
+  - Voiceover (REQUIRED — Free Tier Available):
       * `FISHAUDIO_API_KEY`: Multi-take Fish Audio neural TTS with DSP Autocorrelation
         F0 Pitch-Consistency Gate (`±16 Hz` lock across all cues — zero sudden pitch shifts!).
-      * `OPENAI_API_KEY`: OpenAI-compatible `/v1/audio/speech` fallback.
-      * `KIE_API_KEY`: Optional custom Suno V6 instrumental BGM generation & permanent archiving.
-  - Zero-Key Quickstart Mode (100% Free out of the box!):
-      * `edge-tts` (`pip install edge-tts`): Free neural Chinese/English voiceover
-        (`zh-CN-XiaoxiaoNeural`, `zh-CN-YunxiNeural`, `en-US-AvaMultilingualNeural`, `en-US-AndrewMultilingualNeural`)
-        with offline macOS `say` fallback.
-      * Automatic BPM & archetype matching against the bundled 6-track studio BGM library
+  - Instrumental BGM (Bundled Free Masters + Optional Paid Custom Suno V6):
+      * Default: Automatic BPM & archetype matching against the bundled 6-track studio BGM library
         (`assets/bgm-library/manifest.json`) + 20-clip UI SFX library (`assets/sfx-library/`).
+      * Optional (`KIE_API_KEY`, paid): Custom Suno V6 instrumental BGM generation & permanent archiving.
 
 Usage:
-  python3 scripts/build_audio.py --spec projects/<slug>/voiceover-script.json [--provider auto|fish|openai|edge|say]
+  python3 scripts/build_audio.py --spec projects/<slug>/voiceover-script.json
 """
 from __future__ import annotations
 
@@ -51,13 +47,6 @@ DEFAULT_FISH_VOICES = {
     ("zh", "male"): "59cb5986671546eaa6ca8ae6f29f6d22",
     ("en", "male"): "802e3bc2b27e49c2995d23ef70e6ac89",
     ("en", "female"): "7f92f8afb8ec43bf81429cc1c9199cb1",
-}
-
-DEFAULT_EDGE_VOICES = {
-    ("zh", "female"): "zh-CN-XiaoxiaoNeural",
-    ("zh", "male"): "zh-CN-YunxiNeural",
-    ("en", "female"): "en-US-AvaMultilingualNeural",
-    ("en", "male"): "en-US-AndrewMultilingualNeural",
 }
 
 
@@ -168,74 +157,19 @@ def synth_fish_take(fish_key: str, voice_id: str, text: str, out_wav: pathlib.Pa
     raw_tmp.unlink(missing_ok=True)
 
 
-def synth_openai_take(api_key: str, base_url: str, gender: str, text: str, out_wav: pathlib.Path, tempo: float) -> None:
-    raw_tmp = out_wav.with_suffix(".raw.mp3")
-    voice = "nova" if gender == "female" else "onyx"
-    url = base_url.rstrip("/") + "/audio/speech"
-    req = urllib.request.Request(
-        url,
-        data=json.dumps({
-            "model": "tts-1-hd",
-            "input": text,
-            "voice": voice,
-            "response_format": "mp3",
-        }).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        raw_tmp.write_bytes(resp.read())
-    normalize_vo_wav(raw_tmp, out_wav, tempo=tempo)
-    raw_tmp.unlink(missing_ok=True)
-
-
-def synth_edge_take(edge_voice: str, text: str, out_wav: pathlib.Path, tempo: float) -> None:
-    raw_tmp = out_wav.with_suffix(".raw.mp3")
-    cmd = [sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--text", text, "--write-media", str(raw_tmp)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode != 0:
-        edge_cli = shutil.which("edge-tts")
-        if edge_cli:
-            subprocess.run([edge_cli, "--voice", edge_voice, "--text", text, "--write-media", str(raw_tmp)], check=True)
-        else:
-            raise RuntimeError(f"edge-tts failed ({r.stderr.strip()}). Install with: pip install edge-tts")
-    normalize_vo_wav(raw_tmp, out_wav, tempo=tempo)
-    raw_tmp.unlink(missing_ok=True)
-
-
-def synth_macos_say_take(lang: str, gender: str, text: str, out_wav: pathlib.Path, tempo: float) -> None:
-    if platform.system() != "Darwin" or not shutil.which("say"):
-        raise RuntimeError("Offline `say` fallback is only available on macOS. Install `pip install edge-tts`.")
-    raw_tmp = out_wav.with_suffix(".raw.aiff")
-    voice = "Tingting" if lang.startswith("zh") else ("Samantha" if gender == "female" else "Daniel")
-    subprocess.run(["say", "-v", voice, "-o", str(raw_tmp), text], check=True)
-    normalize_vo_wav(raw_tmp, out_wav, tempo=tempo)
-    raw_tmp.unlink(missing_ok=True)
-
-
-def has_edge_tts() -> bool:
-    if shutil.which("edge-tts"):
-        return True
-    r = subprocess.run([sys.executable, "-c", "import edge_tts"], capture_output=True)
-    return r.returncode == 0
-
-
 def resolve_provider(requested: str, env: dict[str, str]) -> str:
     if requested != "auto":
+        if requested == "fish" and not (env.get("FISHAUDIO_API_KEY") or env.get("FISH_AUDIO_API_KEY")):
+            raise RuntimeError(
+                "FISHAUDIO_API_KEY is required (free tier at https://fish.audio/zh-CN/app/api-keys/). "
+                "Run `./setup.sh` or set `FISHAUDIO_API_KEY` in `.env`."
+            )
         return requested
     if env.get("FISHAUDIO_API_KEY") or env.get("FISH_AUDIO_API_KEY"):
         return "fish"
-    if env.get("OPENAI_API_KEY"):
-        return "openai"
-    if has_edge_tts():
-        return "edge"
-    if platform.system() == "Darwin" and shutil.which("say"):
-        return "say"
     raise RuntimeError(
-        "No TTS provider available. Either install free neural TTS (`pip install edge-tts`) "
-        "or set `FISHAUDIO_API_KEY` / `OPENAI_API_KEY` in `.env`."
+        "FISHAUDIO_API_KEY is required for voiceover synthesis (free tier at https://fish.audio/zh-CN/app/api-keys/). "
+        "Run `./setup.sh` or set `FISHAUDIO_API_KEY` in `.env`."
     )
 
 
@@ -381,7 +315,7 @@ def stage_sfx(slug: str) -> dict[str, str]:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Synthesize F0-locked voiceover, match/generate BGM, and stage SFX.")
     ap.add_argument("--spec", required=True, help="Path to projects/<slug>/voiceover-script.json")
-    ap.add_argument("--provider", default="auto", choices=["auto", "fish", "openai", "edge", "say"])
+    ap.add_argument("--provider", default="auto", choices=["auto", "fish"])
     args = ap.parse_args()
 
     spec_path = pathlib.Path(args.spec).resolve()
@@ -405,7 +339,6 @@ def main() -> None:
         or env.get(f"FISH_VOICE_{lang.upper()}_{gender.upper()}", "").strip()
         or DEFAULT_FISH_VOICES[(lang, gender)]
     )
-    edge_voice = str(spec.get("edge_voice") or "").strip() or DEFAULT_EDGE_VOICES[(lang, gender)]
     print(f"[Audio Engine] slug={slug} | provider={provider} | lang={lang} | gender={gender} | fps={fps}")
 
     vo_dir = STUDIO_ROOT / "public" / slug / "vo"
@@ -427,7 +360,7 @@ def main() -> None:
     for idx, sc in enumerate(scenes):
         sc_id = str(sc["id"])
         text = str(sc["text"]).strip()
-        voice_tag = fish_voice if provider == "fish" else (edge_voice if provider == "edge" else provider)
+        voice_tag = fish_voice
         digest = hashlib.sha256(f"v1::{provider}::{voice_tag}::{tempo:.2f}::{text}".encode("utf-8")).hexdigest()[:20]
         cached = VO_CACHE_DIR / f"{digest}.wav"
         dst = vo_dir / f"{idx + 1:02d}_{sc_id}.wav"
@@ -437,31 +370,17 @@ def main() -> None:
         if cached.exists() and cached.stat().st_size > 1000:
             stats = measure_f0(cached, gender=gender)
             ok, _ = is_pitch_ok(stats, baseline_f0)
-            if ok or provider != "fish":
+            if ok:
                 need_synth = False
 
         if need_synth:
-            max_tries = 5 if provider == "fish" else 1
+            max_tries = 5
             best_tmp: pathlib.Path | None = None
             best_stats: dict[str, float] | None = None
             best_dev = 999.0
             for attempt in range(1, max_tries + 1):
                 cand = VO_CACHE_DIR / f"{digest}_try{attempt}.wav"
-                if provider == "fish":
-                    synth_fish_take(fish_key, fish_voice, text, cand, tempo=tempo)
-                elif provider == "openai":
-                    synth_openai_take(
-                        env["OPENAI_API_KEY"],
-                        env.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
-                        gender,
-                        text,
-                        cand,
-                        tempo=tempo,
-                    )
-                elif provider == "edge":
-                    synth_edge_take(edge_voice, text, cand, tempo=tempo)
-                else:
-                    synth_macos_say_take(lang, gender, text, cand, tempo=tempo)
+                synth_fish_take(fish_key, fish_voice, text, cand, tempo=tempo)
 
                 st = measure_f0(cand, gender=gender)
                 ok, dev = is_pitch_ok(st, baseline_f0)
