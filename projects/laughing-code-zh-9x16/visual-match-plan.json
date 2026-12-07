@@ -1,0 +1,426 @@
+{
+  "schema": "launch-video-studio.visual-match-plan.v4",
+  "generated_at": "2026-12-07T06:29:18.974863+00:00",
+  "taxonomy_policy": "15 Pure Visual & Motion Styles × 28 Core Atomic Modules × Deterministic Weapon Router (Zero Chat-Context Bias, Zero Studio Buckets)",
+  "context_isolation_verified": true,
+  "input_url": "http://127.0.0.1:3023/@laughing_code",
+  "target_aspect": "9:16",
+  "target_language": "zh",
+  "measured_brand_physics": {
+    "product_archetype": "b2b_saas_workspace",
+    "body_bg_hex": "#F6F4EF",
+    "body_fg_hex": "#17171B",
+    "chromatic_accent_hex": "#CC4A28",
+    "accent_saturation": 0.672,
+    "measured_luminance": 0.905,
+    "measured_polarity": "warm_light",
+    "interactivity_score": 44,
+    "should_record_live_demo": true,
+    "max_scroll_height_px": 8931,
+    "is_devtool_or_infra": false,
+    "has_hub_routing_story": false,
+    "has_collab_or_doc_story": false,
+    "has_fintech_or_metric_story": true,
+    "has_privacy_shield_story": false,
+    "is_consumer_or_creative": false,
+    "has_wearable_or_physical_subject": false,
+    "has_mobile_surface": false,
+    "persona_presence_score": 0,
+    "code_examples_count": 0,
+    "pricing_signals_count": 0,
+    "signal_evidence": {
+      "devtool_hits": [],
+      "catalog_creative_hits": [
+        "提示词"
+      ],
+      "wearable_physical_hits": [],
+      "avatar_persona_hits": [],
+      "fintech_hits": [],
+      "security_hits": [],
+      "collab_hits": []
+    }
+  },
+  "weapon_routing_plan": {
+    "policy_version": "weapon-router.v4.zero-chat-recency",
+    "product_archetype": "b2b_saas_workspace",
+    "summary": {
+      "required": [
+        "programmatic_remotion_motion",
+        "headless_live_screen_demo",
+        "audio_vo_bgm_sfx"
+      ],
+      "selective": [
+        "magpie_2d_image_props"
+      ],
+      "forbidden": [
+        "mulerun_greenscreen_talking_head",
+        "mulerun_ai_broll_or_morph",
+        "forma_blender_3d_stage"
+      ]
+    },
+    "modalities": {
+      "programmatic_remotion_motion": {
+        "decision": "REQUIRED",
+        "min_timeline_share_pct": 68,
+        "reason": "Backbone of 100% of commercial benchmark videos: crisp vector UI, kinetic typography, and spring-choreographed atomic bricks."
+      },
+      "headless_live_screen_demo": {
+        "decision": "REQUIRED",
+        "max_clips": 2,
+        "max_timeline_share_pct": 25,
+        "reason": "Measured high live DOM interactivity (interactivityScore=44 >= 20); real speed-ramped cursor interaction provides authentic product proof."
+      },
+      "mulerun_greenscreen_talking_head": {
+        "decision": "FORBIDDEN",
+        "max_clips": 0,
+        "max_timeline_share_pct": 0,
+        "reason": "VETOED by project archetype (b2b_saas_workspace, persona_score=0): 82% of top-tier tech/catalog launch films use ZERO corner talking head. On developer CLI, B2B SaaS, or visual garment/design catalogs, an AI corner host clutters primary cards/code and forces cramped caption shifts."
+      },
+      "mulerun_ai_broll_or_morph": {
+        "decision": "FORBIDDEN",
+        "allowed_submodes": [],
+        "max_clips": 0,
+        "max_timeline_share_pct": 0,
+        "reason": "VETOED for b2b_saas_workspace on warm_light canvas: pure software/API/SaaS/docs films must use real product UI & crisp programmatic motion, never synthetic AI stock footage."
+      },
+      "magpie_2d_image_props": {
+        "decision": "SELECTIVE",
+        "max_assets": 2,
+        "reason": "Allowed ONLY for conceptual pain-point icons or cover backdrop reinforcement; NEVER generate fake product UI screenshots."
+      },
+      "forma_blender_3d_stage": {
+        "decision": "FORBIDDEN",
+        "max_scenes": 0,
+        "reason": "2D/editorial/catalog product (b2b_saas_workspace) on warm_light canvas is sharper and cleaner with native Remotion Stage3D planes & SVG vector depth."
+      },
+      "audio_vo_bgm_sfx": {
+        "decision": "REQUIRED",
+        "audio_mode": "narrated_vo_ducked_bgm",
+        "recommended_voice_profile": "zh_tech_male",
+        "library_first_rule": "Search local_library_candidates FIRST; only call kie.ai Suno V6 or ElevenLabs SFX if no archived master matches BPM & mood."
+      }
+    },
+    "local_library_candidates": {
+      "reusable_bgm_candidates": [
+        {
+          "id": "zelios-future-bass",
+          "file": null,
+          "bpm": null,
+          "tag_hits": 3
+        },
+        {
+          "id": "cyber-hiphop-funk",
+          "file": null,
+          "bpm": null,
+          "tag_hits": 3
+        },
+        {
+          "id": "editorial-electropop",
+          "file": null,
+          "bpm": null,
+          "tag_hits": 2
+        },
+        {
+          "id": "ceres-hero-37s-t1",
+          "file": null,
+          "bpm": null,
+          "tag_hits": 2
+        }
+      ],
+      "reusable_video_assets": [
+        {
+          "asset_id": null,
+          "category": "talking-head",
+          "aspect": null,
+          "alpha_file": null,
+          "raw_file": "assets/video-library/talking-head/tech-founder-presenter-1080p-851e5785.mp4",
+          "tags": [
+            "founder",
+            "talking-head",
+            "presenter",
+            "cutout",
+            "reusable",
+            "green-screen"
+          ]
+        },
+        {
+          "asset_id": null,
+          "category": "broll",
+          "aspect": null,
+          "alpha_file": null,
+          "raw_file": "assets/video-library/broll/nvzhuang-pastel-lookbook-9x16-28af7780.mp4",
+          "tags": [
+            "fashion",
+            "lookbook",
+            "runway",
+            "9x16",
+            "pastel",
+            "nvzhuang"
+          ]
+        },
+        {
+          "asset_id": null,
+          "category": "talking-head",
+          "aspect": null,
+          "alpha_file": null,
+          "raw_file": "assets/video-library/talking-head/nvzhuang-fashion-host-1080p-f5b1ea8d.mp4",
+          "tags": [
+            "fashion",
+            "stylist",
+            "female-host",
+            "talking-head",
+            "cutout",
+            "nvzhuang",
+            "green-screen"
+          ]
+        }
+      ],
+      "reusable_sfx_files": [
+        "el_brand_chime.mp3",
+        "el_cert_lock_v2.mp3",
+        "el_drop_impact.mp3",
+        "el_glass_click.mp3",
+        "el_glitch_zap.mp3",
+        "el_refusal_slam.mp3",
+        "el_shatter_override.mp3",
+        "el_uv_crystalline_v2.mp3",
+        "el_uv_scan.mp3",
+        "el_whip_whoosh.mp3",
+        "elevenlabs-glass-whoosh-lock.mp3",
+        "evolink_crystalline_resolve.mp3"
+      ]
+    }
+  },
+  "recommended_visual_styles": [
+    {
+      "stylePreset": "warm-archival-paper",
+      "score": 97,
+      "reason": "Exact match for warm cream/paper luminance, ink hairlines & Swiss editorial craft."
+    },
+    {
+      "stylePreset": "editorial-vector-story",
+      "score": 89,
+      "reason": "Warm stone-ivory geometric vector storytelling complements editorial brand tone."
+    },
+    {
+      "stylePreset": "handdrawn-ink-sketch",
+      "score": 87,
+      "reason": "Tactile pen-and-ink notebook aesthetic pairs naturally with warm paper."
+    },
+    {
+      "stylePreset": "iridescent-aurora-macos",
+      "score": 85,
+      "reason": "Warm coral/amber aurora mesh behind translucent glass frames."
+    }
+  ],
+  "disallowed_mismatched_styles": [
+    {
+      "stylePreset": "neon-frosted-glass",
+      "score": 24,
+      "reason": "PENALIZED: Cold dark cyber glass contradicts warm paper brand."
+    },
+    {
+      "stylePreset": "obsidian-specular-matte",
+      "score": 22,
+      "reason": "PENALIZED: Pitch-black stage mismatches warm paper identity."
+    },
+    {
+      "stylePreset": "cyber-terminal-hud",
+      "score": 18,
+      "reason": "PENALIZED: Tactical dark radar mismatches warm editorial tone."
+    }
+  ],
+  "mandatory_hd_reference_inspection": {
+    "rule": "Before authoring shots, visually open top_2_hd_storyboards via read_file (each frame is 640x360 across 12-32 full shots of a single video) to calibrate typography scale, spacing, and transition pacing.",
+    "top_2_hd_storyboards": [
+      "assets/style-atlas/videos/v100_e6af0db163.jpg",
+      "assets/style-atlas/videos/v035_0d08240ffb.jpg"
+    ]
+  },
+  "matched_255_corpus_reference_videos": [
+    {
+      "video_uid": "v100_e6af0db163",
+      "video_num": 100,
+      "source_file": "Product_Demo_Video_for_SaaS_Mapiq__EOgI5Md4e0U.mp4",
+      "score": 102.7,
+      "stylePreset": "warm-archival-paper",
+      "render_medium": "flat_editorial_vector",
+      "measured_luminance": 0.936,
+      "dominant_bg_hex": "#F7F5F4",
+      "primary_accent_hex": "#F8D898",
+      "shot_count": 32,
+      "avg_shot_sec": 2.22,
+      "hd_storyboard_sheet": "assets/style-atlas/videos/v100_e6af0db163.jpg",
+      "shot_mechanisms": [
+        "bento-spotlight-grid",
+        "floating-chat-thread",
+        "browser-scroll-showcase",
+        "split-before-after-wipe",
+        "metric-chart-counter",
+        "workflow-node-graph"
+      ]
+    },
+    {
+      "video_uid": "v035_0d08240ffb",
+      "video_num": 35,
+      "source_file": "Best_AI_SaaS_Product_Launch_Video_Atelico_ObiN_Studio_1080p_.mp4",
+      "score": 102.0,
+      "stylePreset": "warm-archival-paper",
+      "render_medium": "flat_editorial_vector",
+      "measured_luminance": 0.858,
+      "dominant_bg_hex": "#FBF7ED",
+      "primary_accent_hex": "#F8A808",
+      "shot_count": 32,
+      "avg_shot_sec": 2.57,
+      "hd_storyboard_sheet": "assets/style-atlas/videos/v035_0d08240ffb.jpg",
+      "shot_mechanisms": [
+        "editorial-logo-stomp",
+        "modular-card-stack",
+        "isometric-game-view-insert",
+        "pixel-dissolve-reveal",
+        "cursor-zoom-input",
+        "split-dialogue-bubble"
+      ]
+    },
+    {
+      "video_uid": "v049_a7ebf37b4b",
+      "video_num": 49,
+      "source_file": "Best_AI_SaaS_Product_Video_Apollo__NEkJOd-bQT4.mp4",
+      "score": 101.9,
+      "stylePreset": "warm-archival-paper",
+      "render_medium": "layered_3d_ui",
+      "measured_luminance": 0.857,
+      "dominant_bg_hex": "#FBFBF9",
+      "primary_accent_hex": "#98B8F8",
+      "shot_count": 32,
+      "avg_shot_sec": 3.54,
+      "hd_storyboard_sheet": "assets/style-atlas/videos/v049_a7ebf37b4b.jpg",
+      "shot_mechanisms": [
+        "cursor-zoom-input",
+        "browser-scroll-showcase",
+        "split-before-after-wipe",
+        "workflow-node-graph",
+        "floating-chat-thread",
+        "bento-spotlight-grid"
+      ]
+    },
+    {
+      "video_uid": "v003_b403a004a1",
+      "video_num": 3,
+      "source_file": "AI_SaaS_Product_Launch_Video_for_Wispr_Flow__bLJr1teP_5c.mp4",
+      "score": 101.2,
+      "stylePreset": "warm-archival-paper",
+      "render_medium": "flat_editorial_vector",
+      "measured_luminance": 0.84,
+      "dominant_bg_hex": "#FDF5DD",
+      "primary_accent_hex": "#084848",
+      "shot_count": 18,
+      "avg_shot_sec": 1.84,
+      "hd_storyboard_sheet": "assets/style-atlas/videos/v003_b403a004a1.jpg",
+      "shot_mechanisms": [
+        "kinetic-word-stomp",
+        "cursor-zoom-input",
+        "waveform-pulse-reveal",
+        "split-before-after-wipe",
+        "bento-spotlight-grid",
+        "metric-chart-counter"
+      ]
+    },
+    {
+      "video_uid": "v236_f60f6f0711",
+      "video_num": 236,
+      "source_file": "AI_Explainer_Video_for_Bunker_AI_Explainer_Video__upoSVjRnURU.mp4",
+      "score": 100.0,
+      "stylePreset": "warm-archival-paper",
+      "render_medium": "layered_3d_ui",
+      "measured_luminance": 0.813,
+      "dominant_bg_hex": "#FBE1C8",
+      "primary_accent_hex": "#F8C888",
+      "shot_count": 27,
+      "avg_shot_sec": 1.36,
+      "hd_storyboard_sheet": "assets/style-atlas/videos/v236_f60f6f0711.jpg",
+      "shot_mechanisms": [
+        "kinetic-word-stomp",
+        "browser-scroll-showcase",
+        "split-before-after-wipe",
+        "floating-chat-thread",
+        "bento-spotlight-grid",
+        "metric-chart-counter"
+      ]
+    },
+    {
+      "video_uid": "v159_6ca950aee4",
+      "video_num": 159,
+      "source_file": "Transforming_Elderly_Care_Animated_Promo_Video_S__aotQKYBIzIQ.mp4",
+      "score": 96.8,
+      "stylePreset": "warm-archival-paper",
+      "render_medium": "flat_editorial_vector",
+      "measured_luminance": 0.738,
+      "dominant_bg_hex": "#F9E2D4",
+      "primary_accent_hex": "#E89848",
+      "shot_count": 32,
+      "avg_shot_sec": 3.64,
+      "hd_storyboard_sheet": "assets/style-atlas/videos/v159_6ca950aee4.jpg",
+      "shot_mechanisms": [
+        "kinetic-word-stomp",
+        "browser-scroll-showcase",
+        "split-before-after-wipe",
+        "workflow-node-graph",
+        "floating-chat-thread",
+        "bento-spotlight-grid"
+      ]
+    }
+  ],
+  "recommended_shot_arc": [
+    {
+      "beat": 1,
+      "role": "hook_pain_point",
+      "recommended_module": "kinetic-hook",
+      "why": "Immediate visual tension exposing legacy workflow friction within the first 2.5 seconds."
+    },
+    {
+      "beat": 2,
+      "role": "core_ui_reveal",
+      "recommended_module": "stacked-3d-cascade",
+      "why": "Macro focal zoom into the primary product interaction surface."
+    },
+    {
+      "beat": 3,
+      "role": "live_product_proof",
+      "recommended_module": "live-demo-stage",
+      "why": "Real speed-ramped headless interaction capture (NO corner talking head — keep UI unobstructed)."
+    },
+    {
+      "beat": 4,
+      "role": "before_after_transformation",
+      "recommended_module": "split-slider-wipe",
+      "why": "Sweeping vertical wipe contrasting raw/before input against crisp transformed output."
+    },
+    {
+      "beat": 5,
+      "role": "quantified_impact_slam",
+      "recommended_module": "bauhaus-numeral-slam",
+      "why": "200px tabular odometer impact slam proving concrete ROI / speed / cost savings."
+    },
+    {
+      "beat": 6,
+      "role": "closing_cta_lockup",
+      "recommended_module": "strobe-cta",
+      "why": "Crisp 9:16 (ZH) closing cursor click & brand lockup."
+    }
+  ],
+  "format_engineering_rules": {
+    "resolution": "1080x1920",
+    "fps": 30,
+    "safe_zone_padding": {
+      "top_px": 130,
+      "bottom_px": 190,
+      "side_px": 56
+    },
+    "layout_adaptation": [
+      "NEVER letterbox 16:9 screenshots inside 9:16; stack cards vertically along the Y-axis at >=880px width.",
+      "Use `wordBreak: keep-all` semantic line breaks on CJK headlines (zero single-character orphan lines).",
+      "Flow architecture packets top-to-bottom rather than cramped left-to-right."
+    ]
+  }
+}

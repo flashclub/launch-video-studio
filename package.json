@@ -1,0 +1,42 @@
+{
+  "name": "launch-video-studio",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Antigravity-native open-source launch video engine — paste a GitHub repo or product URL, specify orientation & language, and deterministically produce a broadcast-grade Remotion launch film.",
+  "scripts": {
+    "setup": "remotion browser ensure && python3 scripts/doctor.py",
+    "doctor": "python3 scripts/doctor.py",
+    "dev": "next dev --port 3025",
+    "build": "next build",
+    "start": "next start --port 3025",
+    "studio": "remotion studio remotion/index.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.remotion.json --noEmit",
+    "capture": "node scripts/capture_site.mjs",
+    "record": "node scripts/record_live_demo.mjs",
+    "plan": "python3 scripts/recommend_visual_plan.py",
+    "audio": "python3 scripts/build_audio.py",
+    "render": "python3 scripts/render_and_mix.py",
+    "qa": "python3 scripts/qa_video.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "next": "16.2.12",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@10.15.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

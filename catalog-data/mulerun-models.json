@@ -1,0 +1,2147 @@
+{
+  "schema_version": "5.0",
+  "verified_at": "2026-12-07T11:06:00+08:00",
+  "gateway": {
+    "base_url": "https://api.mulerun.com",
+    "alt_domain_note": "api.mulerouter.ai rejects mck-* MuleRun keys with 401; always use https://api.mulerun.com for mck-* keys.",
+    "auth": {
+      "openai_and_studio": "Authorization: Bearer $MULERUN_API_KEY",
+      "anthropic_messages": "x-api-key: $MULERUN_API_KEY + anthropic-version: 2023-06-01"
+    },
+    "unavailable_standard_endpoints": [
+      "/v1/models",
+      "/v1/embeddings",
+      "/v1/images/generations",
+      "/v1/audio/speech",
+      "/v1/audio/transcriptions"
+    ],
+    "balance_query": {
+      "inference_key_supported": false,
+      "mulerouter_api": "GET https://api.mulerouter.ai/user/billing/balance (requires Account Key, unit = 0.0001 credits)",
+      "mulerun_cli": "npx @mulerunai/cli login && npx @mulerunai/cli user wallets (requires browser OAuth JWT)",
+      "web_console": "https://mulerun.com (Avatar -> Settings -> Usage)"
+    }
+  },
+  "summary": {
+    "llm_active": 30,
+    "llm_registered_but_500": 28,
+    "studio_live_total": 62,
+    "studio_by_modality": {
+      "video": 41,
+      "image": 17,
+      "audio": 4
+    },
+    "wan_live_total": 21
+  },
+  "llms": {
+    "active": [
+      {
+        "id": "qwen-flash",
+        "provider": "alibaba",
+        "resolved_model": "qwen-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 0.78,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "qwen-plus",
+        "provider": "alibaba",
+        "resolved_model": "qwen-plus",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 0.95,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "qwen3-omni-flash",
+        "provider": "alibaba",
+        "resolved_model": "qwen3-omni-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 0.89,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "qwen3-vl-plus",
+        "provider": "alibaba",
+        "resolved_model": "qwen3-vl-plus",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 0.83,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "qwen3.5-flash",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.5-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 3.23,
+        "probe_reasoning_tokens": 107
+      },
+      {
+        "id": "qwen3.5-omni-flash",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.5-omni-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 1,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "qwen3.5-omni-plus",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.5-omni-plus",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 1.01,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "qwen3.5-plus",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.5-plus",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 4.96,
+        "probe_reasoning_tokens": 155
+      },
+      {
+        "id": "qwen3.6-flash",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.6-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 2.77,
+        "probe_reasoning_tokens": 159
+      },
+      {
+        "id": "qwen3.6-plus",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.6-plus",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": true,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 4.51,
+        "probe_reasoning_tokens": 161
+      },
+      {
+        "id": "qwen3.7-max",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.7-max",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": true,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 4.63,
+        "probe_reasoning_tokens": 171
+      },
+      {
+        "id": "qwen3.7-plus",
+        "provider": "alibaba",
+        "resolved_model": "qwen3.7-plus",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": true,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 5.96,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "claude-haiku-4-5",
+        "provider": "anthropic",
+        "resolved_model": "claude-haiku-4-5",
+        "status": "active_messages_only",
+        "endpoints": [
+          "/v1/messages"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 1.34,
+        "probe_reasoning_tokens": 0,
+        "notes": "Times out (>25s) on /v1/chat/completions; works reliably in ~1.3s on /v1/messages."
+      },
+      {
+        "id": "claude-opus-4-8",
+        "provider": "anthropic",
+        "resolved_model": "claude-opus-4-8",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 2.26,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "claude-sonnet-4-6",
+        "provider": "anthropic",
+        "resolved_model": "claude-sonnet-4-6",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 1.65,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "gemini-2.5-flash",
+        "provider": "google",
+        "resolved_model": "gemini-2.5-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 2.75,
+        "probe_reasoning_tokens": 24
+      },
+      {
+        "id": "gemini-2.5-flash-image",
+        "provider": "google",
+        "resolved_model": "gemini-2.5-flash-image",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 2.97,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "gemini-2.5-flash-lite",
+        "provider": "google",
+        "resolved_model": "gemini-2.5-flash-lite",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 3.03,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "gemini-2.5-pro",
+        "provider": "google",
+        "resolved_model": "gemini-2.5-pro",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 4.67,
+        "probe_reasoning_tokens": 217
+      },
+      {
+        "id": "gemini-3-flash-preview",
+        "provider": "google",
+        "resolved_model": "gemini-3-flash-preview",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 3.33,
+        "probe_reasoning_tokens": 31
+      },
+      {
+        "id": "gemini-3-pro-preview",
+        "provider": "google",
+        "resolved_model": "gemini-3-pro-preview",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 5.02,
+        "probe_reasoning_tokens": 75
+      },
+      {
+        "id": "gemini-3.1-flash-lite",
+        "provider": "google",
+        "resolved_model": "gemini-3.1-flash-lite",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 1.13,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "gemini-3.1-flash-lite-preview",
+        "provider": "google",
+        "resolved_model": "gemini-3.1-flash-lite",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 1.85,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "gemini-3.1-pro-preview",
+        "provider": "google",
+        "resolved_model": "gemini-3.1-pro-preview",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 4.37,
+        "probe_reasoning_tokens": 90
+      },
+      {
+        "id": "gemini-3.5-flash",
+        "provider": "google",
+        "resolved_model": "gemini-3.5-flash",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 1.63,
+        "probe_reasoning_tokens": 89
+      },
+      {
+        "id": "gpt-5.5",
+        "provider": "openai",
+        "resolved_model": "gpt-5.5",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/responses"
+        ],
+        "reasoning_chat": true,
+        "thinking_messages": false,
+        "max_tokens_param": "max_completion_tokens",
+        "recommended_min_tokens": 2000,
+        "probe_latency_s": 2.85,
+        "probe_reasoning_tokens": 12
+      },
+      {
+        "id": "gpt-5.6",
+        "provider": "openai",
+        "resolved_model": "gpt-5.6-sol",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/responses"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_completion_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 2.5,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "gpt-5.6-sol",
+        "provider": "openai",
+        "resolved_model": "gpt-5.6-sol",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": false,
+        "max_tokens_param": "max_completion_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 2.5,
+        "probe_reasoning_tokens": 0,
+        "notes": "Underlying model ID of gpt-5.6; directly callable."
+      },
+      {
+        "id": "glm-5",
+        "provider": "zhipu",
+        "resolved_model": "glm-5",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": true,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 11.39,
+        "probe_reasoning_tokens": 0
+      },
+      {
+        "id": "glm-5.1",
+        "provider": "zhipu",
+        "resolved_model": "glm-5.1",
+        "status": "active",
+        "endpoints": [
+          "/v1/chat/completions",
+          "/v1/messages"
+        ],
+        "reasoning_chat": false,
+        "thinking_messages": true,
+        "max_tokens_param": "max_tokens",
+        "recommended_min_tokens": 512,
+        "probe_latency_s": 2.47,
+        "probe_reasoning_tokens": 0
+      }
+    ],
+    "registered_but_unavailable": [
+      {
+        "id": "gpt-5.4",
+        "provider": "openai",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "gpt-5.4-mini",
+        "provider": "openai",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "gpt-5.4-nano",
+        "provider": "openai",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "gpt-5.2-codex",
+        "provider": "openai",
+        "chat_status": 400,
+        "error": "Model 'gpt-5.2-codex' does not support endpoint 'chat_completions' under protocol 'openai'"
+      },
+      {
+        "id": "gpt-5.3-codex",
+        "provider": "openai",
+        "chat_status": 400,
+        "error": "Model 'gpt-5.3-codex' does not support endpoint 'chat_completions' under protocol 'openai'"
+      },
+      {
+        "id": "gpt-5.2",
+        "provider": "openai",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "gpt-5-nano",
+        "provider": "openai",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "gpt-5-mini",
+        "provider": "openai",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "claude-sonnet-4-5",
+        "provider": "anthropic",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "claude-opus-4-5",
+        "provider": "anthropic",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "claude-opus-5",
+        "provider": "anthropic",
+        "chat_status": 400,
+        "error": "Model 'claude-opus-5' does not support protocol 'openai'"
+      },
+      {
+        "id": "claude-opus-4-6",
+        "provider": "anthropic",
+        "chat_status": 500,
+        "error": "Unexpected error occurred"
+      },
+      {
+        "id": "claude-opus-4-7",
+        "provider": "anthropic",
+        "chat_status": 500,
+        "error": "Unexpected error occurred"
+      },
+      {
+        "id": "qwen3.6-max-preview",
+        "provider": "alibaba",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "qwen3-max-thinking",
+        "provider": "alibaba",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "qwen3-max",
+        "provider": "alibaba",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "qwen3-vl-flash",
+        "provider": "alibaba",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "qwen-vl-max",
+        "provider": "alibaba",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "grok-4",
+        "provider": "xai",
+        "chat_status": 500,
+        "error": "Service temporarily unavailable. Please try again later"
+      },
+      {
+        "id": "grok-4-20-non-reasoning",
+        "provider": "xai",
+        "chat_status": 500,
+        "error": "Service temporarily unavailable. Please try again later"
+      },
+      {
+        "id": "grok-code-fast-1",
+        "provider": "xai",
+        "chat_status": 500,
+        "error": "Service temporarily unavailable. Please try again later"
+      },
+      {
+        "id": "glm-4.7",
+        "provider": "zhipu",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "glm-4.6",
+        "provider": "zhipu",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "kimi-k2.6",
+        "provider": "moonshot",
+        "chat_status": 500,
+        "error": "Internal service error. Please try again later"
+      },
+      {
+        "id": "minimax-m2.5",
+        "provider": "minimax",
+        "chat_status": 500,
+        "messages_status": 500,
+        "error": "Service unavailable"
+      },
+      {
+        "id": "minimax-m2.1",
+        "provider": "minimax",
+        "chat_status": 500,
+        "messages_status": 500,
+        "error": "Service unavailable"
+      },
+      {
+        "id": "kimi-k2.5",
+        "provider": "moonshot",
+        "chat_status": 500,
+        "messages_status": 500,
+        "error": "Internal service error"
+      },
+      {
+        "id": "kimi-k2",
+        "provider": "moonshot",
+        "chat_status": 500,
+        "messages_status": 400,
+        "error": "Service unavailable"
+      }
+    ],
+    "mulerouter_only_not_on_mulerun": [
+      "grok-4.7"
+    ],
+    "retired": [
+      "qwen-vl-max",
+      "qwen3-vl-flash"
+    ]
+  },
+  "studio": {
+    "live": [
+      {
+        "id": "carrothub/face-swap",
+        "provider": "carrothub",
+        "family": "carrothub",
+        "modality": "image",
+        "category": "face-head-swap",
+        "api_path": "/vendors/carrothub/v1/face-swap/generation",
+        "poll_path": "/vendors/carrothub/v1/face-swap/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image",
+          "face_image"
+        ]
+      },
+      {
+        "id": "carrothub/head-swap",
+        "provider": "carrothub",
+        "family": "carrothub",
+        "modality": "image",
+        "category": "face-head-swap",
+        "api_path": "/vendors/carrothub/v1/head-swap/generation",
+        "poll_path": "/vendors/carrothub/v1/head-swap/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image",
+          "head_image"
+        ]
+      },
+      {
+        "id": "carrothub/qwen-image-edit-spicy",
+        "provider": "carrothub",
+        "family": "carrothub",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/carrothub/v1/qwen-image-edit-spicy/generation",
+        "poll_path": "/vendors/carrothub/v1/qwen-image-edit-spicy/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image",
+          "prompt"
+        ]
+      },
+      {
+        "id": "carrothub/z-image-spicy",
+        "provider": "carrothub",
+        "family": "carrothub",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/carrothub/v1/z-image-spicy/generation",
+        "poll_path": "/vendors/carrothub/v1/z-image-spicy/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "mulerouter/flashvsr",
+        "provider": "mulerouter",
+        "family": "flashvsr",
+        "modality": "video",
+        "category": "video-upscale",
+        "api_path": "/vendors/mulerouter/v1/flashvsr/generation",
+        "poll_path": "/vendors/mulerouter/v1/flashvsr/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "video",
+          "resolution"
+        ]
+      },
+      {
+        "id": "openai/gpt-image-2/edit",
+        "provider": "openai",
+        "family": "gpt-image",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/openai/v1/gpt-image-2/edit",
+        "poll_path": "/vendors/openai/v1/gpt-image-2/edit/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "images"
+        ]
+      },
+      {
+        "id": "openai/gpt-image-2/generation",
+        "provider": "openai",
+        "family": "gpt-image",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/openai/v1/gpt-image-2/generation",
+        "poll_path": "/vendors/openai/v1/gpt-image-2/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "alibaba/happy-horse-1-0-i2v/generation",
+        "provider": "alibaba",
+        "family": "happy-horse",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/alibaba/v1/happy-horse-1-0-i2v/generation",
+        "poll_path": "/vendors/alibaba/v1/happy-horse-1-0-i2v/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image"
+        ],
+        "notes": "MuleRun-exclusive endpoint (not listed on MuleRouter)."
+      },
+      {
+        "id": "alibaba/happy-horse-1-0-t2v/generation",
+        "provider": "alibaba",
+        "family": "happy-horse",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/alibaba/v1/happy-horse-1-0-t2v/generation",
+        "poll_path": "/vendors/alibaba/v1/happy-horse-1-0-t2v/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "notes": "MuleRun-exclusive endpoint (not listed on MuleRouter)."
+      },
+      {
+        "id": "kling/videos-i2v",
+        "provider": "kling",
+        "family": "kling",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/kling/v1/videos/image2video",
+        "poll_path": "/vendors/kling/v1/videos/image2video/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "model",
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "model": [
+            "kling-v2-1-master",
+            "kling-v2-5-turbo",
+            "kling-v2-6"
+          ]
+        }
+      },
+      {
+        "id": "kling/videos-t2v",
+        "provider": "kling",
+        "family": "kling",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/kling/v1/videos/text2video",
+        "poll_path": "/vendors/kling/v1/videos/text2video/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "model",
+          "prompt"
+        ],
+        "param_enums": {
+          "model": [
+            "kling-v2-1-master",
+            "kling-v2-5-turbo",
+            "kling-v2-6"
+          ]
+        }
+      },
+      {
+        "id": "klingai/kling-v3-omni-i2v/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/klingai/v1/kling-v3-omni/image-to-video/generation",
+        "poll_path": "/vendors/klingai/v1/kling-v3-omni/image-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": []
+      },
+      {
+        "id": "klingai/kling-v3-omni-ref2v/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "reference-to-video",
+        "api_path": "/vendors/klingai/v1/kling-v3-omni/reference-image-to-video/generation",
+        "poll_path": "/vendors/klingai/v1/kling-v3-omni/reference-image-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": []
+      },
+      {
+        "id": "klingai/kling-v3-omni-v2v/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "reference-video-to-video",
+        "api_path": "/vendors/klingai/v1/kling-v3-omni/reference-video-to-video/generation",
+        "poll_path": "/vendors/klingai/v1/kling-v3-omni/reference-video-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "video"
+        ]
+      },
+      {
+        "id": "klingai/kling-v3-omni-t2v/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/klingai/v1/kling-v3-omni/text-to-video/generation",
+        "poll_path": "/vendors/klingai/v1/kling-v3-omni/text-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": []
+      },
+      {
+        "id": "klingai/kling-v3-omni-v2v-edit/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "video-edit",
+        "api_path": "/vendors/klingai/v1/kling-v3-omni/video-to-video/edit",
+        "poll_path": "/vendors/klingai/v1/kling-v3-omni/video-to-video/edit/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "video"
+        ]
+      },
+      {
+        "id": "klingai/kling-v3-i2v/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/klingai/v1/kling-v3/image-to-video/generation",
+        "poll_path": "/vendors/klingai/v1/kling-v3/image-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "first_frame"
+        ]
+      },
+      {
+        "id": "klingai/kling-v3-t2v/generation",
+        "provider": "klingai",
+        "family": "kling",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/klingai/v1/kling-v3/text-to-video/generation",
+        "poll_path": "/vendors/klingai/v1/kling-v3/text-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": []
+      },
+      {
+        "id": "midjourney/diffusion/generation",
+        "provider": "midjourney",
+        "family": "midjourney",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/midjourney/v1/tob/diffusion",
+        "poll_path": "/vendors/midjourney/v1/tob/diffusion/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "midjourney/video/generation",
+        "provider": "midjourney",
+        "family": "midjourney",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/midjourney/v1/tob/video-diffusion",
+        "poll_path": "/vendors/midjourney/v1/tob/video-diffusion/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "midjourney/video-diffusion-old",
+        "provider": "midjourney",
+        "family": "midjourney",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/midjourney/v1/video-diffusion",
+        "poll_path": "/vendors/midjourney/v1/video-diffusion/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "minimax/music-2.0/generation",
+        "provider": "minimax",
+        "family": "minimax",
+        "modality": "audio",
+        "category": "text-to-music",
+        "api_path": "/vendors/minimax/v1/music-2.0/text-to-music/generation",
+        "poll_path": "/vendors/minimax/v1/music-2.0/text-to-music/generation/{task_id}",
+        "result_key": "audios",
+        "route_verified": true,
+        "tags": [],
+        "required_params": []
+      },
+      {
+        "id": "minimax/music-2.5/generation",
+        "provider": "minimax",
+        "family": "minimax",
+        "modality": "audio",
+        "category": "text-to-music",
+        "api_path": "/vendors/minimax/v1/music-2.5/text-to-music/generation",
+        "poll_path": "/vendors/minimax/v1/music-2.5/text-to-music/generation/{task_id}",
+        "result_key": "audios",
+        "route_verified": true,
+        "tags": [],
+        "required_params": []
+      },
+      {
+        "id": "minimax/speech-2.8-hd/generation",
+        "provider": "minimax",
+        "family": "minimax",
+        "modality": "audio",
+        "category": "text-to-speech",
+        "api_path": "/vendors/minimax/v1/speech-2.8-hd/text-to-speech/generation",
+        "poll_path": "/vendors/minimax/v1/speech-2.8-hd/text-to-speech/generation/{task_id}",
+        "result_key": "audios",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "voice_setting"
+        ],
+        "notes": "Default returns hex-encoded MP3 in audios[0]. Pass output_format: \"url\" to receive a download URL. Verified end-to-end in 1.8s."
+      },
+      {
+        "id": "minimax/speech-2.8-turbo/generation",
+        "provider": "minimax",
+        "family": "minimax",
+        "modality": "audio",
+        "category": "text-to-speech",
+        "api_path": "/vendors/minimax/v1/speech-2.8-turbo/text-to-speech/generation",
+        "poll_path": "/vendors/minimax/v1/speech-2.8-turbo/text-to-speech/generation/{task_id}",
+        "result_key": "audios",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "voice_setting"
+        ],
+        "notes": "Default returns hex-encoded MP3 in audios[0]. Pass output_format: \"url\" to receive a download URL. Verified end-to-end in 1.8s."
+      },
+      {
+        "id": "google/nano-banana-2/edit",
+        "provider": "google",
+        "family": "nano-banana",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/google/v1/nano-banana-2/edit",
+        "poll_path": "/vendors/google/v1/nano-banana-2/edit/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "images"
+        ]
+      },
+      {
+        "id": "google/nano-banana-2/generation",
+        "provider": "google",
+        "family": "nano-banana",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/google/v1/nano-banana-2/generation",
+        "poll_path": "/vendors/google/v1/nano-banana-2/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "google/nano-banana-pro/edit",
+        "provider": "google",
+        "family": "nano-banana",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/google/v1/nano-banana-pro/edit",
+        "poll_path": "/vendors/google/v1/nano-banana-pro/edit/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "images"
+        ]
+      },
+      {
+        "id": "google/nano-banana-pro/generation",
+        "provider": "google",
+        "family": "nano-banana",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/google/v1/nano-banana-pro/generation",
+        "poll_path": "/vendors/google/v1/nano-banana-pro/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "google/nano-banana/edit",
+        "provider": "google",
+        "family": "nano-banana",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/google/v1/nano-banana/edit",
+        "poll_path": "/vendors/google/v1/nano-banana/edit/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "images"
+        ]
+      },
+      {
+        "id": "google/nano-banana/generation",
+        "provider": "google",
+        "family": "nano-banana",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/google/v1/nano-banana/generation",
+        "poll_path": "/vendors/google/v1/nano-banana/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "bytedance/seedance-2.0-fast/image-to-video",
+        "provider": "bytedance",
+        "family": "seedance",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/bytedance/v1/seedance-2.0-fast/image-to-video/generation",
+        "poll_path": "/vendors/bytedance/v1/seedance-2.0-fast/image-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image"
+        ]
+      },
+      {
+        "id": "bytedance/seedance-2.0-fast/reference-to-video",
+        "provider": "bytedance",
+        "family": "seedance",
+        "modality": "video",
+        "category": "reference-to-video",
+        "api_path": "/vendors/bytedance/v1/seedance-2.0-fast/reference-to-video/generation",
+        "poll_path": "/vendors/bytedance/v1/seedance-2.0-fast/reference-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": []
+      },
+      {
+        "id": "bytedance/seedance-2.0-fast/text-to-video",
+        "provider": "bytedance",
+        "family": "seedance",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/bytedance/v1/seedance-2.0-fast/text-to-video/generation",
+        "poll_path": "/vendors/bytedance/v1/seedance-2.0-fast/text-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "bytedance/seedance-2.0/image-to-video",
+        "provider": "bytedance",
+        "family": "seedance",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/bytedance/v1/seedance-2.0/image-to-video/generation",
+        "poll_path": "/vendors/bytedance/v1/seedance-2.0/image-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "image"
+        ]
+      },
+      {
+        "id": "bytedance/seedance-2.0/reference-to-video",
+        "provider": "bytedance",
+        "family": "seedance",
+        "modality": "video",
+        "category": "reference-to-video",
+        "api_path": "/vendors/bytedance/v1/seedance-2.0/reference-to-video/generation",
+        "poll_path": "/vendors/bytedance/v1/seedance-2.0/reference-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": []
+      },
+      {
+        "id": "bytedance/seedance-2.0/text-to-video",
+        "provider": "bytedance",
+        "family": "seedance",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/bytedance/v1/seedance-2.0/text-to-video/generation",
+        "poll_path": "/vendors/bytedance/v1/seedance-2.0/text-to-video/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "openai/sora-2",
+        "provider": "openai",
+        "family": "sora",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/openai/v1/sora-2/generation",
+        "poll_path": "/vendors/openai/v1/sora-2/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "notes": "Route live, but async execution returned 4002 upstream error on 2026-11-24; test before production use."
+      },
+      {
+        "id": "google/veo-3.1-fast",
+        "provider": "google",
+        "family": "veo",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/google/v1/veo-3.1-fast/generation",
+        "poll_path": "/vendors/google/v1/veo-3.1-fast/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "google/veo-3.1",
+        "provider": "google",
+        "family": "veo",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/google/v1/veo-3.1/generation",
+        "poll_path": "/vendors/google/v1/veo-3.1/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ]
+      },
+      {
+        "id": "google/veo3/generation",
+        "provider": "google",
+        "family": "veo",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/google/v1/veo/generation",
+        "poll_path": "/vendors/google/v1/veo/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "model"
+        ],
+        "param_enums": {
+          "model": [
+            "veo-3.1",
+            "veo-3.1-fast"
+          ]
+        },
+        "notes": "Route live, but async execution returned 4002 upstream key error on 2026-11-24; test before production use."
+      },
+      {
+        "id": "alibaba/wan2.1-kf2v-plus/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "keyframe-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.1-kf2v-plus/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.1-kf2v-plus/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image",
+          "last_frame"
+        ],
+        "param_enums": {
+          "resolution": [
+            "720P"
+          ],
+          "duration": [
+            "5"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "last_frame",
+          "template",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.1-vace-plus/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "video-edit",
+        "api_path": "/vendors/alibaba/v1/wan2.1-vace-plus/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.1-vace-plus/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "model",
+          "function",
+          "prompt",
+          "ref_images_url"
+        ],
+        "param_enums": {
+          "size": [
+            "1280*720",
+            "720*1280",
+            "960*960",
+            "832*1088",
+            "1088*832"
+          ],
+          "duration": [
+            "5"
+          ],
+          "function": [
+            "image_reference",
+            "video_repainting",
+            "video_edit",
+            "video_extension",
+            "video_outpainting"
+          ]
+        },
+        "accepted_params": [
+          "model",
+          "function",
+          "prompt",
+          "negative_prompt",
+          "ref_images_url",
+          "obj_or_bg",
+          "size",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter",
+          "video_url",
+          "control_condition",
+          "strength"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.2-i2v-flash/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.2-i2v-flash/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.2-i2v-flash/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "480P",
+            "720P"
+          ],
+          "duration": [
+            "5"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.2-i2v-plus/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.2-i2v-plus/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.2-i2v-plus/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "480P",
+            "1080P"
+          ],
+          "duration": [
+            "5"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.2-t2v-plus/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.2-t2v-plus/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.2-t2v-plus/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "param_enums": {
+          "size": [
+            "832*480",
+            "480*832",
+            "624*624",
+            "1920*1080",
+            "1080*1920",
+            "1440*1440",
+            "1632*1248",
+            "1248*1632"
+          ],
+          "duration": [
+            "5"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.5-i2i-preview/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/alibaba/v1/wan2.5-i2i-preview/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.5-i2i-preview/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "images"
+        ],
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "n",
+          "seed",
+          "prompt_extend",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.5-i2v-preview/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.5-i2v-preview/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.5-i2v-preview/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "480P",
+            "720P",
+            "1080P"
+          ],
+          "duration": [
+            "5",
+            "10"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "audio",
+          "audio_url",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.5-t2i-preview/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/alibaba/v1/wan2.5-t2i-preview/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.5-t2i-preview/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "n",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.5-t2v-preview/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.5-t2v-preview/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.5-t2v-preview/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "param_enums": {
+          "duration": [
+            "5",
+            "10"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "audio",
+          "audio_url",
+          "size",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.6-i2v/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.6-i2v/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.6-i2v/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "720P",
+            "1080P"
+          ],
+          "duration": [
+            "5",
+            "10",
+            "15"
+          ],
+          "shot_type": [
+            "single",
+            "multi"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "shot_type",
+          "audio",
+          "audio_url",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.6-image/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "image",
+        "category": "image-edit",
+        "api_path": "/vendors/alibaba/v1/wan2.6-image/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.6-image/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "images"
+        ],
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "n",
+          "seed",
+          "prompt_extend",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.6-t2i/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "image",
+        "category": "text-to-image",
+        "api_path": "/vendors/alibaba/v1/wan2.6-t2i/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.6-t2i/generation/{task_id}",
+        "result_key": "images",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "n",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "alibaba/wan2.6-t2v/generation",
+        "provider": "alibaba",
+        "family": "wan",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/alibaba/v1/wan2.6-t2v/generation",
+        "poll_path": "/vendors/alibaba/v1/wan2.6-t2v/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [
+          "SOTA"
+        ],
+        "required_params": [
+          "prompt"
+        ],
+        "param_enums": {
+          "size": [
+            "1280*720",
+            "720*1280",
+            "960*960",
+            "1088*832",
+            "832*1088",
+            "1920*1080",
+            "1080*1920",
+            "1440*1440",
+            "1632*1248",
+            "1248*1632"
+          ],
+          "duration": [
+            "5",
+            "10",
+            "15"
+          ],
+          "shot_type": [
+            "single",
+            "multi"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "duration",
+          "prompt_extend",
+          "shot_type",
+          "audio",
+          "audio_url",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "carrothub/w2.2-i2v-lora",
+        "provider": "carrothub",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/carrothub/v1/w2.2-i2v-lora/generation",
+        "poll_path": "/vendors/carrothub/v1/w2.2-i2v-lora/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "480p",
+            "720p"
+          ],
+          "duration": [
+            "5",
+            "8"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "image",
+          "resolution",
+          "duration",
+          "loras",
+          "high_noise_loras",
+          "low_noise_loras",
+          "seed"
+        ]
+      },
+      {
+        "id": "carrothub/wan-animate",
+        "provider": "carrothub",
+        "family": "wan",
+        "modality": "video",
+        "category": "character-animate",
+        "api_path": "/vendors/carrothub/v1/wan-animate/generation",
+        "poll_path": "/vendors/carrothub/v1/wan-animate/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image",
+          "video"
+        ],
+        "param_enums": {
+          "resolution": [
+            "480p",
+            "720p"
+          ],
+          "mode": [
+            "animate",
+            "replace"
+          ]
+        },
+        "accepted_params": [
+          "image",
+          "video",
+          "mode",
+          "resolution",
+          "prompt",
+          "seed"
+        ]
+      },
+      {
+        "id": "carrothub/wan2.2-i2v-spicy",
+        "provider": "carrothub",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/carrothub/v1/wan2.2-i2v-spicy/generation",
+        "poll_path": "/vendors/carrothub/v1/wan2.2-i2v-spicy/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "image",
+          "prompt"
+        ],
+        "param_enums": {
+          "resolution": [
+            "480p",
+            "720p"
+          ],
+          "duration": [
+            "5",
+            "8"
+          ]
+        },
+        "accepted_params": [
+          "image",
+          "last_image",
+          "prompt",
+          "duration",
+          "resolution",
+          "prompt_extend",
+          "seed"
+        ]
+      },
+      {
+        "id": "carrothub/wan2.7-i2v-spicy",
+        "provider": "carrothub",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/carrothub/v1/wan2.7-i2v-spicy/generation",
+        "poll_path": "/vendors/carrothub/v1/wan2.7-i2v-spicy/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "720p",
+            "1080p"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "image",
+          "negative_prompt",
+          "audio_url",
+          "audio",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "seed"
+        ]
+      },
+      {
+        "id": "mulerouter/wan2.5-i2v-spark",
+        "provider": "mulerouter",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/mulerouter/v1/wan2.5-i2v-spark/generation",
+        "poll_path": "/vendors/mulerouter/v1/wan2.5-i2v-spark/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "720P",
+            "1080P"
+          ],
+          "duration": [
+            "5",
+            "10"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "audio",
+          "audio_url",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "mulerouter/wan2.5-t2v-spark",
+        "provider": "mulerouter",
+        "family": "wan",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/mulerouter/v1/wan2.5-t2v-spark/generation",
+        "poll_path": "/vendors/mulerouter/v1/wan2.5-t2v-spark/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "param_enums": {
+          "size": [
+            "1280*720",
+            "720*1280",
+            "960*960",
+            "1088*832",
+            "832*1088",
+            "1920*1080",
+            "1080*1920",
+            "1440*1440",
+            "1632*1248",
+            "1248*1632"
+          ],
+          "duration": [
+            "5",
+            "10"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "audio",
+          "audio_url",
+          "size",
+          "duration",
+          "prompt_extend",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "mulerouter/wan2.6-i2v-spark",
+        "provider": "mulerouter",
+        "family": "wan",
+        "modality": "video",
+        "category": "image-to-video",
+        "api_path": "/vendors/mulerouter/v1/wan2.6-i2v-spark/generation",
+        "poll_path": "/vendors/mulerouter/v1/wan2.6-i2v-spark/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt",
+          "image"
+        ],
+        "param_enums": {
+          "resolution": [
+            "1080P"
+          ],
+          "duration": [
+            "5",
+            "10",
+            "15"
+          ],
+          "shot_type": [
+            "single",
+            "multi"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "image",
+          "resolution",
+          "duration",
+          "prompt_extend",
+          "shot_type",
+          "audio",
+          "audio_url",
+          "seed",
+          "safety_filter"
+        ]
+      },
+      {
+        "id": "mulerouter/wan2.6-t2v-spark",
+        "provider": "mulerouter",
+        "family": "wan",
+        "modality": "video",
+        "category": "text-to-video",
+        "api_path": "/vendors/mulerouter/v1/wan2.6-t2v-spark/generation",
+        "poll_path": "/vendors/mulerouter/v1/wan2.6-t2v-spark/generation/{task_id}",
+        "result_key": "videos",
+        "route_verified": true,
+        "tags": [],
+        "required_params": [
+          "prompt"
+        ],
+        "param_enums": {
+          "size": [
+            "1920*1080",
+            "1080*1920",
+            "1440*1440",
+            "1632*1248",
+            "1248*1632"
+          ],
+          "duration": [
+            "5",
+            "10",
+            "15"
+          ],
+          "shot_type": [
+            "single",
+            "multi"
+          ]
+        },
+        "accepted_params": [
+          "prompt",
+          "negative_prompt",
+          "size",
+          "duration",
+          "prompt_extend",
+          "shot_type",
+          "audio",
+          "audio_url",
+          "seed",
+          "safety_filter"
+        ]
+      }
+    ],
+    "mulerouter_only_not_on_mulerun": [
+      "/vendors/alibaba/v1/w3.0-video/generation",
+      "/vendors/alibaba/v1/w3.0-video-prime/generation"
+    ],
+    "retired": [
+      "/vendors/alibaba/v1/qwen-image-max/generation",
+      "/vendors/alibaba/v1/qwen-image-edit-max/generation"
+    ]
+  }
+}

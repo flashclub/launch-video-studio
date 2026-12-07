@@ -1,0 +1,38 @@
+{
+  "slug": "desktopdance-zh-9x16",
+  "lang": "zh",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice_gender": "male",
+  "voice_id": "5928fe2a0ee04cecad343c0af1089f12",
+  "tempo": 1.14,
+  "bgm_id": "desktopdance-disco-bounce-120bpm-t0",
+  "bgm_bpm": 120,
+  "scenes": [
+    {
+      "id": "s01_hook_assemble",
+      "text": "你电脑桌面上的图标，现在能自己站起来打篮球了。打开拍片哥版 DesktopDance 点一下开始蹦迪，文件和应用图标立刻飞出原位，拼成小人流畅运球转身。"
+    },
+    {
+      "id": "s02_basketball_pick",
+      "text": "篮球动作来自真实十七关节动作捕捉，运球、换手、指尖转球一气呵成。你还可以在菜单里任选桌面上的文件或软件当篮球，选谁就拍谁。"
+    },
+    {
+      "id": "s03_ai_pose_gallery",
+      "text": "切到拍片哥版新增的 A I 姿势秀，图标小人会按站立、前倾、跪姿到坐姿轮流摆出九十九种造型，控制窗口还会同步显示姿势名称与手绘线稿，方便绘画构图参考。"
+    },
+    {
+      "id": "s04_music_and_sliders",
+      "text": "它直接监听电脑正在播放的音乐节拍，不用开麦克风，歌越快跳得越快。拖动滑块就能现场调整幅度与图标数量，关掉图标名称，录屏和直播背景更干净。"
+    },
+    {
+      "id": "s05_zero_risk_esc",
+      "text": "最放心的是它绝不移动、改名或删除任何真实文件，只在桌面图标上方叠加独立图层画副本。随时按下键盘左上角的 E S C 键，所有图标瞬间飞回原位，一个像素都不差。"
+    },
+    {
+      "id": "s06_cross_platform_cta",
+      "text": "支持 Mac 和 Windows 双平台，免费开源免安装。去 GitHub 搜索 DesktopDance，让你的桌面今天就活起来。"
+    }
+  ]
+}

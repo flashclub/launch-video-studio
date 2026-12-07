@@ -1,0 +1,124 @@
+{
+  "slug": "laughing-code-zh-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice_id": "5928fe2a0ee04cecad343c0af1089f12",
+  "total_frames": 1569,
+  "total_duration_sec": 52.3,
+  "bgm_master_path": "assets/bgm-library/laughing-wrapped-indie-116bpm-t0.mp3",
+  "sfx": {
+    "evolink_silk_whoosh.mp3": "laughing-code-zh-9x16/sfx/evolink_silk_whoosh.mp3",
+    "evolink_tactile_click_bloom.mp3": "laughing-code-zh-9x16/sfx/evolink_tactile_click_bloom.mp3",
+    "evolink_crystalline_resolve.mp3": "laughing-code-zh-9x16/sfx/evolink_crystalline_resolve.mp3",
+    "el_cert_lock_v2.mp3": "laughing-code-zh-9x16/sfx/el_cert_lock_v2.mp3",
+    "el_drop_impact.mp3": "laughing-code-zh-9x16/sfx/el_drop_impact.mp3"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "id": "s01_input_hook",
+      "text": "输入你的 X 主页链接，只需一键，就能自动回溯全年推文，生成一份毒舌又扎心的年度精神状态鉴定。",
+      "wav": "laughing-code-zh-9x16/vo/01_s01_input_hook.wav",
+      "vo_duration_sec": 6.252,
+      "f0_stats": {
+        "median_f0": 179.8,
+        "half1_f0": 179.8,
+        "half2_f0": 179.8
+      },
+      "scene_frames": 200,
+      "start_frame": 0,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 2,
+      "id": "s02_ssr_card",
+      "text": "看看 Laughing Code 的二零二六战报，直接抽出 S S R 称号：月球造梦产品经理。别人花二十三亿美元造巨型球幕，他花几个晚上就把月亮搬进了浏览器。",
+      "wav": "laughing-code-zh-9x16/vo/02_s02_ssr_card.wav",
+      "vo_duration_sec": 8.76,
+      "f0_stats": {
+        "median_f0": 172.0,
+        "half1_f0": 175.8,
+        "half2_f0": 166.7
+      },
+      "scene_frames": 275,
+      "start_frame": 200,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 3,
+      "id": "s03_data_pulse",
+      "text": "全年一百二十七条动态、一万四千次浏览，发帖高峰其实在晚上八点，凌晨发帖只占百分之二，当场打破深夜敲代码的刻板印象。",
+      "wav": "laughing-code-zh-9x16/vo/03_s03_data_pulse.wav",
+      "vo_duration_sec": 7.508,
+      "f0_stats": {
+        "median_f0": 190.5,
+        "half1_f0": 190.5,
+        "half2_f0": 188.3
+      },
+      "scene_frames": 238,
+      "start_frame": 475,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 4,
+      "id": "s04_four_acts",
+      "text": "四季折腾主线更是真实，从三月死磕五十次粒子跃迁、四月月球特效爆火却无人买单，一路进化到一万九千用户插件与五成新用户付费试用。",
+      "wav": "laughing-code-zh-9x16/vo/04_s04_four_acts.wav",
+      "vo_duration_sec": 9.104,
+      "f0_stats": {
+        "median_f0": 172.0,
+        "half1_f0": 172.0,
+        "half2_f0": 164.9
+      },
+      "scene_frames": 286,
+      "start_frame": 713,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 5,
+      "id": "s05_besties_prophecy",
+      "text": "它还能盘点你的年度赛博搭子，顺手给出二零二七预言：学会不再什么需求都亲自写代码，前提是先忍住打开 Cursor 的手。",
+      "wav": "laughing-code-zh-9x16/vo/05_s05_besties_prophecy.wav",
+      "vo_duration_sec": 7.049,
+      "f0_stats": {
+        "median_f0": 173.9,
+        "half1_f0": 173.0,
+        "half2_f0": 168.4
+      },
+      "scene_frames": 224,
+      "start_frame": 999,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 6,
+      "id": "s06_prompt_and_share",
+      "text": "右上角支持随时热改系统提示词重新生成，还能一键导出高清战报海报，带好预填文案直接在 X 点名好友接力。",
+      "wav": "laughing-code-zh-9x16/vo/06_s06_prompt_and_share.wav",
+      "vo_duration_sec": 6.44,
+      "f0_stats": {
+        "median_f0": 175.8,
+        "half1_f0": 179.8,
+        "half2_f0": 173.9
+      },
+      "scene_frames": 206,
+      "start_frame": 1223,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 7,
+      "id": "s07_cta",
+      "text": "现在就打开 X 年终总结，输入你的账号，测测你的二零二六专属年度人格。",
+      "wav": "laughing-code-zh-9x16/vo/07_s07_cta.wav",
+      "vo_duration_sec": 4.181,
+      "f0_stats": {
+        "median_f0": 164.9,
+        "half1_f0": 166.7,
+        "half2_f0": 163.3
+      },
+      "scene_frames": 140,
+      "start_frame": 1429,
+      "vo_offset_frames": 3
+    }
+  ]
+}

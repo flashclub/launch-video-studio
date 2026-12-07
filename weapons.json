@@ -1,0 +1,55 @@
+{
+  "schema": "launch-video-studio.weapons.v1",
+  "policy": "All weapons are deterministically gated per project by `projects/<slug>/visual-match-plan.json` (`REQUIRED` | `SELECTIVE` | `FORBIDDEN`). Never bypass `FORBIDDEN` modalities based on chat recency.",
+  "weapons": [
+    {
+      "key": "programmatic_remotion_motion",
+      "category": "Core Motion Engine",
+      "provider": "Remotion 4 + Shared Motion Primitives (`remotion/shared/`)",
+      "useFor": "Deterministic 30fps 9:16 (1080×1920) & 16:9 (1920×1080) product UI choreography, MultiStopCursor same-frame state sync, and 28 atomic motion modules × 15 pure visual styles.",
+      "highlight": "100% deterministic `state = f(frame)` animation with zero stale holds (>1.5s) and exact authentic brand SVGs/assets."
+    },
+    {
+      "key": "isolated_headless_capture",
+      "category": "Site & Repo Intelligence",
+      "provider": "Isolated `chrome-headless-shell` (`scripts/capture_site.mjs`)",
+      "useFor": "Multi-page 2x Retina DOM/CSS luminance & palette extraction, lazy-load hydration, cookie/banner scrubbing, and interactivity scoring.",
+      "highlight": "Runs strictly in an ephemeral sandbox profile — never touches personal Chrome sessions or cookies."
+    },
+    {
+      "key": "headless_live_screen_demo",
+      "category": "Live UI Interaction Recording",
+      "provider": "CDP Real Pointer + Adaptive Speed-Ramp (`scripts/record_live_demo.mjs`)",
+      "useFor": "Recording real interactive web apps, built-in HTML galleries, playgrounds, and filter tabs with adaptive 1x–5x idle decimation.",
+      "highlight": "Automatically marked `REQUIRED` when `interactivityScore >= 20` and `FORBIDDEN` on static text pages."
+    },
+    {
+      "key": "pure_style_255_corpus_router",
+      "category": "Visual & Weapon Decision Engine",
+      "provider": "255-Video / 2,661-Shot Corpus (`scripts/recommend_visual_plan.py`)",
+      "useFor": "Zero-context-bias scoring across 15 pure visual styles, linking single-video 640×360 HD storyboards (`assets/style-atlas/videos/*.jpg`), and enforcing `weapon_routing_plan`.",
+      "highlight": "Eliminates chat-recency style carryover and blocks inappropriate talking-heads or generic AI B-roll."
+    },
+    {
+      "key": "f0_locked_audio_and_sidechain_mix",
+      "category": "Voiceover, BGM & Broadcast Mix",
+      "provider": "Fish Audio / OpenAI / Free Edge-TTS + Suno V6 / Bundled BGM (`scripts/build_audio.py` & `scripts/render_and_mix.py`)",
+      "useFor": "DSP autocorrelation F0-pitch-locked narration, BPM-matched instrumental BGM archiving, synced tactile UI SFX, and 3.1kHz vocal-pocket sidechain ducking.",
+      "highlight": "Works out-of-the-box with zero API keys (`edge-tts` + 6 starter BGMs + 20 SFX) or Pro Fish Audio + Suno V6."
+    },
+    {
+      "key": "mulerun_video_and_greenscreen",
+      "category": "Optional AI Video & Keylight Cutout",
+      "provider": "MuleRun Multimodal Studio (`scripts/mulerun_video_studio.py` + `AlphaPresenterOverlay.tsx`)",
+      "useFor": "Borderless VP9 Alpha green-screen presenter cutouts and physical/lifestyle B-roll ONLY when explicitly permitted by `visual-match-plan.json`.",
+      "highlight": "3-frame border chroma sampling + adaptive despill + permanent local archiving in `assets/video-library/`."
+    },
+    {
+      "key": "five_gate_delivery_qa",
+      "category": "Automated QA Gate",
+      "provider": "Pixel-Diff + Spectral Audio + Faststart Verifier (`scripts/qa_video.py`)",
+      "useFor": "Verifying zero stale holds (>1.5s mid / >0.5s outro), full-duration BGM continuity, Telegram/Safari/iOS AAC-LC +faststart compatibility, and weapon policy compliance.",
+      "highlight": "Exports 1fps full-film storyboard + 1080p settled keyframes for mandatory visual inspection."
+    }
+  ]
+}

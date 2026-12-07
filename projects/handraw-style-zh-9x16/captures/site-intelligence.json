@@ -1,0 +1,183 @@
+{
+  "schema": "launch-video-studio.site-intelligence.v2",
+  "isolatedBrowserBinary": "node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "entryUrl": "http://127.0.0.1:18429/skills/handdraw-style-prompter/gallery/index.html",
+  "pagesCrawledCount": 1,
+  "pagesSummary": [
+    {
+      "role": "home",
+      "url": "http://127.0.0.1:18429/skills/handdraw-style-prompter/gallery/index.html",
+      "title": "Hand-drawn Style Gallery",
+      "scrollHeight": 5508,
+      "hydratedSteps": 9,
+      "sanitizedElements": 0,
+      "h1": [
+        "Hand-drawn Style Gallery"
+      ],
+      "h2Count": 11
+    }
+  ],
+  "brand": {
+    "title": "Hand-drawn Style Gallery",
+    "metaDescription": "",
+    "headerLogoSvgSaved": true,
+    "headerLogoImg": null,
+    "computedStyles": {
+      "htmlBg": "#F7F5F0",
+      "bodyBg": "#000000",
+      "bodyColor": "#24211E",
+      "bodyFont": "system-ui, \"Microsoft YaHei\", sans-serif",
+      "h1Font": "system-ui, \"Microsoft YaHei\", sans-serif",
+      "h1Color": "#24211E",
+      "h1Size": "26px",
+      "topBgColors": [
+        [
+          "#FFFFFF",
+          108
+        ],
+        [
+          "#FFFDF9",
+          87
+        ],
+        [
+          "#EEE9E0",
+          86
+        ],
+        [
+          "#EEE8DF",
+          10
+        ],
+        [
+          "#B74227",
+          5
+        ],
+        [
+          "#ECE8E2",
+          1
+        ]
+      ],
+      "topButtonColors": [
+        [
+          "#FFFFFF",
+          106
+        ],
+        [
+          "#B74227",
+          3
+        ]
+      ]
+    }
+  },
+  "aggregatedFacts": {
+    "allMetricsQuotes": [
+      "[/skills/handdraw-style-prompter/gallery/index.html] Quirky 60s-70s Retro Storybook Illustration",
+      "[/skills/handdraw-style-prompter/gallery/index.html] 80s Clean-Line Urban Pop Girl",
+      "[/skills/handdraw-style-prompter/gallery/index.html] 1980s-1990s Chinese Textbook Illustration",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Retro 70s Tactile Wool & Clay Stop-Motion Puppet",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Late-80s Cyberpunk Dark OVA Cel Anime",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Classic 60s-70s Xerox Cel Animation",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Classic 80s-90s Heroic Fantasy Cel Anime",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Vintage 70s European Comic Animation Cel",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Retro 90s Cel Anime & Korean Emotional Webtoon Illustration, Grainy Nostalgic Film Aesthetic",
+      "[/skills/handdraw-style-prompter/gallery/index.html] 复古日系赛璐璐与韩系情绪动画 / Retro 90s Cel Anime & Korean Mood Webtoon",
+      "[/skills/handdraw-style-prompter/gallery/index.html] Gucci 1970s Vintage Glamour Cinematic Editorial Photography"
+    ],
+    "pricingSignals": [
+      "#FB-001 FB Loose Ink-and-Wash Storybook Quentin Blake #FB-017 FB Dreamlike Clean-Line Sci-Fi Figure Jean Giraud / Moebius #FB-032 FB Minimalist Atmospheric Storybook & Vast Scale Contrast yang02010 #FB-045 FB Komako Sakai Textured Acrylic & Charcoal Storybook Komako Sakai #FB-059 FB Marianne Dubuc Gentle Forest Animal Watercolor Storybook Marianne Dubuc"
+    ],
+    "codeExamples": [],
+    "allHeadingsH2": [
+      "Prompt Examples",
+      "Style Index (372)",
+      "FA · Editorial & Humor Doodle (40)",
+      "FB · Picture Book & Watercolor (66)",
+      "FC · Modern Graphic & Pop (33)",
+      "FD · Japanese Contemporary & Manga (42)",
+      "FE · Chinese Traditional & Folk Craft (68)",
+      "FF · 3D Clay, Felt & Papercraft (19)",
+      "FG · Anime, Cel Animation & Retro Game (25)",
+      "FH · Mixed Media & Impasto Arts (44)",
+      "FI · Realistic, Photography & Cinematic Styles (35)"
+    ],
+    "allCtas": [
+      "手绘风",
+      "Styles",
+      "Layouts",
+      "Colors",
+      "Custom Library",
+      "Prompts",
+      "GitHub",
+      "X (@yang02010)",
+      "💬 Creator Community",
+      "🌐 中文",
+      "All 372",
+      "Editorial Humor 40",
+      "Picture Books 66",
+      "Modern Graphic 33",
+      "Japanese Contemporary 42",
+      "Chinese Traditional 68",
+      "3D Clay & Paper 19",
+      "Anime & Cel 25",
+      "Mixed Media 44",
+      "Realistic Photography 35",
+      "我的画风",
+      "我的收藏",
+      "1x",
+      "2x",
+      "3x"
+    ]
+  },
+  "liveDemoPlan": {
+    "shouldRecordLiveDemo": true,
+    "interactivityScore": 24,
+    "recommendedBrick": "live-demo-stage",
+    "targetUrl": "http://127.0.0.1:18429/skills/handdraw-style-prompter/gallery/index.html",
+    "targetRole": "home",
+    "rationale": "Detected interactive UI controls (score=24) on /skills/handdraw-style-prompter/gallery/index.html; live recording with idle speed-ramp adds authentic product proof.",
+    "actions": [
+      {
+        "type": "move",
+        "x": 960,
+        "y": 440,
+        "durationMs": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 1056,
+        "durationMs": 950
+      },
+      {
+        "type": "wait",
+        "ms": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 2200,
+        "durationMs": 950
+      }
+    ],
+    "actionsFile": "projects/handraw-style-zh-9x16/captures/recommended-live-actions.json"
+  },
+  "capturedFiles": [
+    {
+      "role": "home",
+      "file": "projects/handraw-style-zh-9x16/captures/01-hero.png",
+      "y": 0
+    },
+    {
+      "role": "home",
+      "file": "projects/handraw-style-zh-9x16/captures/02-core-ui.png",
+      "y": 1315
+    },
+    {
+      "role": "home",
+      "file": "projects/handraw-style-zh-9x16/captures/03-proof-metrics.png",
+      "y": 2746
+    },
+    {
+      "role": "home",
+      "file": "projects/handraw-style-zh-9x16/captures/04-workflow-or-pricing.png",
+      "y": 4285
+    }
+  ]
+}

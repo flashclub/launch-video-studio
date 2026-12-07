@@ -1,0 +1,151 @@
+{
+  "schema": "launch-video-studio.site-intelligence.v2",
+  "isolatedBrowserBinary": "node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "entryUrl": "https://paipiange.com/software/desktopdance.html",
+  "pagesCrawledCount": 1,
+  "pagesSummary": [
+    {
+      "role": "home",
+      "url": "https://paipiange.com/software/desktopdance.html",
+      "title": "DesktopDance：把桌面图标拼成小人，让它在桌面上跳舞 - 拍片哥AI",
+      "scrollHeight": 4895,
+      "hydratedSteps": 8,
+      "sanitizedElements": 0,
+      "h1": [
+        "把桌面图标拼成小人，让它在桌面上跳舞"
+      ],
+      "h2Count": 9
+    }
+  ],
+  "brand": {
+    "title": "DesktopDance：把桌面图标拼成小人，让它在桌面上跳舞 - 拍片哥AI",
+    "metaDescription": "DesktopDance（桌面图标跳舞）拍片哥版：桌面图标拼成小人，跟着电脑正在放的歌打篮球，或轮着摆 99 个 AI 姿势。不移动任何文件，Windows 与 macOS 都能用，非商业免费。",
+    "headerLogoSvgSaved": false,
+    "headerLogoImg": null,
+    "computedStyles": {
+      "htmlBg": "#000000",
+      "bodyBg": "#FFFFFF",
+      "bodyColor": "#0F172A",
+      "bodyFont": "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "h1Font": "Inter, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "h1Color": "#0F172A",
+      "h1Size": "41.6px",
+      "topBgColors": [
+        [
+          "#F8FAFC",
+          9
+        ],
+        [
+          "#FFFFFF",
+          5
+        ],
+        [
+          "#F5F3FF",
+          1
+        ]
+      ],
+      "topButtonColors": [
+        [
+          "#F8FAFC",
+          4
+        ],
+        [
+          "#FFFFFF",
+          3
+        ]
+      ]
+    }
+  },
+  "aggregatedFacts": {
+    "allMetricsQuotes": [],
+    "pricingSignals": [],
+    "codeExamples": [],
+    "allHeadingsH2": [
+      "两套动作：打篮球，或者摆 99 个姿势",
+      "它听的是电脑正在放的声音",
+      "它会不会弄乱我的桌面",
+      "Windows：怎么开始",
+      "Mac：怎么开始",
+      "已知限制，也写在前面",
+      "适合谁",
+      "一点说明",
+      "相关工具推荐"
+    ],
+    "allCtas": [
+      "拍片哥AI",
+      "案例图库",
+      "手绘风格",
+      "AI教程",
+      "Agent Skills",
+      "免费工具",
+      "有趣的网站",
+      "福利羊毛",
+      "拍片哥女装",
+      "分享",
+      "关于",
+      "首页",
+      "ai-pose-gallery-zh",
+      "GitHub Releases",
+      "GitHub Desktop：不想背 Git 命令？先用 GitHub Desk…",
+      "0 A.D.：想玩即时战略又不必买资料片：开源的 0 A.D.",
+      "7-Zip：解压软件不用装“全家桶”：7-Zip 小、快、右键…",
+      "86Box：想准确模拟老 PC：86Box 像一台可配置的 3…",
+      "夸克网盘直接下载",
+      "GitHub",
+      "返回免费工具"
+    ]
+  },
+  "liveDemoPlan": {
+    "shouldRecordLiveDemo": false,
+    "interactivityScore": 0,
+    "recommendedBrick": "stacked-3d-cascade",
+    "targetUrl": "https://paipiange.com/software/desktopdance.html",
+    "targetRole": "home",
+    "rationale": "Site is primarily editorial/static copy (score=0); prefer native AE catalog bricks (stacked-3d-cascade / cost-bill-compare) over raw screen-recording.",
+    "actions": [
+      {
+        "type": "move",
+        "x": 960,
+        "y": 440,
+        "durationMs": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 1056,
+        "durationMs": 950
+      },
+      {
+        "type": "wait",
+        "ms": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 2200,
+        "durationMs": 950
+      }
+    ],
+    "actionsFile": "projects/desktopdance-zh-9x16/captures/recommended-live-actions.json"
+  },
+  "capturedFiles": [
+    {
+      "role": "home",
+      "file": "projects/desktopdance-zh-9x16/captures/01-hero.png",
+      "y": 0
+    },
+    {
+      "role": "home",
+      "file": "projects/desktopdance-zh-9x16/captures/02-core-ui.png",
+      "y": 1144
+    },
+    {
+      "role": "home",
+      "file": "projects/desktopdance-zh-9x16/captures/03-proof-metrics.png",
+      "y": 2288
+    },
+    {
+      "role": "home",
+      "file": "projects/desktopdance-zh-9x16/captures/04-workflow-or-pricing.png",
+      "y": 3431
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "type": "clickAt",
+    "absX": 1372,
+    "absY": 38,
+    "selector": "#lang-btn",
+    "label": "切换中文",
+    "waitMs": 280
+  },
+  {
+    "type": "smoothScroll",
+    "toY": 460,
+    "durationMs": 850
+  },
+  {
+    "type": "clickAt",
+    "absX": 220,
+    "absY": 360,
+    "label": "查看画风卡片",
+    "waitMs": 450
+  },
+  {
+    "type": "smoothScroll",
+    "toY": 1320,
+    "durationMs": 1100
+  },
+  {
+    "type": "smoothScroll",
+    "toY": 2240,
+    "durationMs": 1100
+  }
+]

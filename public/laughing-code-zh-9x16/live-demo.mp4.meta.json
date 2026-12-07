@@ -1,0 +1,12 @@
+{
+  "isolatedBrowser": "chrome-headless-shell",
+  "url": "http://127.0.0.1:3023/@laughing_code",
+  "out_mp4": "public/laughing-code-zh-9x16/live-demo.mp4",
+  "raw_frames": 73,
+  "kept_frames": 56,
+  "idle_frames_dropped": 17,
+  "raw_duration_sec": 4.87,
+  "ramped_duration_sec": 3.73,
+  "effective_speedup": 1.31,
+  "speed_badge": "1.31× LIVE SPEED-RAMP"
+}

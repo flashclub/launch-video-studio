@@ -1,0 +1,27 @@
+# Dependencies & Build
+node_modules/
+.next/
+tsconfig.tsbuildinfo
+
+# Secrets (NEVER commit real API keys!)
+.env
+.env.*
+!.env.example
+
+# Local Audio Cache & Scratch
+assets/vo-cache/
+.scratch/
+__pycache__/
+*.pyc
+
+# Rendered Video Outputs & Intermediate QA Frames
+out/*.mp4
+out/*.webm
+out/*.png
+projects/*/qa/
+projects/*/captures/*.png
+projects/*/captures/*.jpg
+
+# OS
+.DS_Store
+Thumbs.db

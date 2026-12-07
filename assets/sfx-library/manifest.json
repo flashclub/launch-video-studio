@@ -1,0 +1,84 @@
+{
+  "clips": [
+    {
+      "id": "el_brand_chime",
+      "file": "assets/sfx-library/el_brand_chime.mp3"
+    },
+    {
+      "id": "el_cert_lock_v2",
+      "file": "assets/sfx-library/el_cert_lock_v2.mp3"
+    },
+    {
+      "id": "el_drop_impact",
+      "file": "assets/sfx-library/el_drop_impact.mp3"
+    },
+    {
+      "id": "el_glass_click",
+      "file": "assets/sfx-library/el_glass_click.mp3"
+    },
+    {
+      "id": "el_glitch_zap",
+      "file": "assets/sfx-library/el_glitch_zap.mp3"
+    },
+    {
+      "id": "el_refusal_slam",
+      "file": "assets/sfx-library/el_refusal_slam.mp3"
+    },
+    {
+      "id": "el_shatter_override",
+      "file": "assets/sfx-library/el_shatter_override.mp3"
+    },
+    {
+      "id": "el_uv_crystalline_v2",
+      "file": "assets/sfx-library/el_uv_crystalline_v2.mp3"
+    },
+    {
+      "id": "el_uv_scan",
+      "file": "assets/sfx-library/el_uv_scan.mp3"
+    },
+    {
+      "id": "el_whip_whoosh",
+      "file": "assets/sfx-library/el_whip_whoosh.mp3"
+    },
+    {
+      "id": "elevenlabs-glass-whoosh-lock",
+      "file": "assets/sfx-library/elevenlabs-glass-whoosh-lock.mp3"
+    },
+    {
+      "id": "evolink_crystalline_resolve",
+      "file": "assets/sfx-library/evolink_crystalline_resolve.mp3"
+    },
+    {
+      "id": "evolink_deep_cinema_swell",
+      "file": "assets/sfx-library/evolink_deep_cinema_swell.mp3"
+    },
+    {
+      "id": "evolink_silk_whoosh",
+      "file": "assets/sfx-library/evolink_silk_whoosh.mp3"
+    },
+    {
+      "id": "evolink_soft_alert_pulse",
+      "file": "assets/sfx-library/evolink_soft_alert_pulse.mp3"
+    },
+    {
+      "id": "evolink_tactile_click_bloom",
+      "file": "assets/sfx-library/evolink_tactile_click_bloom.mp3"
+    },
+    {
+      "id": "fashion_shutter_flash",
+      "file": "assets/sfx-library/fashion_shutter_flash.mp3"
+    },
+    {
+      "id": "fashion_silk_sparkle_chime",
+      "file": "assets/sfx-library/fashion_silk_sparkle_chime.mp3"
+    },
+    {
+      "id": "vellum_odometer_flutter",
+      "file": "assets/sfx-library/vellum_odometer_flutter.mp3"
+    },
+    {
+      "id": "vellum_strobe_bass_hit",
+      "file": "assets/sfx-library/vellum_strobe_bass_hit.mp3"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "policy": "Permanent archive of full-length instrumental BGM masters across 112-130 BPM product archetypes.",
+  "tracks": [
+    {
+      "id": "handraw-art-gallery-112bpm-t0",
+      "title": "Handraw Art Gallery 112Bpm T0",
+      "style": "Warm Editorial Indie Pop, Art Gallery Acoustic Groove, Light Pizzicato & Rhodes, Instrumental, 112 BPM",
+      "bpm": 112,
+      "tags": [
+        "warm-paper",
+        "editorial",
+        "illustration",
+        "gallery",
+        "catalog",
+        "creative",
+        "bright",
+        "112bpm"
+      ],
+      "file": "assets/bgm-library/handraw-art-gallery-112bpm-t0.mp3",
+      "raw_master": "assets/bgm-library/handraw-art-gallery-112bpm-t0.mp3",
+      "raw_status": "archived_locally"
+    },
+    {
+      "id": "laughing-wrapped-indie-116bpm-t0",
+      "title": "Laughing Wrapped Indie 116Bpm T0",
+      "style": "Indie Electro-Pop, Warm Editorial Tech Funk, Creator Product Commercial, Instrumental, 116 BPM",
+      "bpm": 116,
+      "tags": [
+        "indie",
+        "warm",
+        "creator",
+        "saas",
+        "editorial",
+        "pop",
+        "bright",
+        "116bpm"
+      ],
+      "file": "assets/bgm-library/laughing-wrapped-indie-116bpm-t0.mp3",
+      "raw_master": "assets/bgm-library/laughing-wrapped-indie-116bpm-t0.mp3",
+      "raw_status": "archived_locally"
+    },
+    {
+      "id": "desktopdance-disco-bounce-120bpm-t0",
+      "title": "Desktopdance Disco Bounce 120Bpm T0",
+      "style": "Electro-Funk Bounce, Playful Creative App Pop, Nu-Disco Groove, Instrumental, 120 BPM",
+      "bpm": 120,
+      "tags": [
+        "playful",
+        "disco",
+        "bounce",
+        "desktop",
+        "app",
+        "pop",
+        "bright",
+        "120bpm"
+      ],
+      "file": "assets/bgm-library/desktopdance-disco-bounce-120bpm-t0.mp3",
+      "raw_master": "assets/bgm-library/desktopdance-disco-bounce-120bpm-t0.mp3",
+      "raw_status": "archived_locally"
+    },
+    {
+      "id": "chic-lookbook-disco-124bpm",
+      "title": "Chic Lookbook Disco 124Bpm",
+      "style": "Nu-Disco, Shibuya Future-Pop, Visual Catalog & Fashion Lookbook, Instrumental, 124 BPM",
+      "bpm": 124,
+      "tags": [
+        "fashion",
+        "chic",
+        "disco",
+        "pastel",
+        "lookbook",
+        "catalog",
+        "pop",
+        "bright",
+        "124bpm"
+      ],
+      "file": "assets/bgm-library/chic-lookbook-disco-124bpm.mp3",
+      "raw_master": "assets/bgm-library/chic-lookbook-disco-124bpm.mp3",
+      "raw_status": "archived_locally"
+    },
+    {
+      "id": "dark-cyber-electro-128bpm",
+      "title": "Dark Cyber Electro 128Bpm",
+      "style": "Dark Cyberpunk Electro-House, Precision Infrastructure & Security Pulse, Instrumental, 128 BPM",
+      "bpm": 128,
+      "tags": [
+        "tech",
+        "cyber",
+        "dark",
+        "synth",
+        "electronic",
+        "infra",
+        "security",
+        "pulse",
+        "128bpm"
+      ],
+      "file": "assets/bgm-library/dark-cyber-electro-128bpm.mp3",
+      "raw_master": "assets/bgm-library/dark-cyber-electro-128bpm.mp3",
+      "raw_status": "archived_locally"
+    },
+    {
+      "id": "clean-minimal-tech-130bpm",
+      "title": "Clean Minimal Tech 130Bpm",
+      "style": "Clean Minimal Tech-House, Crisp Daylight DevTool & API Commercial, Instrumental, 130 BPM",
+      "bpm": 130,
+      "tags": [
+        "tech",
+        "minimal",
+        "electronic",
+        "precision",
+        "devtool",
+        "api",
+        "saas",
+        "pulse",
+        "130bpm"
+      ],
+      "file": "assets/bgm-library/clean-minimal-tech-130bpm.mp3",
+      "raw_master": "assets/bgm-library/clean-minimal-tech-130bpm.mp3",
+      "raw_status": "archived_locally"
+    }
+  ]
+}

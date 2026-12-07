@@ -1,0 +1,12 @@
+{
+  "isolatedBrowser": "chrome-headless-shell",
+  "url": "http://127.0.0.1:18429/skills/handdraw-style-prompter/gallery/index.html",
+  "out_mp4": "public/handraw-style-zh-9x16/live-demo.mp4",
+  "raw_frames": 101,
+  "kept_frames": 83,
+  "idle_frames_dropped": 18,
+  "raw_duration_sec": 6.73,
+  "ramped_duration_sec": 5.53,
+  "effective_speedup": 1.22,
+  "speed_badge": "1.22× LIVE SPEED-RAMP"
+}

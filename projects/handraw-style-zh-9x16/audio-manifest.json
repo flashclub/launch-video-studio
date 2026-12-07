@@ -1,0 +1,109 @@
+{
+  "slug": "handraw-style-zh-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice_id": "7f92f8afb8ec43bf81429cc1c9199cb1",
+  "total_frames": 2282,
+  "total_duration_sec": 76.067,
+  "bgm_master_path": "assets/bgm-library/handraw-art-gallery-112bpm-t0.mp3",
+  "sfx": {
+    "evolink_silk_whoosh.mp3": "handraw-style-zh-9x16/sfx/evolink_silk_whoosh.mp3",
+    "evolink_tactile_click_bloom.mp3": "handraw-style-zh-9x16/sfx/evolink_tactile_click_bloom.mp3",
+    "evolink_crystalline_resolve.mp3": "handraw-style-zh-9x16/sfx/evolink_crystalline_resolve.mp3",
+    "el_cert_lock_v2.mp3": "handraw-style-zh-9x16/sfx/el_cert_lock_v2.mp3",
+    "el_brand_chime.mp3": "handraw-style-zh-9x16/sfx/el_brand_chime.mp3"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "id": "s01_pain_to_brand_hook",
+      "text": "用 A I 画图最怕形容不出画风、排不好版面。在 GitHub 收获八千六百星的开源项目手绘风，把三百七十二种画风、一百七十种排版与三十六种经典单色全部做成了编号词典。",
+      "wav": "handraw-style-zh-9x16/vo/01_s01_pain_to_brand_hook.wav",
+      "vo_duration_sec": 13.204,
+      "f0_stats": {
+        "median_f0": 213.3,
+        "half1_f0": 216.2,
+        "half2_f0": 210.5
+      },
+      "scene_frames": 409,
+      "start_frame": 0,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 2,
+      "id": "s02_gallery_live_filter",
+      "text": "打开内置离线画廊，从社论幽默、绘本水彩、现代波普到国风传统水墨，九大分类一目了然。点开任意卡片就能放大预览，一键复制实测过的中英双语提示词。",
+      "wav": "handraw-style-zh-9x16/vo/02_s02_gallery_live_filter.wav",
+      "vo_duration_sec": 12.736,
+      "f0_stats": {
+        "median_f0": 219.2,
+        "half1_f0": 225.4,
+        "half2_f0": 219.2
+      },
+      "scene_frames": 395,
+      "start_frame": 409,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 3,
+      "id": "s03_layouts_and_sc021",
+      "text": "不知道怎么构图时，直接选排版编号。社媒卡片、金字塔信息图、四格漫画分镜与电商主图全部开箱即用，还有热门的 S C 零二一双拼图型，把真实照片自然转译成手绘故事。",
+      "wav": "handraw-style-zh-9x16/vo/03_s03_layouts_and_sc021.wav",
+      "vo_duration_sec": 13.121,
+      "f0_stats": {
+        "median_f0": 219.2,
+        "half1_f0": 225.4,
+        "half2_f0": 216.2
+      },
+      "scene_frames": 406,
+      "start_frame": 804,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 4,
+      "id": "s04_colors_and_dual_mode",
+      "text": "再配上克莱因蓝、鼠尾草绿或柿子橙等三十六种经典单色，画面质感立刻统一。同一组编号还能随时在纯图模式与图文一体海报模式之间切换，让书法标题与插画融为一体。",
+      "wav": "handraw-style-zh-9x16/vo/04_s04_colors_and_dual_mode.wav",
+      "vo_duration_sec": 13.833,
+      "f0_stats": {
+        "median_f0": 225.4,
+        "half1_f0": 228.6,
+        "half2_f0": 225.4
+      },
+      "scene_frames": 427,
+      "start_frame": 1210,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 5,
+      "id": "s05_smart_skill_workflows",
+      "text": "装进 Codex 后甚至不用记编号，直接说出想法就能智能推荐画风配色。把整篇文章或字幕发给它，还能自动提炼隐喻封面、批量规划全篇统一插图并回填 Markdown。",
+      "wav": "handraw-style-zh-9x16/vo/05_s05_smart_skill_workflows.wav",
+      "vo_duration_sec": 12.888,
+      "f0_stats": {
+        "median_f0": 222.2,
+        "half1_f0": 228.6,
+        "half2_f0": 219.2
+      },
+      "scene_frames": 399,
+      "start_frame": 1637,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 6,
+      "id": "s06_cta_open_source",
+      "text": "项目完全免费开源，并且支持商业使用。去 GitHub 搜索 handraw style，一键拥有你的专属视觉总监。",
+      "wav": "handraw-style-zh-9x16/vo/06_s06_cta_open_source.wav",
+      "vo_duration_sec": 7.644,
+      "f0_stats": {
+        "median_f0": 216.2,
+        "half1_f0": 219.2,
+        "half2_f0": 207.8
+      },
+      "scene_frames": 246,
+      "start_frame": 2036,
+      "vo_offset_frames": 3
+    }
+  ]
+}

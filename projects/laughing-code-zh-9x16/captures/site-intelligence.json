@@ -1,0 +1,210 @@
+{
+  "schema": "launch-video-studio.site-intelligence.v2",
+  "isolatedBrowserBinary": "node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "entryUrl": "http://127.0.0.1:3023/@laughing_code",
+  "pagesCrawledCount": 1,
+  "pagesSummary": [
+    {
+      "role": "home",
+      "url": "http://127.0.0.1:3023/@laughing_code",
+      "title": "@laughing_code 的 2026 X 年度鉴定：「月球造梦产品经理」",
+      "scrollHeight": 8931,
+      "hydratedSteps": 15,
+      "sanitizedElements": 0,
+      "h1": [
+        "输入你的 X 主页链接，生成专属年终总结"
+      ],
+      "h2Count": 9
+    }
+  ],
+  "brand": {
+    "title": "@laughing_code 的 2026 X 年度鉴定：「月球造梦产品经理」",
+    "metaDescription": "",
+    "headerLogoSvgSaved": false,
+    "headerLogoImg": null,
+    "computedStyles": {
+      "htmlBg": "#F6F4EF",
+      "bodyBg": "#F6F4EF",
+      "bodyColor": "#17171B",
+      "bodyFont": "-apple-system, \"system-ui\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+      "h1Font": "-apple-system, \"system-ui\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Segoe UI\", sans-serif",
+      "h1Color": "#17171B",
+      "h1Size": "32px",
+      "topBgColors": [
+        [
+          "#F1EEE7",
+          47
+        ],
+        [
+          "#CC4A28",
+          14
+        ],
+        [
+          "#FFFFFF",
+          13
+        ],
+        [
+          "#F6F4EF",
+          9
+        ],
+        [
+          "#EAF6EE",
+          5
+        ],
+        [
+          "#17171B",
+          4
+        ],
+        [
+          "#E4DFD4",
+          4
+        ],
+        [
+          "#22924E",
+          1
+        ],
+        [
+          "#FCFBF9",
+          1
+        ],
+        [
+          "#FDECEC",
+          1
+        ],
+        [
+          "#FF6B3D",
+          1
+        ],
+        [
+          "#000000",
+          1
+        ]
+      ],
+      "topButtonColors": [
+        [
+          "#F1EEE7",
+          6
+        ],
+        [
+          "#CC4A28",
+          2
+        ],
+        [
+          "#141419",
+          1
+        ]
+      ]
+    }
+  },
+  "aggregatedFacts": {
+    "allMetricsQuotes": [
+      "[/@laughing_code] 模型 group/auto-gpt-6 · 耗时 61.1s · 8417 tokens",
+      "[/@laughing_code] Vegas spent $2.3 billion to build the Sphere. I spent a few nights, a cup of coffee, and a 13-inch laptop to bring it to the browser.",
+      "[/@laughing_code] 更离谱的是，4 月 9 日你自己总结了这个反差：月球特效获得 6k+ 浏览，还有 @threejs 官方转发；而你开发的 API usage tracker extension，却几乎无人问津。"
+    ],
+    "pricingSignals": [],
+    "codeExamples": [],
+    "allHeadingsH2": [
+      "正在准备任务...",
+      "月球造梦产品经理",
+      "laughing code",
+      "🎭 年度 X 人格鉴定：月球造梦产品经理",
+      "📈 2026 四季折腾主线",
+      "🌙 作息罪证与年度执念",
+      "🤝 年度赛博搭子鉴赏",
+      "🔮 2027 精神状态预言",
+      "系统提示词调试"
+    ],
+    "allCtas": [
+      "X 年终总结",
+      "提示词调试",
+      "编辑 prompts/system.md",
+      "生成年终总结",
+      "用演示数据快速跑通流程",
+      "复制结果链接",
+      "← 返回新建任务",
+      "用最新提示词重新生成",
+      "重新抓取并生成",
+      "⬇ 下载高清战报图 PNG",
+      "𝕏 一键发推点名搭子",
+      "复制发推文案",
+      "复制 /@laughing_code 短链",
+      "@laughing_code",
+      "复制 Markdown",
+      "下载 .md",
+      "复制链接",
+      "刷新列表",
+      "删除",
+      "关闭",
+      "从磁盘重新读取",
+      "保存到 prompts/system.md",
+      "保存并重跑当前用户"
+    ]
+  },
+  "liveDemoPlan": {
+    "shouldRecordLiveDemo": true,
+    "interactivityScore": 44,
+    "recommendedBrick": "live-demo-stage",
+    "targetUrl": "http://127.0.0.1:3023/@laughing_code",
+    "targetRole": "home",
+    "rationale": "Detected interactive UI controls (score=44) on /@laughing_code; live recording with idle speed-ramp adds authentic product proof.",
+    "actions": [
+      {
+        "type": "smoothScroll",
+        "toY": 810,
+        "durationMs": 700
+      },
+      {
+        "type": "clickAt",
+        "absX": 720,
+        "absY": 1070,
+        "selector": "#share-tweet-textarea",
+        "label": "发推预览文案",
+        "waitMs": 260
+      },
+      {
+        "type": "move",
+        "x": 960,
+        "y": 440,
+        "durationMs": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 1056,
+        "durationMs": 950
+      },
+      {
+        "type": "wait",
+        "ms": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 2200,
+        "durationMs": 950
+      }
+    ],
+    "actionsFile": "projects/laughing-code-zh-9x16/captures/recommended-live-actions.json"
+  },
+  "capturedFiles": [
+    {
+      "role": "home",
+      "file": "projects/laughing-code-zh-9x16/captures/01-hero.png",
+      "y": 0
+    },
+    {
+      "role": "home",
+      "file": "projects/laughing-code-zh-9x16/captures/02-core-ui.png",
+      "y": 2065
+    },
+    {
+      "role": "home",
+      "file": "projects/laughing-code-zh-9x16/captures/03-proof-metrics.png",
+      "y": 4548
+    },
+    {
+      "role": "home",
+      "file": "projects/laughing-code-zh-9x16/captures/04-workflow-or-pricing.png",
+      "y": 6822
+    }
+  ]
+}
