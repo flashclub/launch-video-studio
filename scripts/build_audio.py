@@ -42,11 +42,12 @@ SFX_LIB_DIR = STUDIO_ROOT / "assets" / "sfx-library"
 FFMPEG = os.environ.get("FFMPEG_BIN") or shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 FFPROBE = os.environ.get("FFPROBE_BIN") or shutil.which("ffprobe") or "/opt/homebrew/bin/ffprobe"
 
+# Locked studio narrator roster (verified across flagship zh/en launch films — zero aged documentary voices):
 DEFAULT_FISH_VOICES = {
-    ("zh", "female"): "7f92f8afb8ec43bf81429cc1c9199cb1",
-    ("zh", "male"): "59cb5986671546eaa6ca8ae6f29f6d22",
-    ("en", "male"): "802e3bc2b27e49c2995d23ef70e6ac89",
-    ("en", "female"): "7f92f8afb8ec43bf81429cc1c9199cb1",
+    ("zh", "female"): "7f92f8afb8ec43bf81429cc1c9199cb1",  # AD学姐 (young editorial female, ~215Hz, HandrawStyle)
+    ("zh", "male"): "5928fe2a0ee04cecad343c0af1089f12",    # 活力科技男声 (energetic young tech male, ~168Hz, DesktopDance/LaughingCode)
+    ("en", "male"): "a80cf1a25ee848c78d61ebcbe68be474",    # American Tech Review Voice (young tech male)
+    ("en", "female"): "0af969cba6c24e74b5600d6df78e8975",  # Clear English Editorial Female
 }
 
 
@@ -86,8 +87,8 @@ def measure_f0(wav_path: pathlib.Path, gender: str = "female") -> dict[str, floa
         check=True,
     )
     y = np.frombuffer(r.stdout, dtype=np.float32)
-    # Female band: 145..320 Hz (lag 50..110); Male band: 85..215 Hz (lag 74..188)
-    min_lag, max_lag, fallback_hz = (50, 111, 220.0) if gender == "female" else (74, 189, 155.0)
+    # Female band: 145..320 Hz (lag 50..110); Energetic Tech Male band: 85..242 Hz (lag 66..188)
+    min_lag, max_lag, fallback_hz = (50, 111, 220.0) if gender == "female" else (66, 189, 168.0)
 
     def seg_f0(arr: np.ndarray) -> float:
         vals: list[float] = []
@@ -265,9 +266,9 @@ def select_or_generate_bgm(spec: dict[str, Any], env: dict[str, str]) -> str:
         except Exception as e:
             print(f"[BGM Fallback] Custom Suno V6 generation skipped ({e}); matching bundled studio library.")
 
-    # 3. Match closest BPM + mood tags from bundled studio BGM library
+    # 3. Match closest BPM + semantic domain tags + negative valence guard from bundled studio BGM library
     target_bpm = int(spec.get("bgm_bpm") or 120)
-    mood_blob = f"{spec.get('bgm_style', '')} {spec.get('bgm_mood', '')}".lower()
+    mood_blob = f"{spec.get('slug', '')} {spec.get('bgm_style', '')} {spec.get('bgm_mood', '')}".lower()
     best_path: pathlib.Path | None = None
     best_score = -999.0
     for tr in tracks:
@@ -276,9 +277,10 @@ def select_or_generate_bgm(spec: dict[str, Any], env: dict[str, str]) -> str:
         if not cand.exists():
             continue
         tbpm = int(tr.get("bpm") or 120)
-        bpm_penalty = abs(tbpm - target_bpm) * 0.6
-        tag_bonus = sum(4.0 for tg in (tr.get("tags") or []) if str(tg).lower() in mood_blob)
-        sc = 100.0 - bpm_penalty + tag_bonus
+        bpm_penalty = abs(tbpm - target_bpm) * 0.55
+        tag_bonus = sum(5.5 for tg in (tr.get("tags") or []) if str(tg).lower() in mood_blob)
+        avoid_penalty = sum(14.0 for ak in (tr.get("avoid_keywords") or []) if str(ak).lower() in mood_blob)
+        sc = 100.0 - bpm_penalty + tag_bonus - avoid_penalty
         if sc > best_score:
             best_score = sc
             best_path = cand
@@ -350,12 +352,17 @@ def main() -> None:
     manifest_rows: list[dict[str, Any]] = []
 
     def is_pitch_ok(st: dict[str, float], base: float | None) -> tuple[bool, float]:
+        intra_spread = abs(st["half1_f0"] - st["half2_f0"])
         if base is None:
-            spread = abs(st["half1_f0"] - st["half2_f0"])
-            lo, hi = (185.0, 255.0) if gender == "female" else (110.0, 195.0)
-            return (spread <= 18.0 and lo <= st["median_f0"] <= hi), round(spread, 1)
-        dev = max(abs(st["median_f0"] - base), abs(st["half1_f0"] - base), abs(st["half2_f0"] - base))
-        return dev <= 16.0, round(dev, 1)
+            lo, hi = (185.0, 255.0) if gender == "female" else (138.0, 205.0)
+            band_pen = 0.0 if (lo <= st["median_f0"] <= hi) else min(abs(st["median_f0"] - lo), abs(st["median_f0"] - hi))
+            ok = (intra_spread <= 16.0) and (band_pen == 0.0)
+            return ok, round(intra_spread + band_pen, 1)
+        inter_dev = max(abs(st["median_f0"] - base), abs(st["half1_f0"] - base), abs(st["half2_f0"] - base))
+        # Enforce BOTH inter-cue lock (<= 16 Hz from baseline) AND intra-cue stability (<= 16 Hz half1->half2)
+        ok = (inter_dev <= 16.0) and (intra_spread <= 16.0)
+        cost = max(inter_dev, intra_spread) + 0.35 * intra_spread
+        return ok, round(cost, 1)
 
     for idx, sc in enumerate(scenes):
         sc_id = str(sc["id"])
@@ -374,7 +381,7 @@ def main() -> None:
                 need_synth = False
 
         if need_synth:
-            max_tries = 5
+            max_tries = 6
             best_tmp: pathlib.Path | None = None
             best_stats: dict[str, float] | None = None
             best_dev = 999.0

@@ -6,8 +6,8 @@ export const runtime = "nodejs";
 
 const APP_ROOT = process.cwd();
 const ALLOWED_ROOTS: Record<string, string> = {
-  out: path.resolve(APP_ROOT, "out"),
-  atlas: path.resolve(APP_ROOT, "assets", "style-atlas", "videos"),
+  out: path.resolve(/*turbopackIgnore: true*/ APP_ROOT, "out"),
+  atlas: path.resolve(/*turbopackIgnore: true*/ APP_ROOT, "assets", "style-atlas", "videos"),
 };
 
 const MIME_MAP: Record<string, string> = {
@@ -40,8 +40,13 @@ export async function GET(
   if (!target.startsWith(rootDir + path.sep) || !contentType) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
-  if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ target) || !fs.statSync(/*turbopackIgnore: true*/ target).isFile()) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+  const realRoot = fs.realpathSync(/*turbopackIgnore: true*/ rootDir);
+  const realTarget = fs.realpathSync(/*turbopackIgnore: true*/ target);
+  if (!realTarget.startsWith(realRoot + path.sep)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   const stat = fs.statSync(target);

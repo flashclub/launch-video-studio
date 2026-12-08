@@ -1,0 +1,117 @@
+{
+  "slug": "echomimic-v3-zh-9x16",
+  "provider": "fish",
+  "voice": "5928fe2a0ee04cecad343c0af1089f12",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 1961,
+  "total_duration_sec": 65.367,
+  "bgm_master_path": "assets/bgm-library/clean-minimal-tech-130bpm.mp3",
+  "sfx": {
+    "evolink_silk_whoosh.mp3": "echomimic-v3-zh-9x16/sfx/evolink_silk_whoosh.mp3",
+    "evolink_tactile_click_bloom.mp3": "echomimic-v3-zh-9x16/sfx/evolink_tactile_click_bloom.mp3",
+    "evolink_crystalline_resolve.mp3": "echomimic-v3-zh-9x16/sfx/evolink_crystalline_resolve.mp3",
+    "el_cert_lock_v2.mp3": "echomimic-v3-zh-9x16/sfx/el_cert_lock_v2.mp3",
+    "el_brand_chime.mp3": "echomimic-v3-zh-9x16/sfx/el_brand_chime.mp3",
+    "el_whip_whoosh.mp3": "echomimic-v3-zh-9x16/sfx/el_whip_whoosh.mp3"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "id": "s01_polarity_hook",
+      "text": "做数字人视频最怕模型臃肿，动辄百亿参数吃满显存，口型、手势和唱歌还得拆成好几套工具拼凑。蚂蚁集团最新开源的 EchoMimic 三代，只用十三亿参数就统一了多模态与多任务人体动画。",
+      "caption": "告别百亿参数臃肿拼凑 · 1.3B 单一模型统一多任务人体动画",
+      "wav": "echomimic-v3-zh-9x16/vo/01_s01_polarity_hook.wav",
+      "vo_duration_sec": 11.726,
+      "f0_stats": {
+        "median_f0": 168.4,
+        "half1_f0": 160.0,
+        "half2_f0": 173.9
+      },
+      "scene_frames": 364,
+      "start_frame": 0,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 2,
+      "id": "s02_soup_of_tasks_modals",
+      "text": "它独创多任务与多模态双融合架构，一套权重同时打通文生视频、图生视频、首尾帧控制与全身口型同步。配合耦合解耦交叉注意力，在不同去噪阶段动态分配音频、图像与文本权重。",
+      "caption": "Soup-of-Tasks × Soup-of-Modals · 五类任务与三路模态一统",
+      "wav": "echomimic-v3-zh-9x16/vo/02_s02_soup_of_tasks_modals.wav",
+      "vo_duration_sec": 12.109,
+      "f0_stats": {
+        "median_f0": 166.7,
+        "half1_f0": 170.2,
+        "half2_f0": 159.2
+      },
+      "scene_frames": 376,
+      "start_frame": 364,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 3,
+      "id": "s03_multiscene_live_gallery",
+      "text": "实测表现全面开花，无论是中英双语自然演讲、真人吉他弹唱，还是三维卡通驱动与手持商品交互，人物眼神、手指拨弦和唇形节奏都能丝滑对齐。",
+      "caption": "中英口播 · 吉他弹唱 · 卡通角色 · 人景交互全场景实测",
+      "wav": "echomimic-v3-zh-9x16/vo/03_s03_multiscene_live_gallery.wav",
+      "vo_duration_sec": 9.297,
+      "f0_stats": {
+        "median_f0": 171.1,
+        "half1_f0": 178.8,
+        "half2_f0": 162.4
+      },
+      "scene_frames": 291,
+      "start_frame": 740,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 4,
+      "id": "s04_split_compare_ndpo",
+      "text": "引入负向偏好优化与阶段感知引导后，彻底告别手部崩坏与长视频闪烁。同台对比传统百亿级模型，面部纹理、眼镜细节与双手自然姿态高下立判。",
+      "caption": "NDPO 循环训练抑畸变 · 同台对比重型模型细节完胜",
+      "wav": "echomimic-v3-zh-9x16/vo/04_s04_split_compare_ndpo.wav",
+      "vo_duration_sec": 9.935,
+      "f0_stats": {
+        "median_f0": 166.7,
+        "half1_f0": 167.5,
+        "half2_f0": 161.6
+      },
+      "scene_frames": 311,
+      "start_frame": 1031,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 5,
+      "id": "s05_flash_12g_speed",
+      "text": "最新升级的极速版更是把门槛打穿，无需繁琐的人脸位置掩码，最快八步采样直出高清画面。只要十二吉显存就能在消费级显卡流畅运行，原生适配网页界面与节点工作流。",
+      "caption": "Flash 极速版：8 步采样 · 零人脸掩码 · 12G 显存开箱即跑",
+      "wav": "echomimic-v3-zh-9x16/vo/05_s05_flash_12g_speed.wav",
+      "vo_duration_sec": 10.347,
+      "f0_stats": {
+        "median_f0": 160.8,
+        "half1_f0": 160.0,
+        "half2_f0": 160.8
+      },
+      "scene_frames": 323,
+      "start_frame": 1342,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 6,
+      "id": "s06_open_source_cta",
+      "text": "这项成果已入选国际顶会，代码与全套权重遵循开源协议免费开放。现在就去开源仓库与魔搭社区获取模型，开启你的轻量级全能数字人创作。",
+      "caption": "入选 AAAI 2026 · Apache 2.0 开源 · antgroup/echomimic_v3",
+      "wav": "echomimic-v3-zh-9x16/vo/06_s06_open_source_cta.wav",
+      "vo_duration_sec": 9.322,
+      "f0_stats": {
+        "median_f0": 164.9,
+        "half1_f0": 168.4,
+        "half2_f0": 161.6
+      },
+      "scene_frames": 296,
+      "start_frame": 1665,
+      "vo_offset_frames": 3
+    }
+  ]
+}

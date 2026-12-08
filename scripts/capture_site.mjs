@@ -18,6 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   DEEP_SANITIZE_JS,
   DETECT_CHALLENGE_JS,
@@ -25,6 +26,12 @@ import {
   launchIsolatedBrowser,
   sleep,
 } from './lib/headless_browser.mjs';
+
+const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+function toRepoRel(p) {
+  const rel = path.relative(STUDIO_ROOT, p);
+  return rel && !rel.startsWith('..') ? rel : path.basename(p);
+}
 
 function parseArgs(argv) {
   const args = {};
@@ -481,7 +488,7 @@ async function main() {
       const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
       const fp = path.join(outDir, stop.name);
       fs.writeFileSync(fp, Buffer.from(shot.data, 'base64'));
-      captured.push({ role: 'home', file: fp, y: stop.y });
+      captured.push({ role: 'home', file: toRepoRel(fp), y: stop.y });
     }
 
     // 2. Discover & Crawl High-Value Subpages (Pricing, Features, Docs, Integrations, Playground...)
@@ -509,7 +516,7 @@ async function main() {
         await cdp.eval(DEEP_SANITIZE_JS);
         const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
         fs.writeFileSync(heroFile, Buffer.from(shot.data, 'base64'));
-        captured.push({ role: target.role, url: subDom.finalUrl, file: heroFile, y: 0 });
+        captured.push({ role: target.role, url: subDom.finalUrl, file: toRepoRel(heroFile), y: 0 });
 
         // If subpage is tall (e.g. pricing cards below fold), also capture fold #2
         if (subDom.scrollHeight > 1350) {
@@ -519,7 +526,7 @@ async function main() {
           const shot2 = await cdp.send('Page.captureScreenshot', { format: 'png' });
           const foldFile = path.join(pagesDir, `${String(i + 1).padStart(2, '0')}-${target.role}-${safeSlug}-detail.png`);
           fs.writeFileSync(foldFile, Buffer.from(shot2.data, 'base64'));
-          captured.push({ role: `${target.role}_detail`, url: subDom.finalUrl, file: foldFile, y: foldY });
+          captured.push({ role: `${target.role}_detail`, url: subDom.finalUrl, file: toRepoRel(foldFile), y: foldY });
         }
 
         crawledPages.push(subDom);
@@ -537,7 +544,7 @@ async function main() {
     const uniqStrings = (arr) => [...new Set(arr.filter(Boolean))];
     const intelligence = {
       schema: 'launch-video-studio.site-intelligence.v2',
-      isolatedBrowserBinary: binaryPath,
+      isolatedBrowserBinary: toRepoRel(binaryPath),
       entryUrl: homeDom.finalUrl || url,
       pagesCrawledCount: crawledPages.length,
       pagesSummary: crawledPages.map((p) => ({
@@ -568,7 +575,7 @@ async function main() {
       },
       liveDemoPlan: {
         ...liveDemoPlan,
-        actionsFile: actionsPath,
+        actionsFile: toRepoRel(actionsPath),
       },
       capturedFiles: captured,
     };
@@ -588,8 +595,8 @@ async function main() {
           codeExamplesFound: intelligence.aggregatedFacts.codeExamples.length,
           shouldRecordLiveDemo: liveDemoPlan.shouldRecordLiveDemo,
           liveDemoTargetUrl: liveDemoPlan.targetUrl,
-          siteIntelligenceJson: intelPath,
-          recommendedActionsJson: actionsPath,
+          siteIntelligenceJson: toRepoRel(intelPath),
+          recommendedActionsJson: toRepoRel(actionsPath),
         },
         null,
         2

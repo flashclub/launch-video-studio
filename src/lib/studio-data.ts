@@ -70,6 +70,44 @@ function fileSizeMB(fp: string): number {
 export function loadStudioOverview(): StudioOverviewData {
   const builtInSpecs: Array<Omit<ShowcaseProject, "hasRenderedMp4" | "mediaUrl" | "coverUrl" | "sizeMB" | "renderCmd">> = [
     {
+      id: "echomimic-v3-zh-9x16",
+      name: "蚂蚁 EchoMimicV3 统一人体动画（antgroup/echomimic_v3 · AAAI 2026）",
+      productUrl: "https://antgroup.github.io/ai/echomimic_v3/?hl=zh-Hans-CN",
+      compId: "EchoMimicV3Zh9x16",
+      coverCompId: "EchoMimicV3ZhCover9x16",
+      durationSec: 65,
+      resolution: "1080×1920 @ 30fps (9:16)",
+      pureStyle: "crisp-daylight-hairline × airy-cobalt-elevation × polarity-kinetic-stomp",
+      accentHex: "#1677FF",
+      tagline:
+        "基于官方论文架构图与多任务真机实拍视频，融合明暗极性反转（14B 臃肿多模型 → 1.3B 统一架构）、Soup-of-Tasks × Soup-of-Modals 阶段感知模态权重动态推演、2×2 全场景实拍画廊、14B vs 1.3B 实时同步视频分屏擦除对决（SplitCompareWipe）及 Flash 8 步/12G 显存跳字冲击。",
+      highlights: [
+        "14B vs 1.3B 实时视频分屏擦除",
+        "阶段感知 PhDA 动态权重遥测",
+        "97.3% 舞台有效动态率",
+        "双门禁 F0 锁频男声 + 130BPM Tech",
+      ],
+    },
+    {
+      id: "icm-architect-zh-9x16",
+      name: "ICM 智能体目录架构师（RinDig/icm-architect · 8.1K★）",
+      productUrl: "https://github.com/RinDig/icm-architect",
+      compId: "IcmArchitectZh9x16",
+      coverCompId: "IcmArchitectZhCover9x16",
+      durationSec: 57,
+      resolution: "1080×1920 @ 30fps (9:16)",
+      pureStyle: "crisp-daylight-hairline × polarity-kinetic-stomp",
+      accentHex: "#1D4ED8",
+      tagline:
+        "融合明暗极性反转（Chiaroscuro Polarity Inversion）、等宽滚轮数字冲击（52.8K → 4.2K Tokens）、Magpie 透明通道 3D 五层目录图腾、2× 微距交互知识图谱真机录屏与光学分屏重构刮擦（SplitCompareWipe），直观呈现文件夹即智能体架构的五层上下文隔离。",
+      highlights: [
+        "Chiaroscuro 明暗极性反转",
+        "Magpie 原生 RGBA 3D 架构图腾",
+        "2× 微距 viz.html 交互图谱录屏",
+        "双门禁 F0 锁频男声 + 130BPM Tech",
+      ],
+    },
+    {
       id: "handraw-style-zh-9x16",
       name: "手绘风 Handraw（yang0/handraw-style · 8.6K★）",
       productUrl: "https://github.com/yang0/handraw-style",
@@ -165,7 +203,7 @@ export function loadStudioOverview(): StudioOverviewData {
           const plan = JSON.parse(fs.readFileSync(planPath, "utf8"));
           pureStyle = plan?.recommended_visual_styles?.[0]?.stylePreset || pureStyle;
           accentHex = plan?.measured_brand_physics?.chromatic_accent_hex || accentHex;
-          productUrl = plan?.source_url || productUrl;
+          productUrl = plan?.input_url || plan?.source_url || productUrl;
         }
         if (fs.existsSync(audioPath)) {
           const am = JSON.parse(fs.readFileSync(audioPath, "utf8"));

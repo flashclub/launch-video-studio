@@ -1,0 +1,14 @@
+{
+  "isolatedBrowser": "chrome-headless-shell",
+  "url": "http://127.0.0.1:18956/viz.html",
+  "out_mp4": "public/icm-architect-zh-9x16/live-demo.mp4",
+  "viewport": "880x680@2x",
+  "encoded_resolution": "1760x1360",
+  "raw_frames": 77,
+  "kept_frames": 76,
+  "idle_frames_dropped": 1,
+  "raw_duration_sec": 5.13,
+  "ramped_duration_sec": 5.07,
+  "effective_speedup": 1.01,
+  "speed_badge": "LIVE INTERACTION"
+}

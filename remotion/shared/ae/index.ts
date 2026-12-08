@@ -18,5 +18,19 @@ export { MultiVenueSplit } from './MultiVenueSplit';
 export type { MultiVenueSplitProps, VenueSlide } from './MultiVenueSplit';
 export { PolarityWipe, PortalZoomOut, WhipPanIn } from './Transitions';
 export type { PolarityWipeProps, PortalZoomOutProps, WhipPanInProps } from './Transitions';
+export {
+  KineticStompHeadline,
+  MacroViewportStage,
+  SplitCompareWipe,
+  SvgDataflowRail,
+  TabularOdometer,
+} from './AntiPptPrimitives';
+export type {
+  KineticStompHeadlineProps,
+  MacroViewportStageProps,
+  SplitCompareWipeProps,
+  SvgDataflowRailProps,
+  TabularOdometerProps,
+} from './AntiPptPrimitives';
 export { VolumetricScanChamber } from './VolumetricScanChamber';
 export type { ComplianceBadge, VolumetricScanChamberProps } from './VolumetricScanChamber';

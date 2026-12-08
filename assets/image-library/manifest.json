@@ -1,0 +1,15 @@
+{
+  "assets": [
+    {
+      "project": "icm-architect-zh-9x16",
+      "path": "public/icm-architect-zh-9x16/magpie/icm-folder-totem.png",
+      "mode": "generations",
+      "model": "gptfree-pool/gpt-image-2.6",
+      "size_requested": "1024x1024",
+      "dimensions": "1254x1254",
+      "background": "transparent",
+      "prompt": "Isometric 3D architectural sculpture of five stacked translucent frosted-glass and brushed silver aluminum folder layers with glowing cobalt-blue and cyan optical circuit conduits connecting the layers vertically, Apple keynote industrial design studio render, crisp specular rim lighting, centered isolated object, zero text, no letters, no numbers, no watermark",
+      "created_at": "2026-12-07T15:55:23.112509+00:00"
+    }
+  ]
+}

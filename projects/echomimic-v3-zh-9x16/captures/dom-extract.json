@@ -1,0 +1,133 @@
+{
+  "finalUrl": "https://antgroup.github.io/ai/echomimic_v3/?hl=zh-Hans-CN",
+  "pathname": "/ai/echomimic_v3/",
+  "title": "EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation",
+  "metaDescription": "",
+  "ogTitle": "",
+  "ogDescription": "",
+  "ogImage": "",
+  "scrollHeight": 8906,
+  "viewportHeight": 810,
+  "computedStyles": {
+    "htmlBg": null,
+    "bodyBg": "#FFFFFF",
+    "bodyColor": "#000000",
+    "bodyFont": "Open-Sans, sans-serif",
+    "h1Font": "\"Google Sans\"",
+    "h1Color": "#000000",
+    "h1Size": "35px",
+    "topBgColors": [
+      [
+        "#FFFFFF",
+        7
+      ]
+    ],
+    "topButtonColors": []
+  },
+  "headings": {
+    "h1": [
+      "1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation"
+    ],
+    "h2": [
+      "EchoMimic Series",
+      "Abstract",
+      "Gallery",
+      "Comparison",
+      "BibTex"
+    ],
+    "h3": [
+      "Chinese Driven Audio",
+      "English Driven Audio",
+      "Singing",
+      "Cartoon",
+      "Human-Object Interaction"
+    ]
+  },
+  "ctas": [
+    "GitHub",
+    "Rang Meng",
+    "Yan Wang",
+    "Weipeng Wu",
+    "Ruobing Zheng",
+    "Yuming Li",
+    "Chenguang Ma",
+    "[Paper]",
+    "[Github]",
+    "[HuggingFace]",
+    "[ModelScope]",
+    "[WeChat]"
+  ],
+  "metricsLines": [
+    "EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation. GitHub",
+    "1.3B Parameters are All You Need for Unified",
+    "title={EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation},"
+  ],
+  "pricingSnippets": [],
+  "codeSnippets": [
+    "@article{meng2025echomimicv3,\ntitle={EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation},\nauthor={Rang Meng, Yan Wang, Weipeng Wu, Ruobing Zheng, Yuming Li, Chenguang Ma},\nyear={2025},\neprint={2507.03905},\narchivePrefix={arXiv},\nprimaryClass={cs.CV}\n}"
+  ],
+  "hotspots": [],
+  "hasCanvasOrVideo": true,
+  "distinctSections": [
+    {
+      "top": 1885,
+      "height": 561,
+      "id": "teasers",
+      "heading": ""
+    }
+  ],
+  "internalLinks": [],
+  "bodyTextSnippet": "EchoMimic Series\nEchoMimicV1: Lifelike Audio-Driven Portrait Animations through Editable Landmark Conditioning. GitHub\nEchoMimicV2: Towards Striking, Simplified, and Semi-Body Human Animation. GitHub\nEchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation. GitHub\n\n1.3B Parameters are All You Need for Unified\nMulti-Modal and Multi-Task Human Animation\n\nRang Meng Yan Wang Weipeng Wu Ruobing Zheng Yuming Li Chenguang Ma\nTerminal Technology Department, Alipay, Ant Group.\n\n[Paper]\n    \n[Github]\n    \n[HuggingFace]\n    \n[ModelScope]\n    \n[WeChat]\n    \nAbstract\n\nEchoMimicV3 makes human animation Faster, Higher in quality, Stronger in generalization, and makes various tasks together in one model. EchoMimicV3 is an efficient framework that unifies multi-task and multi-modal human animation. At the core of EchoMimicV3 lies a threefold design: a Soup-of-Tasks paradigm, a Soup-of-Modals paradigm, and a novel training and inference strategy. The Soup-of-Tasks leverages multi-task mask inputs and a counter-intuitive task allocation strategy to achieve multi-task gains without multi-model pains. Meanwhile, the Soup-of-Modals introduces a Coupled-Decoupled Multi-Modal Cross Attention module to inject multi-modal conditions, complemented by a Timestep Phase-aware Multi-Modal Allocation mechanism to dynamically modulate multi-modal mixtures. Besides, we propose Negative Direct Preference Optimization and Phase-aware Negative Classifier-Free Guidance, which ensure stable training and inference. Extensive experiments and analyses demonstrate that EchoMimicV3, with a minimal model size of 1.3 billion parameters, achieves competitive performance in both quantitative and qualitative evaluations.\n\nGallery\nChinese Driven Audio\nEnglish Driven Audio\nSinging\nCartoon\nHuman-Object Interaction\nComparison\nBibTex\n@article{meng2025echomimicv3,\ntitle={EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation},\nauthor={Rang Meng, Yan Wang, Weipeng Wu, Ruobing Zheng, Yuming Li, Chenguang Ma},\nyear={2025},\neprint={2507.03905},\narchivePrefix={arXiv},\nprimaryClass={cs.CV}\n}",
+  "images": [
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/logo.png",
+      "alt": "",
+      "width": 1882,
+      "height": 246
+    },
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/teaser.jpg",
+      "alt": "",
+      "width": 2607,
+      "height": 2429
+    },
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/github.png",
+      "alt": "github",
+      "width": 228,
+      "height": 221
+    },
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/hugface.png",
+      "alt": "huggingface",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/modelscope.png",
+      "alt": "modelscope",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/wechat.png",
+      "alt": "wechat",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "src": "https://antgroup.github.io/ai/echomimic_v3/asserts/algo_framework.jpg",
+      "alt": "",
+      "width": 2914,
+      "height": 1636
+    }
+  ],
+  "headerLogoImg": null,
+  "headerLogoSvg": null,
+  "role": "home",
+  "hydration": {
+    "hydratedSteps": 15,
+    "scrollHeight": 8906,
+    "sanitizedElements": 0
+  }
+}

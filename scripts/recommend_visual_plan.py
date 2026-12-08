@@ -112,6 +112,8 @@ def analyze_brand_physics(intel: dict[str, Any]) -> dict[str, Any]:
     interactivity_score = int(live_demo_plan.get("interactivityScore") or 0)
     should_record_live = bool(live_demo_plan.get("shouldRecordLiveDemo"))
 
+    entry_url = str(intel.get("entryUrl") or "").lower()
+    is_github_repo = "github.com/" in entry_url
     entry_title = str((intel.get("brand") or {}).get("title") or "")
     meta_desc = str((intel.get("brand") or {}).get("metaDescription") or "")
     primary_blob = " ".join([entry_title, meta_desc, *h1_list, *h2_list]).lower()
@@ -119,13 +121,27 @@ def analyze_brand_physics(intel: dict[str, Any]) -> dict[str, Any]:
 
     dev_hits = count_pattern_hits(
         full_blob,
-        ["cli", "sdk", "api", "gateway", "terminal", "compiler", "ide", "webhook", "docker", "kubernetes", "npm", "pip", "cargo", "proxy", "endpoint"],
-        ["命令行", "终端", "网关", "接口", "编译器", "代码库", "密钥", "路由池", "部署"],
+        [
+            "cli", "sdk", "api", "gateway", "terminal", "compiler", "ide", "webhook",
+            "docker", "kubernetes", "npm", "pip", "cargo", "proxy", "endpoint",
+            "agent", "agents", "skill", "skills", "context", "token", "tokens", "prompt",
+            "llm", "mcp", "markdown", "python", "typescript", "rust", "golang", "swift",
+            "claude", "codex", "cursor", "antigravity", "arxiv", "open-source", "repo",
+            "repository", "architecture", "architect", "linter", "validator",
+        ],
+        [
+            "命令行", "终端", "网关", "接口", "编译器", "代码库", "密钥", "路由池", "部署",
+            "智能体", "上下文", "词元", "技能", "开源", "仓库", "架构", "脚本", "校验",
+        ],
     )
     infra_hits = count_pattern_hits(
         full_blob,
-        ["pool", "routing", "gateway", "pipeline", "node", "cluster", "orchestrat", "mesh", "proxy", "load balanc"],
-        ["号池", "路由", "节点", "集群", "网关", "编排", "多引擎", "分布式"],
+        [
+            "pool", "routing", "gateway", "pipeline", "node", "cluster", "orchestrat",
+            "mesh", "proxy", "load balanc", "graph", "hierarchy", "layer", "layers",
+            "contract", "gate", "gates", "topology", "folder structure",
+        ],
+        ["号池", "路由", "节点", "集群", "网关", "编排", "多引擎", "分布式", "图谱", "层级", "门禁", "契约", "目录结构"],
     )
     collab_hits = count_pattern_hits(
         full_blob,
@@ -163,7 +179,7 @@ def analyze_brand_physics(intel: dict[str, Any]) -> dict[str, Any]:
         ["安卓", "手机端", "移动端", "离线包", "客户端"],
     )
 
-    dev_score = len(dev_hits) * 2 + code_cnt * 3
+    dev_score = len(dev_hits) * 2 + code_cnt * 3 + (3 if is_github_repo else 0)
     catalog_score = len(catalog_creative_hits) * 2 + (3 if max_scroll_h >= 12000 and code_cnt == 0 else 0)
     physical_score = len(wearable_physical_hits) * 2
     avatar_score = len(avatar_persona_hits) * 3
@@ -673,15 +689,29 @@ def main() -> None:
         {
             "resolution": "1080x1920",
             "fps": 30,
-            "safe_zone_padding": {"top_px": 130, "bottom_px": 190, "side_px": 56},
-            "layout_adaptation": [
-                "NEVER letterbox 16:9 screenshots inside 9:16; stack cards vertically along the Y-axis at >=880px width.",
-                "Use `wordBreak: keep-all` semantic line breaks on CJK headlines (zero single-character orphan lines).",
-                "Flow architecture packets top-to-bottom rather than cramped left-to-right.",
-            ],
+            "safe_zone_padding": {"top_px": 130, "bottom_px": 180, "side_px": 56},
+            "anti_ppt_choreography_contract": {
+                "chiaroscuro_polarity_inversion": "Mandatory >=1 dark-slate/obsidian contrast act against daylight acts (or vice-versa); NEVER keep one flat background polarity across all 6 scenes.",
+                "shot_scale_alternation": "Alternate Macro-Viewport Detail ⇄ Full-Bleed Kinetic Odometer Slam ⇄ Interactive Split-Slider Wipe ⇄ Spatial Topology Stage.",
+                "transition_vocabulary": "Pair every chapter whoosh SFX with an optical transition (`WhipPanIn`, `PolarityWipe`, `PortalZoomOut`, or `SplitCompareWipe`); zero static hard-cut slide swaps.",
+                "macro_viewport_framing": "Ban postage-stamp 16:9 desktop screenshots inside 9:16; record or crop interactive demos at native 1:1 / 4:3 Macro-Viewport (>=22px readable UI labels).",
+                "vertical_stage_occupancy": "Fill >=82% of vertical active stage (y:140..1730); ban top-heavy cards leaving >220px dead-air floor above captions.",
+                "cognitive_load_budget": "Single Focal Anchor per beat: <=12 headline words, <=3 structured chunks, >=22px mono/body type.",
+                "settled_plane_crispness": "1:1 pixel-locked settled UI planes (`scale = 1`); FORBIDDEN: continuous full-page slow Ken Burns `camScale` drift.",
+            },
         }
         if args.aspect == "9:16"
-        else {"resolution": "1920x1080", "fps": 30}
+        else {
+            "resolution": "1920x1080",
+            "fps": 30,
+            "anti_ppt_choreography_contract": {
+                "chiaroscuro_polarity_inversion": "Mandatory >=1 polarity contrast act across multi-scene timelines.",
+                "shot_scale_alternation": "Alternate Macro Detail ⇄ Split-Slider Wipe ⇄ Full-Bleed Kinetic Odometer Slam ⇄ Spatial Stage.",
+                "transition_vocabulary": "Use `WhipPanIn`, `PolarityWipe`, `PortalZoomOut`, or `SplitCompareWipe` on chapter breaks.",
+                "cognitive_load_budget": "Single Focal Anchor per beat: <=12 headline words, <=3 structured chunks.",
+                "settled_plane_crispness": "1:1 pixel-locked settled UI planes; FORBIDDEN: continuous full-page slow Ken Burns `camScale` drift.",
+            },
+        }
     )
 
     top_sheets = [v["hd_storyboard_sheet"] for v in matched_videos[:2]]

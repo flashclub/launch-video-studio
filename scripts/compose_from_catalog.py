@@ -33,7 +33,7 @@ FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
 VO_CACHE_DIR = ROOT / "assets" / "vo-cache"
 ATOMIC_INDEX_PATH = ROOT / "catalog-data" / "atomic-shot-index.json"
-DEFAULT_VOICE_ID = "8ef4a238714b45718ce04243307c57a7"
+DEFAULT_VOICE_ID = "a80cf1a25ee848c78d61ebcbe68be474"
 
 
 def load_ts_export(module_rel: str, export_name: str) -> Any:

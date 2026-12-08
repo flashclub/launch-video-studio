@@ -1,0 +1,708 @@
+{
+  "finalUrl": "https://github.com/RinDig/icm-architect",
+  "pathname": "/RinDig/icm-architect",
+  "title": "GitHub - RinDig/icm-architect: Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one · GitHub",
+  "metaDescription": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one - RinDig/icm-architect",
+  "ogTitle": "GitHub - RinDig/icm-architect: Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+  "ogDescription": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one - RinDig/icm-architect",
+  "ogImage": "https://opengraph.githubassets.com/20c8ae62844b7c705abecb6b06b4fecd791b4271103ef4537c80d302c417c2fe/RinDig/icm-architect",
+  "scrollHeight": 2671,
+  "viewportHeight": 810,
+  "computedStyles": {
+    "htmlBg": "#FFFFFF",
+    "bodyBg": "#FFFFFF",
+    "bodyColor": "#1F2328",
+    "bodyFont": "\"Mona Sans VF\", -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+    "h1Font": "\"Mona Sans VF\", -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+    "h1Color": "#1F2328",
+    "h1Size": "32px",
+    "topBgColors": [
+      [
+        "#F6F8FA",
+        8
+      ],
+      [
+        "#000000",
+        6
+      ],
+      [
+        "#25292E",
+        6
+      ],
+      [
+        "#FFFFFF",
+        5
+      ],
+      [
+        "#818B98",
+        4
+      ],
+      [
+        "#0969DA",
+        2
+      ],
+      [
+        "#0D1117",
+        1
+      ],
+      [
+        "#7C8980",
+        1
+      ],
+      [
+        "#1F883D",
+        1
+      ]
+    ],
+    "topButtonColors": [
+      [
+        "#F6F8FA",
+        6
+      ],
+      [
+        "#0969DA",
+        1
+      ],
+      [
+        "#000000",
+        1
+      ],
+      [
+        "#FFFFFF",
+        1
+      ],
+      [
+        "#1F883D",
+        1
+      ]
+    ]
+  },
+  "headings": {
+    "h1": [
+      "icm-architect"
+    ],
+    "h2": [
+      "Navigation Menu",
+      "Repository navigation",
+      "About",
+      "Latest commit",
+      "History",
+      "Folders and files",
+      "Repository files navigation",
+      "What it does",
+      "Install",
+      "What's inside",
+      "Releases",
+      "Contributors 3 (3)",
+      "Languages",
+      "Footer"
+    ],
+    "h3": [
+      "Resources",
+      "Stars",
+      "Watchers",
+      "Forks",
+      "Footer navigation"
+    ]
+  },
+  "ctas": [
+    "Skip to content",
+    "Sign in",
+    "Products",
+    "Developers",
+    "Businesses",
+    "Resources",
+    "Pricing",
+    "Search /",
+    "Sign up",
+    "Reload",
+    "RinDig",
+    "icm-architect",
+    "Code",
+    "Issues 9 (9)",
+    "Pull requests 13 (13)",
+    "Actions",
+    "Projects",
+    "Security and quality",
+    "Insights",
+    "More items",
+    "Notifications",
+    "Fork735 (735)",
+    "Star8.1k (8.1k)",
+    "Readme",
+    "MIT license"
+  ],
+  "metricsLines": [
+    "Star8.1k",
+    "(8.1k)",
+    "8.1k stars"
+  ],
+  "pricingSnippets": [],
+  "codeSnippets": [],
+  "hotspots": [
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "Products",
+      "selector": null,
+      "absX": 112,
+      "absY": 20,
+      "width": 96,
+      "height": 28
+    },
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "Developers",
+      "selector": null,
+      "absX": 216,
+      "absY": 20,
+      "width": 111,
+      "height": 28
+    },
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "Businesses",
+      "selector": null,
+      "absX": 327,
+      "absY": 20,
+      "width": 111,
+      "height": 28
+    },
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "Resources",
+      "selector": null,
+      "absX": 435,
+      "absY": 20,
+      "width": 106,
+      "height": 28
+    },
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "Search /",
+      "selector": null,
+      "absX": 1119,
+      "absY": 16,
+      "width": 200,
+      "height": 36
+    },
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "main",
+      "selector": "#ref-picker-repos-header-ref-selector",
+      "absX": 165,
+      "absY": 261,
+      "width": 106,
+      "height": 32
+    },
+    {
+      "kind": "combobox",
+      "tag": "input",
+      "label": "Go to file",
+      "selector": null,
+      "absX": 805,
+      "absY": 262,
+      "width": 154,
+      "height": 30
+    },
+    {
+      "kind": "button",
+      "tag": "button",
+      "label": "Code",
+      "selector": null,
+      "absX": 962,
+      "absY": 261,
+      "width": 109,
+      "height": 32
+    }
+  ],
+  "hasCanvasOrVideo": false,
+  "distinctSections": [
+    {
+      "top": 0,
+      "height": 810,
+      "id": "find-result-marks-container",
+      "heading": ""
+    }
+  ],
+  "internalLinks": [
+    {
+      "url": "https://github.com",
+      "path": "/",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FRinDig%2Ficm-architect",
+      "path": "/login",
+      "label": "Sign in",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/platform",
+      "path": "/platform",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features/copilot",
+      "path": "/features/copilot",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features/actions",
+      "path": "/features/actions",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features/code-quality",
+      "path": "/features/code-quality",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features/codespaces",
+      "path": "/features/codespaces",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/security/advanced-security/code-security",
+      "path": "/security/advanced-security/code-security",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/security/advanced-security/secret-protection",
+      "path": "/security/advanced-security/secret-protection",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features",
+      "path": "/features",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features/ai",
+      "path": "/features/ai",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/marketplace",
+      "path": "/marketplace",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/trending",
+      "path": "/trending",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/open-source/sponsors",
+      "path": "/open-source/sponsors",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/resources/articles",
+      "path": "/resources/articles",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/enterprise",
+      "path": "/enterprise",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/team",
+      "path": "/team",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/enterprise/startups",
+      "path": "/enterprise/startups",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/industry/nonprofits",
+      "path": "/solutions/industry/nonprofits",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/industry/healthcare",
+      "path": "/solutions/industry/healthcare",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/industry/financial-services",
+      "path": "/solutions/industry/financial-services",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/industry/manufacturing",
+      "path": "/solutions/industry/manufacturing",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/industry/government",
+      "path": "/solutions/industry/government",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/industry",
+      "path": "/solutions/industry",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/why-github",
+      "path": "/why-github",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/customer-stories",
+      "path": "/customer-stories",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/solutions/executive-insights",
+      "path": "/solutions/executive-insights",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/trust-center",
+      "path": "/trust-center",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/security/advanced-security",
+      "path": "/security/advanced-security",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/features/copilot/copilot-business",
+      "path": "/features/copilot/copilot-business",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/enterprise/premium-support",
+      "path": "/enterprise/premium-support",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/resources",
+      "path": "/resources",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/resources/events",
+      "path": "/resources/events",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/orgs/community/discussions",
+      "path": "/orgs/community/discussions",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/about",
+      "path": "/about",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/partners",
+      "path": "/partners",
+      "label": "",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/pricing",
+      "path": "/pricing",
+      "label": "Pricing",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=RinDig%2Ficm-architect",
+      "path": "/signup",
+      "label": "Sign up",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig",
+      "path": "/RinDig",
+      "label": "RinDig",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/issues",
+      "path": "/RinDig/icm-architect/issues",
+      "label": "Issues 9 (9)",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/pulls",
+      "path": "/RinDig/icm-architect/pulls",
+      "label": "Pull requests 13 (13)",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/actions",
+      "path": "/RinDig/icm-architect/actions",
+      "label": "Actions",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/projects",
+      "path": "/RinDig/icm-architect/projects",
+      "label": "Projects",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/security",
+      "path": "/RinDig/icm-architect/security",
+      "label": "Security and quality",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/pulse",
+      "path": "/RinDig/icm-architect/pulse",
+      "label": "Insights",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/login?return_to=%2FRinDig%2Ficm-architect",
+      "path": "/login",
+      "label": "Notifications",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/activity",
+      "path": "/RinDig/icm-architect/activity",
+      "label": "Activity",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/forks",
+      "path": "/RinDig/icm-architect/forks",
+      "label": "735 forks",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FRinDig%2Ficm-architect&report=RinDig+%28user%29",
+      "path": "/contact/report-content",
+      "label": "Report repository",
+      "inNav": true
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/branches",
+      "path": "/RinDig/icm-architect/branches",
+      "label": "4 Branches",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/tags",
+      "path": "/RinDig/icm-architect/tags",
+      "label": "0 Tags",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/commits?author=RinDig",
+      "path": "/RinDig/icm-architect/commits",
+      "label": "RinDig",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/commit/8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "path": "/RinDig/icm-architect/commit/8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "label": "Merge pull request",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/pull/15",
+      "path": "/RinDig/icm-architect/pull/15",
+      "label": "#15",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/commits/main",
+      "path": "/RinDig/icm-architect/commits/main/",
+      "label": "13 Commits",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/tree/main/assets/templates",
+      "path": "/RinDig/icm-architect/tree/main/assets/templates",
+      "label": "assets/templates",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/commit/15c3a82f366f4f97edcb2f29768643bc28c3e5ae",
+      "path": "/RinDig/icm-architect/commit/15c3a82f366f4f97edcb2f29768643bc28c3e5ae",
+      "label": "Make the skill work in any agent: AGENTS.md entry,",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/tree/main/references",
+      "path": "/RinDig/icm-architect/tree/main/references",
+      "label": "references",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/tree/main/scripts",
+      "path": "/RinDig/icm-architect/tree/main/scripts",
+      "label": "scripts",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/blob/main/LICENSE",
+      "path": "/RinDig/icm-architect/blob/main/LICENSE",
+      "label": "LICENSE",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/commit/e5313c308522ff9c4646a17b06fb1ddb0d844917",
+      "path": "/RinDig/icm-architect/commit/e5313c308522ff9c4646a17b06fb1ddb0d844917",
+      "label": "icm-architect: skill for designing and restructuri",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/blob/main/README.md",
+      "path": "/RinDig/icm-architect/blob/main/README.md",
+      "label": "README.md",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/blob/main/SKILL.md",
+      "path": "/RinDig/icm-architect/blob/main/SKILL.md",
+      "label": "SKILL.md",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/releases",
+      "path": "/RinDig/icm-architect/releases",
+      "label": "Releases",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/graphs/contributors",
+      "path": "/RinDig/icm-architect/graphs/contributors",
+      "label": "Contributors",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/claude",
+      "path": "/claude",
+      "label": "",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/cursoragent",
+      "path": "/cursoragent",
+      "label": "",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect/search?l=python",
+      "path": "/RinDig/icm-architect/search",
+      "label": "Python 100%",
+      "inNav": false
+    },
+    {
+      "url": "https://github.com/security",
+      "path": "/security",
+      "label": "Security",
+      "inNav": true
+    }
+  ],
+  "bodyTextSnippet": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nRinDig\nicm-architect\nRepository navigation\nCode\nIssues\n9\n (9)\nPull requests\n13\n (13)\nActions\nProjects\nSecurity and quality\nInsights\nicm-architect\nPublic\nNotifications\nFork735\n (735)\nStar8.1k\n (8.1k)\nmain\n4 Branches\n0 Tags\nCode\nLatest commit\nRinDig\nMerge pull request #15 from RinDig/any-harness\n8bc2f56\n · \nHistory\n13 Commits\nFolders and files\nName\tLast commit message\tLast commit date\n\nassets/templates\n\t\nMake the skill work in any agent: AGENTS.md entry, scripts/, README\n\t\n\n\nreferences\n\t\nMake the skill work in any agent: AGENTS.md entry, scripts/, README\n\t\n\n\nscripts\n\t\nMake the skill work in any agent: AGENTS.md entry, scripts/, README\n\t\n\n\nLICENSE\n\t\nicm-architect: skill for designing and restructuring ICM workspaces\n\t\n\n\nREADME.md\n\t\nMake the skill work in any agent: AGENTS.md entry, scripts/, README\n\t\n\n\nSKILL.md\n\t\nMake the skill work in any agent: AGENTS.md entry, scripts/, README\n\t\nRepository files navigation\nREADME\nMIT license\nicm-architect\n\nAn agent skill that designs any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one. It follows the open Agent Skills format, so it works in any agent that reads SKILL.md (Codex, Gemini CLI, Hermes Agent, Claude Code, Cursor, GitHub Copilot and others) and in any model you hand the folder to.\n\nICM (Interpretable Context Methodology) replaces orchestration code with structure: numbered folders carry sequencing, hierarchy carries context scoping, plain markdown files carry state. One agent, reading the right files at the right moment, does the work of a multi-agent framework, and a person can open any folder and see what state the system is in.\n\nPaper: Interpretable Context Methodology: Folder Structure as Agent Architecture (Van Clief & McDermott)\nCommunity: Clief Notes\nWhat it does\n\nTwo modes:\n\nBuild: extracts the structure already present in how you describe your work (the stages, the checks, what's stable vs. per-run), picks a form, and scaffolds the smallest workspace that carries it.\nRestructure: audits an existing folder, classifies every file (catalog / contract / factory / product / dead), finds what points at each one, proposes a migration map for approval, then migrates and validates.\n\nEvery ICM is built from three primitives: a sequence (numbered steps, each one's output the next one's input), a shelf (a folder of same-shaped files), and a catalog (a small file that points down). The forms are recipes over them: Pipeline, Record library, Knowledge bundle (including one built from transcripts and research, with every quote checked against its source), Context map, and System map. They nest.\n\nEvery step ends at a check (a person, a script, or a small model) so a wrong turn is caught before the next step amplifies it. Every result is validated with the walk test: an agent with no memory must orient, act, and report status from the files alone.\n\nThe workspaces it builds are plain folders and markdown with AGENTS.md as the entry file, the name most agents read by default; tools that look for another name get a one-line pointer to it. Nothing in a workspace depends on one vendor.\n\nInstall\n\nKeep the folder named icm-architect: a skill's name must match its folder.\n\nAgent\tPut the icm-architect/ folder in\nCodex\t~/.agents/skills/ (all projects) or .agents/skills/ in a repo\nGemini CLI\t~/.gemini/skills/ or ~/.agents/skills/, or install it with gemini skills install and this repo's Git URL\nHermes Agent\t~/.hermes/skills/, or list ~/.agents/skills under skills.external_dirs in its config\nClaude Code\t~/.claude/skills/ or .claude/skills/ in a project\nClaude apps\tzip the folder (the folder itself is the zip root) and upload it under Customize → Skills\nCursor, GitHub Copilot and other Agent Skills clients\tthat client's skills folder\nAny other agent or model\tgive it the folder and say \"use this skill\", or paste SKILL.md and then each file it points you to\n\nOne copy in ~/.agents/skills/ serves Codex and Gemini CLI, and Hermes can be pointed at it.\n\nThen ask your agent to \"ICM this\", \"structure this for agents\", or \"build me a workspace for X\".\n\nWhat's inside\nSKILL.md: the method. Load it first; it routes to the rest.\nreferences/: the detail, read only when a step needs it.\nassets/templates/: blank starters a workspace copies.\nscripts/: optional standard-library Python 3 that a workspace copies into _tools/. They check that links and input paths resolve, draw a workspace (or several) as one interactive graph, generate indexes, and check quotes against their sources. An agent without a shell can skip them.\n\nMIT licensed, like the protocol it serves.\n\nAbout\n\nAgent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one\n\nResources\nReadme\nMIT license\nActivity\nStars\n8.1k stars\nWatchers\n121 watching\nForks\n735 forks\nReport repository\nReleases\nNo releases published\nContributors\n3\n (3)\nRinDigJV\nclaudeClaude\ncursoragentCursor Agent\nLanguages\nPython\n100%\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information",
+  "images": [
+    {
+      "src": "https://github.githubassets.com/assets/platform-025c223913033b6d.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/platform-dark-5652b3fee35ced8b.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/copilot-200a1ebea10c78ed.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/copilot-dark-16171b0d3080e70f.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/changelog-f3cfe2d3a6b4818b.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/changelog-dark-8aa733db00350e61.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/universe-9af583553ea01049.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    },
+    {
+      "src": "https://github.githubassets.com/assets/universe-9af583553ea01049.webp",
+      "alt": "",
+      "width": 480,
+      "height": 300
+    }
+  ],
+  "headerLogoImg": "https://github.githubassets.com/assets/platform-025c223913033b6d.webp",
+  "headerLogoSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" data-component=\"Octicon\" aria-hidden=\"true\" focusable=\"false\" class=\"octicon octicon-mark-github\" viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"currentColor\" display=\"inline-block\" overflow=\"visible\" style=\"vertical-align:text-bottom\"><path d=\"M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943\"></path></svg>",
+  "role": "home",
+  "hydration": {
+    "hydratedSteps": 4,
+    "scrollHeight": 2671,
+    "sanitizedElements": 0
+  }
+}

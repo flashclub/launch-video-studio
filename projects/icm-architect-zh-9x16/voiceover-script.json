@@ -1,0 +1,44 @@
+{
+  "slug": "icm-architect-zh-9x16",
+  "lang": "zh",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice_gender": "male",
+  "tempo": 1.12,
+  "bgm_bpm": 130,
+  "bgm_style": "Clean Minimal Tech Precision Electronic, Instrumental, 130 BPM",
+  "bgm_id": "clean-minimal-tech-130bpm",
+  "scenes": [
+    {
+      "id": "s01_pain_to_hook",
+      "text": "给智能体写复杂编排框架，经常调试半天还动不动塞满五万个词元。开源项目 I C M 架构师换了个思路，直接用文件夹结构来当智能体架构。",
+      "caption": "别再堆编排代码：文件夹本身就是智能体架构"
+    },
+    {
+      "id": "s02_five_layer_hierarchy",
+      "text": "它把整个工作区拆成五层清晰目录，入口文件只做路由不塞正文。每一步都有专属契约写明输入输出，把单步上下文稳稳压在八千词元以内。",
+      "caption": "L0–L4 五层上下文隔离 · 单步稳压 < 8,000 Tokens"
+    },
+    {
+      "id": "s03_three_primitives_five_forms",
+      "text": "所有复杂工作流都由编号序列、文件架和目录三种原语拼装而成。无论是日常流水线、客户档案库，还是知识图谱和系统审计，一套结构就能直接套用。",
+      "caption": "3 大原语 × 5 种工程形态 · 文件夹一开即懂状态"
+    },
+    {
+      "id": "s04_live_viz_and_gates",
+      "text": "每个阶段结束必须过一道检查门禁，发现偏差当场拦住绝不往下放大。自带的校验与图谱脚本零依赖运行，能把整个目录关系画成可点击的交互图。",
+      "caption": "每步自带 Check 门禁 · links.py + viz.py 零依赖可视化"
+    },
+    {
+      "id": "s05_two_modes_walk_test",
+      "text": "既能从一句话描述里帮你搭建新工作区，也能接管杂乱旧仓库做五类归档和无损迁移。最后用零记忆盲走测试验收，随便换个新智能体打开目录就能直接开工。",
+      "caption": "Build 从零搭建 × Restructure 旧库重构 · 零记忆盲走验收"
+    },
+    {
+      "id": "s06_universal_install_cta",
+      "text": "它遵循开放技能标准，放进通用技能目录，就能在各大主流智能体里无缝复用。现在就去开源仓库获取 I C M 架构师，让你的目录结构自己运转起来。",
+      "caption": "遵循开放 Agent Skills 标准 · github.com/RinDig/icm-architect"
+    }
+  ]
+}

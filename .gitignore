@@ -1,7 +1,10 @@
 # Dependencies & Build
 node_modules/
 .next/
+.venv/
+venv/
 tsconfig.tsbuildinfo
+*.log
 
 # Secrets (NEVER commit real API keys!)
 .env
@@ -18,10 +21,14 @@ __pycache__/
 out/*.mp4
 out/*.webm
 out/*.png
+out/*.jpg
 projects/*/qa/
 projects/*/captures/*.png
 projects/*/captures/*.jpg
+projects/*/captures/**/*.png
+projects/*/captures/**/*.jpg
 
 # OS
 .DS_Store
+**/.DS_Store
 Thumbs.db

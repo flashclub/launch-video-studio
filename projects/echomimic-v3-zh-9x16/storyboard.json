@@ -1,0 +1,56 @@
+{
+  "project": "echomimic-v3-zh-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "shot_id": 1,
+      "id": "s01_polarity_hook",
+      "duration_sec": 12.133,
+      "transition_in": "polarity_wipe_mid_shot",
+      "scale_start": 1.0,
+      "scale_end": 1.0
+    },
+    {
+      "shot_id": 2,
+      "id": "s02_soup_of_tasks_modals",
+      "duration_sec": 12.533,
+      "transition_in": "whip_pan_right",
+      "scale_start": 1.0,
+      "scale_end": 1.0
+    },
+    {
+      "shot_id": 3,
+      "id": "s03_multiscene_live_gallery",
+      "duration_sec": 9.7,
+      "transition_in": "whip_pan_left",
+      "scale_start": 1.0,
+      "scale_end": 1.0
+    },
+    {
+      "shot_id": 4,
+      "id": "s04_split_compare_ndpo",
+      "duration_sec": 10.367,
+      "transition_in": "whip_pan_right",
+      "scale_start": 1.0,
+      "scale_end": 1.0
+    },
+    {
+      "shot_id": 5,
+      "id": "s05_flash_12g_speed",
+      "duration_sec": 10.767,
+      "transition_in": "whip_pan_left",
+      "scale_start": 1.0,
+      "scale_end": 1.0
+    },
+    {
+      "shot_id": 6,
+      "id": "s06_open_source_cta",
+      "duration_sec": 9.867,
+      "transition_in": "whip_pan_right",
+      "scale_start": 1.0,
+      "scale_end": 1.0
+    }
+  ]
+}

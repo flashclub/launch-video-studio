@@ -20,6 +20,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   DEEP_SANITIZE_JS,
   DETECT_CHALLENGE_JS,
@@ -27,6 +28,12 @@ import {
   launchIsolatedBrowser,
   sleep,
 } from './lib/headless_browser.mjs';
+
+const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+function toRepoRel(p) {
+  const rel = path.relative(STUDIO_ROOT, p);
+  return rel && !rel.startsWith('..') ? rel : path.basename(p);
+}
 
 function resolveFfmpegBin() {
   if (process.env.FFMPEG_BIN && fs.existsSync(process.env.FFMPEG_BIN)) return process.env.FFMPEG_BIN;
@@ -208,14 +215,17 @@ function speedRampFrames(framePaths, captureFps, maxSpeedup) {
     const prevOff = (i - 1) * frameBytes;
     const currOff = i * frameBytes;
     let diffSum = 0;
+    let peakDiff = 0;
     for (let p = 0; p < frameBytes; p++) {
-      diffSum += Math.abs(rawRes.stdout[currOff + p] - rawRes.stdout[prevOff + p]);
+      const d = Math.abs(rawRes.stdout[currOff + p] - rawRes.stdout[prevOff + p]);
+      diffSum += d;
+      if (d > peakDiff) peakDiff = d;
     }
     const meanDiff = diffSum / frameBytes;
 
-    if (meanDiff < 0.45) {
+    if (meanDiff < 0.18 && peakDiff < 16) {
       idleStreak++;
-      if (idleStreak <= 3 || idleStreak % maxSpeedup === 0) {
+      if (maxSpeedup <= 1 || idleStreak <= 3 || idleStreak % maxSpeedup === 0) {
         keptIndices.push(i);
       } else {
         idleDropped++;
@@ -264,14 +274,19 @@ async function main() {
   const args = parseArgs(process.argv);
   if (args.help || !args.url || !args.out) {
     console.log(
-      'Usage: node scripts/record_live_demo.mjs --url <https://...> --out <path.mp4> [--actions <recommended-live-actions.json>] [--max-speedup 5]'
+      'Usage: node scripts/record_live_demo.mjs --url <https://...> --out <path.mp4> [--actions <actions.json>] [--width 1920] [--height 1080] [--dpr 1] [--max-speedup 5]'
     );
     process.exit(args.help ? 0 : 1);
   }
 
   const outMp4 = path.resolve(args.out);
   fs.mkdirSync(path.dirname(outMp4), { recursive: true });
-  const maxSpeedup = Math.max(1, Number(args['max-speedup'] || 5));
+  const maxSpeedup = Math.max(1, Math.round(Number(args['max-speedup'] || 5)));
+  const vpWidth = Math.max(480, Math.round(Number(args.width || 1920)));
+  const vpHeight = Math.max(480, Math.round(Number(args.height || 1080)));
+  const dpr = Math.max(1, Math.min(2, Number(args.dpr || 1)));
+  const encW = Math.round((vpWidth * dpr) / 2) * 2;
+  const encH = Math.round((vpHeight * dpr) / 2) * 2;
   const captureFps = 15;
 
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lvs-live-rec-'));
@@ -281,14 +296,14 @@ async function main() {
   fs.mkdirSync(rampedDir, { recursive: true });
 
   const { cdp, binaryPath, close } = await launchIsolatedBrowser({
-    width: 1920,
-    height: 1080,
-    deviceScaleFactor: 1,
+    width: vpWidth,
+    height: vpHeight,
+    deviceScaleFactor: dpr,
   });
 
   let recording = false;
   const capturedFiles = [];
-  const cursorState = { x: 960, y: 480 };
+  const cursorState = { x: Math.round(vpWidth * 0.5), y: Math.round(vpHeight * 0.45) };
 
   try {
     await cdp.send('Page.navigate', { url: args.url });
@@ -346,10 +361,28 @@ async function main() {
           const curY = await cdp.eval('Math.round(window.scrollY || 0)');
           await smoothScrollTo(cdp, Math.max(0, curY + Number(act.deltaY || 600)), act.durationMs || 850);
         }
+      } else if (act.type === 'eval' && act.js) {
+        await cdp.eval(String(act.js));
+        if (act.waitMs) await sleep(Number(act.waitMs));
       } else if (act.type === 'clickAt' || act.type === 'clickPulse') {
         let vx = Number(act.x ?? act.absX ?? 960);
         let vy = Number(act.y ?? 480);
-        if (act.selector) {
+        if (act.cyNodeId) {
+          const box = await cdp.eval(`(() => {
+            const g = document.getElementById('graph') || document.querySelector('[id*="cy"], [class*="cy"]');
+            const cy = (g && g._cyreg && g._cyreg.cy) || window.cy;
+            if (!cy || !g) return null;
+            const n = cy.getElementById(${JSON.stringify(act.cyNodeId)});
+            if (!n || !n.length) return null;
+            const r = g.getBoundingClientRect();
+            const p = n.renderedPosition();
+            return { x: Math.round(r.left + p.x), y: Math.round(r.top + p.y) };
+          })()`);
+          if (box) {
+            vx = box.x;
+            vy = box.y;
+          }
+        } else if (act.selector) {
           const box = await cdp.eval(`(() => {
             const el = document.querySelector(${JSON.stringify(act.selector)});
             if (!el) return null;
@@ -365,7 +398,7 @@ async function main() {
           vy = Math.max(40, Math.min(1040, act.absY - scrollY));
         }
         await performRealClick(cdp, cursorState, vx, vy);
-        await sleep(act.waitMs || 420);
+        await sleep(act.waitMs || act.pauseMs || 420);
         await cdp.eval(DEEP_SANITIZE_JS);
       } else if (act.type === 'type' && act.selector) {
         const box = await cdp.eval(`(() => {
@@ -417,7 +450,7 @@ async function main() {
         '-i',
         path.join(rampedDir, 'ramped_%05d.jpg'),
         '-vf',
-        'fps=30,scale=1920:1080:flags=lanczos,format=yuv420p',
+        `fps=30,scale=${encW}:${encH}:flags=lanczos,format=yuv420p`,
         '-c:v',
         'libx264',
         '-profile:v',
@@ -446,7 +479,9 @@ async function main() {
     const meta = {
       isolatedBrowser: path.basename(binaryPath),
       url: args.url,
-      out_mp4: outMp4,
+      out_mp4: toRepoRel(outMp4),
+      viewport: `${vpWidth}x${vpHeight}@${dpr}x`,
+      encoded_resolution: `${encW}x${encH}`,
       raw_frames: capturedFiles.length,
       kept_frames: keptIndices.length,
       idle_frames_dropped: idleDropped,

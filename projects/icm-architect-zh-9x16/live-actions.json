@@ -1,0 +1,12 @@
+[
+  {
+    "type": "eval",
+    "js": "(() => { const s = document.getElementById('search'); if (s) s.style.width = '116px'; const d = document.getElementById('detail'); if (d) { d.style.minWidth = '0'; d.style.maxWidth = '40%'; d.style.overflowWrap = 'anywhere'; } const g = document.getElementById('graph'); const cy = g && g._cyreg && g._cyreg.cy; if (cy) { cy.animate = () => cy; const sel = document.getElementById('layout'); if (sel) sel.value = 'circle'; cy.layout({ name: 'circle', animate: false, padding: 78 }).run(); cy.fit(null, 78); } return true; })()",
+    "waitMs": 200
+  },
+  { "type": "clickAt", "cyNodeId": "stages/01_research/CONTEXT", "waitMs": 340 },
+  { "type": "clickAt", "cyNodeId": "stages/02_script/CONTEXT", "waitMs": 340 },
+  { "type": "clickAt", "cyNodeId": "stages/02_script/output/check", "waitMs": 380 },
+  { "type": "clickAt", "cyNodeId": "stages/03_production/CONTEXT", "waitMs": 340 },
+  { "type": "clickAt", "cyNodeId": "CONTEXT", "waitMs": 300 }
+]

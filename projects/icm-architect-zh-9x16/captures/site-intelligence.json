@@ -1,0 +1,200 @@
+{
+  "schema": "launch-video-studio.site-intelligence.v2",
+  "isolatedBrowserBinary": "node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "entryUrl": "https://github.com/RinDig/icm-architect",
+  "pagesCrawledCount": 1,
+  "pagesSummary": [
+    {
+      "role": "home",
+      "url": "https://github.com/RinDig/icm-architect",
+      "title": "GitHub - RinDig/icm-architect: Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one · GitHub",
+      "scrollHeight": 2671,
+      "hydratedSteps": 4,
+      "sanitizedElements": 0,
+      "h1": [
+        "icm-architect"
+      ],
+      "h2Count": 14
+    }
+  ],
+  "brand": {
+    "title": "GitHub - RinDig/icm-architect: Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one · GitHub",
+    "metaDescription": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one - RinDig/icm-architect",
+    "headerLogoSvgSaved": true,
+    "headerLogoImg": "https://github.githubassets.com/assets/platform-025c223913033b6d.webp",
+    "computedStyles": {
+      "htmlBg": "#FFFFFF",
+      "bodyBg": "#FFFFFF",
+      "bodyColor": "#1F2328",
+      "bodyFont": "\"Mona Sans VF\", -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+      "h1Font": "\"Mona Sans VF\", -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+      "h1Color": "#1F2328",
+      "h1Size": "32px",
+      "topBgColors": [
+        [
+          "#F6F8FA",
+          8
+        ],
+        [
+          "#000000",
+          6
+        ],
+        [
+          "#25292E",
+          6
+        ],
+        [
+          "#FFFFFF",
+          5
+        ],
+        [
+          "#818B98",
+          4
+        ],
+        [
+          "#0969DA",
+          2
+        ],
+        [
+          "#0D1117",
+          1
+        ],
+        [
+          "#7C8980",
+          1
+        ],
+        [
+          "#1F883D",
+          1
+        ]
+      ],
+      "topButtonColors": [
+        [
+          "#F6F8FA",
+          6
+        ],
+        [
+          "#0969DA",
+          1
+        ],
+        [
+          "#000000",
+          1
+        ],
+        [
+          "#FFFFFF",
+          1
+        ],
+        [
+          "#1F883D",
+          1
+        ]
+      ]
+    }
+  },
+  "aggregatedFacts": {
+    "allMetricsQuotes": [
+      "[/RinDig/icm-architect] Star8.1k",
+      "[/RinDig/icm-architect] (8.1k)",
+      "[/RinDig/icm-architect] 8.1k stars"
+    ],
+    "pricingSignals": [],
+    "codeExamples": [],
+    "allHeadingsH2": [
+      "Navigation Menu",
+      "Repository navigation",
+      "About",
+      "Latest commit",
+      "History",
+      "Folders and files",
+      "Repository files navigation",
+      "What it does",
+      "Install",
+      "What's inside",
+      "Releases",
+      "Contributors 3 (3)",
+      "Languages",
+      "Footer"
+    ],
+    "allCtas": [
+      "Skip to content",
+      "Sign in",
+      "Products",
+      "Developers",
+      "Businesses",
+      "Resources",
+      "Pricing",
+      "Search /",
+      "Sign up",
+      "Reload",
+      "RinDig",
+      "icm-architect",
+      "Code",
+      "Issues 9 (9)",
+      "Pull requests 13 (13)",
+      "Actions",
+      "Projects",
+      "Security and quality",
+      "Insights",
+      "More items",
+      "Notifications",
+      "Fork735 (735)",
+      "Star8.1k (8.1k)",
+      "Readme",
+      "MIT license"
+    ]
+  },
+  "liveDemoPlan": {
+    "shouldRecordLiveDemo": true,
+    "interactivityScore": 24,
+    "recommendedBrick": "live-demo-stage",
+    "targetUrl": "https://github.com/RinDig/icm-architect",
+    "targetRole": "home",
+    "rationale": "Detected interactive UI controls (score=24) on /RinDig/icm-architect; live recording with idle speed-ramp adds authentic product proof.",
+    "actions": [
+      {
+        "type": "move",
+        "x": 960,
+        "y": 440,
+        "durationMs": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 764,
+        "durationMs": 950
+      },
+      {
+        "type": "wait",
+        "ms": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 1591,
+        "durationMs": 950
+      }
+    ],
+    "actionsFile": "projects/icm-architect-zh-9x16/captures/recommended-live-actions.json"
+  },
+  "capturedFiles": [
+    {
+      "role": "home",
+      "file": "projects/icm-architect-zh-9x16/captures/01-hero.png",
+      "y": 0
+    },
+    {
+      "role": "home",
+      "file": "projects/icm-architect-zh-9x16/captures/02-core-ui.png",
+      "y": 521
+    },
+    {
+      "role": "home",
+      "file": "projects/icm-architect-zh-9x16/captures/03-proof-metrics.png",
+      "y": 1042
+    },
+    {
+      "role": "home",
+      "file": "projects/icm-architect-zh-9x16/captures/04-workflow-or-pricing.png",
+      "y": 1563
+    }
+  ]
+}

@@ -54,6 +54,19 @@
         "bright",
         "120bpm"
       ],
+      "avoid_keywords": [
+        "devtool",
+        "cli",
+        "api",
+        "architect",
+        "architecture",
+        "infra",
+        "security",
+        "terminal",
+        "minimal",
+        "precision",
+        "arxiv"
+      ],
       "file": "assets/bgm-library/desktopdance-disco-bounce-120bpm-t0.mp3",
       "raw_master": "assets/bgm-library/desktopdance-disco-bounce-120bpm-t0.mp3",
       "raw_status": "archived_locally"
@@ -73,6 +86,18 @@
         "pop",
         "bright",
         "124bpm"
+      ],
+      "avoid_keywords": [
+        "devtool",
+        "cli",
+        "api",
+        "architect",
+        "architecture",
+        "infra",
+        "security",
+        "terminal",
+        "minimal",
+        "precision"
       ],
       "file": "assets/bgm-library/chic-lookbook-disco-124bpm.mp3",
       "raw_master": "assets/bgm-library/chic-lookbook-disco-124bpm.mp3",
@@ -110,7 +135,13 @@
         "precision",
         "devtool",
         "api",
+        "cli",
+        "agent",
+        "architect",
+        "architecture",
+        "code",
         "saas",
+        "clean",
         "pulse",
         "130bpm"
       ],

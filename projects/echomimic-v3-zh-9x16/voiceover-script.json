@@ -1,0 +1,44 @@
+{
+  "slug": "echomimic-v3-zh-9x16",
+  "lang": "zh",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice_gender": "male",
+  "tempo": 1.12,
+  "bgm_bpm": 130,
+  "bgm_style": "Clean Minimal Tech Precision Electronic, Instrumental, 130 BPM",
+  "bgm_id": "clean-minimal-tech-130bpm",
+  "scenes": [
+    {
+      "id": "s01_polarity_hook",
+      "text": "做数字人视频最怕模型臃肿，动辄百亿参数吃满显存，口型、手势和唱歌还得拆成好几套工具拼凑。蚂蚁集团最新开源的 EchoMimic 三代，只用十三亿参数就统一了多模态与多任务人体动画。",
+      "caption": "告别百亿参数臃肿拼凑 · 1.3B 单一模型统一多任务人体动画"
+    },
+    {
+      "id": "s02_soup_of_tasks_modals",
+      "text": "它独创多任务与多模态双融合架构，一套权重同时打通文生视频、图生视频、首尾帧控制与全身口型同步。配合耦合解耦交叉注意力，在不同去噪阶段动态分配音频、图像与文本权重。",
+      "caption": "Soup-of-Tasks × Soup-of-Modals · 五类任务与三路模态一统"
+    },
+    {
+      "id": "s03_multiscene_live_gallery",
+      "text": "实测表现全面开花，无论是中英双语自然演讲、真人吉他弹唱，还是三维卡通驱动与手持商品交互，人物眼神、手指拨弦和唇形节奏都能丝滑对齐。",
+      "caption": "中英口播 · 吉他弹唱 · 卡通角色 · 人景交互全场景实测"
+    },
+    {
+      "id": "s04_split_compare_ndpo",
+      "text": "引入负向偏好优化与阶段感知引导后，彻底告别手部崩坏与长视频闪烁。同台对比传统百亿级模型，面部纹理、眼镜细节与双手自然姿态高下立判。",
+      "caption": "NDPO 循环训练抑畸变 · 同台对比重型模型细节完胜"
+    },
+    {
+      "id": "s05_flash_12g_speed",
+      "text": "最新升级的极速版更是把门槛打穿，无需繁琐的人脸位置掩码，最快八步采样直出高清画面。只要十二吉显存就能在消费级显卡流畅运行，原生适配网页界面与节点工作流。",
+      "caption": "Flash 极速版：8 步采样 · 零人脸掩码 · 12G 显存开箱即跑"
+    },
+    {
+      "id": "s06_open_source_cta",
+      "text": "这项成果已入选国际顶会，代码与全套权重遵循开源协议免费开放。现在就去开源仓库与魔搭社区获取模型，开启你的轻量级全能数字人创作。",
+      "caption": "入选 AAAI 2026 · Apache 2.0 开源 · antgroup/echomimic_v3"
+    }
+  ]
+}

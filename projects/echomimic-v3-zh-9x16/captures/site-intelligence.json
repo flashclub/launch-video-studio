@@ -1,0 +1,127 @@
+{
+  "schema": "launch-video-studio.site-intelligence.v2",
+  "isolatedBrowserBinary": "node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "entryUrl": "https://antgroup.github.io/ai/echomimic_v3/?hl=zh-Hans-CN",
+  "pagesCrawledCount": 1,
+  "pagesSummary": [
+    {
+      "role": "home",
+      "url": "https://antgroup.github.io/ai/echomimic_v3/?hl=zh-Hans-CN",
+      "title": "EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation",
+      "scrollHeight": 8906,
+      "hydratedSteps": 15,
+      "sanitizedElements": 0,
+      "h1": [
+        "1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation"
+      ],
+      "h2Count": 5
+    }
+  ],
+  "brand": {
+    "title": "EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation",
+    "metaDescription": "",
+    "headerLogoSvgSaved": false,
+    "headerLogoImg": null,
+    "computedStyles": {
+      "htmlBg": null,
+      "bodyBg": "#FFFFFF",
+      "bodyColor": "#000000",
+      "bodyFont": "Open-Sans, sans-serif",
+      "h1Font": "\"Google Sans\"",
+      "h1Color": "#000000",
+      "h1Size": "35px",
+      "topBgColors": [
+        [
+          "#FFFFFF",
+          7
+        ]
+      ],
+      "topButtonColors": []
+    }
+  },
+  "aggregatedFacts": {
+    "allMetricsQuotes": [
+      "[/ai/echomimic_v3/] EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation. GitHub",
+      "[/ai/echomimic_v3/] 1.3B Parameters are All You Need for Unified",
+      "[/ai/echomimic_v3/] title={EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation},"
+    ],
+    "pricingSignals": [],
+    "codeExamples": [
+      "@article{meng2025echomimicv3,\ntitle={EchoMimicV3: 1.3B Parameters are All You Need for Unified Multi-Modal and Multi-Task Human Animation},\nauthor={Rang Meng, Yan Wang, Weipeng Wu, Ruobing Zheng, Yuming Li, Chenguang Ma},\nyear={2025},\neprint={2507.03905},\narchivePrefix={arXiv},\nprimaryClass={cs.CV}\n}"
+    ],
+    "allHeadingsH2": [
+      "EchoMimic Series",
+      "Abstract",
+      "Gallery",
+      "Comparison",
+      "BibTex"
+    ],
+    "allCtas": [
+      "GitHub",
+      "Rang Meng",
+      "Yan Wang",
+      "Weipeng Wu",
+      "Ruobing Zheng",
+      "Yuming Li",
+      "Chenguang Ma",
+      "[Paper]",
+      "[Github]",
+      "[HuggingFace]",
+      "[ModelScope]",
+      "[WeChat]"
+    ]
+  },
+  "liveDemoPlan": {
+    "shouldRecordLiveDemo": false,
+    "interactivityScore": 18,
+    "recommendedBrick": "stacked-3d-cascade",
+    "targetUrl": "https://antgroup.github.io/ai/echomimic_v3/?hl=zh-Hans-CN",
+    "targetRole": "home",
+    "rationale": "Site is primarily editorial/static copy (score=18); prefer native AE catalog bricks (stacked-3d-cascade / cost-bill-compare) over raw screen-recording.",
+    "actions": [
+      {
+        "type": "move",
+        "x": 960,
+        "y": 440,
+        "durationMs": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 1056,
+        "durationMs": 950
+      },
+      {
+        "type": "wait",
+        "ms": 380
+      },
+      {
+        "type": "smoothScroll",
+        "toY": 2200,
+        "durationMs": 950
+      }
+    ],
+    "actionsFile": "projects/echomimic-v3-zh-9x16/captures/recommended-live-actions.json"
+  },
+  "capturedFiles": [
+    {
+      "role": "home",
+      "file": "projects/echomimic-v3-zh-9x16/captures/01-hero.png",
+      "y": 0
+    },
+    {
+      "role": "home",
+      "file": "projects/echomimic-v3-zh-9x16/captures/02-core-ui.png",
+      "y": 2267
+    },
+    {
+      "role": "home",
+      "file": "projects/echomimic-v3-zh-9x16/captures/03-proof-metrics.png",
+      "y": 4534
+    },
+    {
+      "role": "home",
+      "file": "projects/echomimic-v3-zh-9x16/captures/04-workflow-or-pricing.png",
+      "y": 6801
+    }
+  ]
+}

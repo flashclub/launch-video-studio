@@ -40,6 +40,28 @@ import {
   LC_ZH_WIDTH,
 } from './projects/laughing-code-zh-9x16/tokens';
 
+import {
+  IcmArchitectZhCover9x16,
+  IcmArchitectZhVerticalFilm,
+} from './projects/icm-architect-zh-9x16/IcmArchitectZhVerticalFilm';
+import {
+  ICM_ZH_FPS,
+  ICM_ZH_HEIGHT,
+  ICM_ZH_TOTAL_FRAMES,
+  ICM_ZH_WIDTH,
+} from './projects/icm-architect-zh-9x16/tokens';
+
+import {
+  EchoMimicV3ZhCover9x16,
+  EchoMimicV3ZhVerticalFilm,
+} from './projects/echomimic-v3-zh-9x16/EchoMimicV3ZhVerticalFilm';
+import {
+  EM3_ZH_FPS,
+  EM3_ZH_HEIGHT,
+  EM3_ZH_TOTAL_FRAMES,
+  EM3_ZH_WIDTH,
+} from './projects/echomimic-v3-zh-9x16/tokens';
+
 const TypedCatalogComposer = CatalogComposer as unknown as React.FC<Record<string, unknown>>;
 
 export const RemotionRoot: React.FC = () => {
@@ -123,6 +145,35 @@ export const RemotionRoot: React.FC = () => {
       />
 
       {/* Register new generated launch video compositions below */}
+      <Composition
+        id="IcmArchitectZh9x16"
+        component={IcmArchitectZhVerticalFilm}
+        durationInFrames={ICM_ZH_TOTAL_FRAMES}
+        fps={ICM_ZH_FPS}
+        width={ICM_ZH_WIDTH}
+        height={ICM_ZH_HEIGHT}
+      />
+      <Still
+        id="IcmArchitectZhCover9x16"
+        component={IcmArchitectZhCover9x16}
+        width={ICM_ZH_WIDTH}
+        height={ICM_ZH_HEIGHT}
+      />
+
+      <Composition
+        id="EchoMimicV3Zh9x16"
+        component={EchoMimicV3ZhVerticalFilm}
+        durationInFrames={EM3_ZH_TOTAL_FRAMES}
+        fps={EM3_ZH_FPS}
+        width={EM3_ZH_WIDTH}
+        height={EM3_ZH_HEIGHT}
+      />
+      <Still
+        id="EchoMimicV3ZhCover9x16"
+        component={EchoMimicV3ZhCover9x16}
+        width={EM3_ZH_WIDTH}
+        height={EM3_ZH_HEIGHT}
+      />
     </>
   );
 };

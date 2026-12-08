@@ -1,0 +1,117 @@
+{
+  "slug": "icm-architect-zh-9x16",
+  "provider": "fish",
+  "voice": "5928fe2a0ee04cecad343c0af1089f12",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 1714,
+  "total_duration_sec": 57.133,
+  "bgm_master_path": "assets/bgm-library/clean-minimal-tech-130bpm.mp3",
+  "sfx": {
+    "evolink_silk_whoosh.mp3": "icm-architect-zh-9x16/sfx/evolink_silk_whoosh.mp3",
+    "evolink_tactile_click_bloom.mp3": "icm-architect-zh-9x16/sfx/evolink_tactile_click_bloom.mp3",
+    "evolink_crystalline_resolve.mp3": "icm-architect-zh-9x16/sfx/evolink_crystalline_resolve.mp3",
+    "el_cert_lock_v2.mp3": "icm-architect-zh-9x16/sfx/el_cert_lock_v2.mp3",
+    "el_brand_chime.mp3": "icm-architect-zh-9x16/sfx/el_brand_chime.mp3",
+    "el_whip_whoosh.mp3": "icm-architect-zh-9x16/sfx/el_whip_whoosh.mp3"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "id": "s01_pain_to_hook",
+      "text": "给智能体写复杂编排框架，经常调试半天还动不动塞满五万个词元。开源项目 I C M 架构师换了个思路，直接用文件夹结构来当智能体架构。",
+      "caption": "别再堆编排代码：文件夹本身就是智能体架构",
+      "wav": "icm-architect-zh-9x16/vo/01_s01_pain_to_hook.wav",
+      "vo_duration_sec": 8.501,
+      "f0_stats": {
+        "median_f0": 169.3,
+        "half1_f0": 168.4,
+        "half2_f0": 164.9
+      },
+      "scene_frames": 268,
+      "start_frame": 0,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 2,
+      "id": "s02_five_layer_hierarchy",
+      "text": "它把整个工作区拆成五层清晰目录，入口文件只做路由不塞正文。每一步都有专属契约写明输入输出，把单步上下文稳稳压在八千词元以内。",
+      "caption": "L0–L4 五层上下文隔离 · 单步稳压 < 8,000 Tokens",
+      "wav": "icm-architect-zh-9x16/vo/02_s02_five_layer_hierarchy.wav",
+      "vo_duration_sec": 9.172,
+      "f0_stats": {
+        "median_f0": 176.8,
+        "half1_f0": 183.9,
+        "half2_f0": 173.9
+      },
+      "scene_frames": 288,
+      "start_frame": 268,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 3,
+      "id": "s03_three_primitives_five_forms",
+      "text": "所有复杂工作流都由编号序列、文件架和目录三种原语拼装而成。无论是日常流水线、客户档案库，还是知识图谱和系统审计，一套结构就能直接套用。",
+      "caption": "3 大原语 × 5 种工程形态 · 文件夹一开即懂状态",
+      "wav": "icm-architect-zh-9x16/vo/03_s03_three_primitives_five_forms.wav",
+      "vo_duration_sec": 9.204,
+      "f0_stats": {
+        "median_f0": 173.9,
+        "half1_f0": 177.8,
+        "half2_f0": 165.8
+      },
+      "scene_frames": 289,
+      "start_frame": 556,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 4,
+      "id": "s04_live_viz_and_gates",
+      "text": "每个阶段结束必须过一道检查门禁，发现偏差当场拦住绝不往下放大。自带的校验与图谱脚本零依赖运行，能把整个目录关系画成可点击的交互图。",
+      "caption": "每步自带 Check 门禁 · links.py + viz.py 零依赖可视化",
+      "wav": "icm-architect-zh-9x16/vo/04_s04_live_viz_and_gates.wav",
+      "vo_duration_sec": 8.993,
+      "f0_stats": {
+        "median_f0": 168.4,
+        "half1_f0": 168.4,
+        "half2_f0": 164.9
+      },
+      "scene_frames": 282,
+      "start_frame": 845,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 5,
+      "id": "s05_two_modes_walk_test",
+      "text": "既能从一句话描述里帮你搭建新工作区，也能接管杂乱旧仓库做五类归档和无损迁移。最后用零记忆盲走测试验收，随便换个新智能体打开目录就能直接开工。",
+      "caption": "Build 从零搭建 × Restructure 旧库重构 · 零记忆盲走验收",
+      "wav": "icm-architect-zh-9x16/vo/05_s05_two_modes_walk_test.wav",
+      "vo_duration_sec": 10.017,
+      "f0_stats": {
+        "median_f0": 164.9,
+        "half1_f0": 173.0,
+        "half2_f0": 168.4
+      },
+      "scene_frames": 313,
+      "start_frame": 1127,
+      "vo_offset_frames": 3
+    },
+    {
+      "index": 6,
+      "id": "s06_universal_install_cta",
+      "text": "它遵循开放技能标准，放进通用技能目录，就能在各大主流智能体里无缝复用。现在就去开源仓库获取 I C M 架构师，让你的目录结构自己运转起来。",
+      "caption": "遵循开放 Agent Skills 标准 · github.com/RinDig/icm-architect",
+      "wav": "icm-architect-zh-9x16/vo/06_s06_universal_install_cta.wav",
+      "vo_duration_sec": 8.593,
+      "f0_stats": {
+        "median_f0": 180.8,
+        "half1_f0": 181.8,
+        "half2_f0": 173.9
+      },
+      "scene_frames": 274,
+      "start_frame": 1440,
+      "vo_offset_frames": 3
+    }
+  ]
+}

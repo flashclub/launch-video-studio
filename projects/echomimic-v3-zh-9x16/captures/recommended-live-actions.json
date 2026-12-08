@@ -1,0 +1,22 @@
+[
+  {
+    "type": "move",
+    "x": 960,
+    "y": 440,
+    "durationMs": 380
+  },
+  {
+    "type": "smoothScroll",
+    "toY": 1056,
+    "durationMs": 950
+  },
+  {
+    "type": "wait",
+    "ms": 380
+  },
+  {
+    "type": "smoothScroll",
+    "toY": 2200,
+    "durationMs": 950
+  }
+]

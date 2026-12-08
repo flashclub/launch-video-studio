@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Automated Delivery QA Gate for Launch Video Studio.
+"""Automated 6-Gate Anti-PPT Delivery QA for Launch Video Studio.
 
-Enforces hard engineering checks before any MP4 is delivered:
-1. Stale-hold detector (pixel-diff every 0.25s):
-   - Non-outro static hold > 1.5s -> FAIL (prevents 3-4s sluggish pauses)
-   - Outro trailing static hold > 0.5s -> FAIL (user rule: crisp <=0.5s tail)
-2. Settled 1080p keyframe extractor:
-   - Uses storyboard.json (or evenly spaced fallback) to extract 80% settled 1080p frames
-     plus a 1fps contact sheet for visual alignment QA.
-3. Full-duration BGM continuity & laptop-speaker audibility check:
-   - Computes 200ms RMS loudness envelope across 100% of video duration.
-   - Fails if audio drops to silence (< -48 dBFS) anywhere before (duration - 0.5s)
-     or suffers an abrupt mid-video cliff (> 18 dB drop across 100ms before duration - 0.6s).
-   - Verifies 120Hz-4000Hz (laptop/phone speaker band) carries energy in the final 2s
-     so audio never relies on inaudible 50Hz sub-bass alone.
-4. Storyboard continuity check (when --storyboard is supplied):
-   - Checks adjacent match-cut / push-in shots so scale never jumps backwards.
+Enforces hard motion-design & broadcast engineering checks before any MP4 is delivered:
+1. Active-Stage ROI Kinematics & Stale-Hold Gate (`stale_holds`, 4fps on `y:12%..86%, x:4%..96%`):
+   - Crops out persistent top header chrome & bottom caption progress bars so 5px progress bars
+     or 4px blinking carets NEVER mask a frozen slide.
+   - Non-outro static hold > 1.75s -> FAIL; Outro static tail > 0.5s -> FAIL.
+   - Requires >= 55% Active-Stage Motion Ratio across the timeline (via genuine UI choreography,
+     cursor trajectories, spring cascades, dataflow pulses, odometer rolls, or live viewport clips —
+     NEVER whole-page slow Ken Burns scale drift).
+2. Anti-PPT Polarity & Stage-Fill Variety Gate (`anti_ppt_layout`):
+   - Rejects top-heavy slides that leave >50% of non-outro scenes with a blank dead-air lower third
+     (`y:74%..86%` texture std < 0.038).
+   - Rejects cookie-cutter decks with flat luminance polarity AND uniform wireframe silhouettes.
+3. Settled 1080p keyframe & 1fps contact-sheet extractor (`extract_qa_visuals`).
+4. Full-duration BGM continuity, loudness-cliff & 120Hz–4kHz speaker-band audibility (`audio_continuity`).
+5. Universal Web/Safari/Telegram playback compatibility (`web_playback_compat`: `h264`, `yuv420p`, `+faststart`, 2-byte `esds` AAC-LC).
+6. Deterministic Weapon Router policy compliance (`weapon_policy_compliance`).
 """
 import argparse
 import json
@@ -57,12 +58,14 @@ def probe_video(mp4_path: Path) -> Dict[str, Any]:
 def check_stale_holds(
     mp4_path: Path,
     duration: float,
-    max_non_outro_hold: float = 1.5,
+    max_non_outro_hold: float = 1.75,
     max_outro_hold: float = 0.5,
+    is_portrait: bool = False,
+    min_active_motion_ratio: float = 0.55,
 ) -> Dict[str, Any]:
-    """Sample 4fps (every 0.25s) grayscale 160x90 frames and detect static runs."""
+    """Sample 4fps aspect-matched grayscale frames inside Active Stage ROI and detect static slide holds."""
     fps = 4.0
-    w, h = 160, 90
+    w, h = (96, 170) if is_portrait else (170, 96)
     cmd = [
         FFMPEG, "-hide_banner", "-loglevel", "error",
         "-i", str(mp4_path),
@@ -73,17 +76,28 @@ def check_stale_holds(
     frame_bytes = w * h
     n = len(r.stdout) // frame_bytes
     if n < 2:
-        return {"ok": False, "reason": "Too few frames decoded", "holds": []}
+        return {"ok": False, "reason": "Too few frames decoded", "holds": [], "violations": ["TOO_FEW_FRAMES"]}
 
     frames = np.frombuffer(r.stdout[: n * frame_bytes], dtype=np.uint8).reshape(n, h, w).astype(np.float32)
-    diffs = np.mean(np.abs(np.diff(frames, axis=0)), axis=(1, 2))
+    # Active Stage ROI excludes top persistent chrome (0..12%) and bottom caption/progress bar (86..100%)
+    y0, y1 = int(h * 0.12), int(h * 0.86)
+    x0, x1 = int(w * 0.04), int(w * 0.96)
+    stage_roi = frames[:, y0:y1, x0:x1]
 
-    # Threshold: mean pixel diff < 0.35 (out of 255) indicates virtually static frame
-    static_thresh = 0.35
+    abs_diffs = np.abs(np.diff(stage_roi, axis=0))
+    stage_mean_diffs = np.mean(abs_diffs, axis=(1, 2))
+    # Fraction of active-stage pixels changing by >= 7/255 (~55+ ROI pixels required -> immune to 4px blinking carets)
+    active_pixel_ratios = np.mean(abs_diffs >= 7.0, axis=(1, 2))
+
+    static_mean_thresh = 0.26
+    static_area_thresh = 0.0045
+    is_static_step = (stage_mean_diffs < static_mean_thresh) & (active_pixel_ratios < static_area_thresh)
+    active_motion_ratio = float(np.mean(~is_static_step))
+
     holds: List[Dict[str, Any]] = []
     run_start: Optional[int] = None
-    for i, d in enumerate(diffs):
-        if d < static_thresh:
+    for i, st in enumerate(is_static_step):
+        if bool(st):
             if run_start is None:
                 run_start = i
         else:
@@ -98,10 +112,10 @@ def check_stale_holds(
                     })
                 run_start = None
     if run_start is not None:
-        span_sec = (len(diffs) - run_start) / fps
+        span_sec = (len(is_static_step) - run_start) / fps
         holds.append({
             "start_sec": round(run_start / fps, 2),
-            "end_sec": round(len(diffs) / fps, 2),
+            "end_sec": round(len(is_static_step) / fps, 2),
             "duration_sec": round(span_sec, 2),
             "is_outro_tail": True,
         })
@@ -115,12 +129,57 @@ def check_stale_holds(
                 f"{tag}: {h_item['start_sec']}s-{h_item['end_sec']}s ({h_item['duration_sec']}s > {limit}s limit)"
             )
 
+    if active_motion_ratio < min_active_motion_ratio:
+        violations.append(
+            f"LOW_ACTIVE_STAGE_KINEMATICS: active_stage_motion_ratio={active_motion_ratio:.1%} < {min_active_motion_ratio:.0%} "
+            "(static PPT slide holds detected; add cursor choreography, staggered spring reveals, live dataflow, or odometer motion)"
+        )
+
+    # Anti-PPT Visual Polarity & Stage-Fill Diagnostics on 7 settled timeline anchors
+    n_anchors = min(8, max(4, int(round(duration / 10.0)) + 1))
+    anchor_idx = [min(n - 1, int(n * (i + 0.75) / n_anchors)) for i in range(n_anchors)]
+    settled_rois = stage_roi[anchor_idx] / 255.0
+    scene_lumas = [round(float(np.mean(x)), 3) for x in settled_rois]
+    luma_span = round(max(scene_lumas) - min(scene_lumas), 3) if scene_lumas else 0.0
+    adj_structural_mad = round(float(np.mean(np.abs(np.diff(settled_rois, axis=0)))), 3) if len(settled_rois) >= 2 else 0.0
+
+    # Lower-stage dead-air check (y: 74%..86% right above caption zone, excluding final outro anchor)
+    ly0, ly1 = int(h * 0.74), int(h * 0.86)
+    lx0, lx1 = int(w * 0.08), int(w * 0.92)
+    non_outro_anchors = anchor_idx[:-1] if len(anchor_idx) > 2 else anchor_idx
+    low_stds = [round(float(np.std(frames[idx, ly0:ly1, lx0:lx1] / 255.0)), 3) for idx in non_outro_anchors]
+    dead_air_count = sum(1 for s in low_stds if s < 0.038)
+    dead_air_ratio = dead_air_count / max(1, len(low_stds))
+
+    anti_ppt_violations: List[str] = []
+    if len(low_stds) >= 4 and dead_air_ratio > 0.50:
+        anti_ppt_violations.append(
+            f"PPT_DEAD_AIR_FLOOR_VIOLATION: {dead_air_count}/{len(low_stds)} non-outro scenes leave blank dead-air "
+            f"above the caption bar (lower_stage_stds={low_stds}; fill >=82% of vertical safe zone)"
+        )
+    if len(scene_lumas) >= 4 and luma_span < 0.10 and adj_structural_mad < 0.13:
+        anti_ppt_violations.append(
+            f"PPT_COOKIE_CUTTER_MONOTONY_VIOLATION: stage_luma_span={luma_span} (<0.10) and "
+            f"adjacent_structural_mad={adj_structural_mad} (<0.13) — introduce Chiaroscuro Polarity Inversion "
+            "or Shot-Scale Alternation across acts"
+        )
+
     return {
         "ok": len(violations) == 0,
         "max_non_outro_hold_limit_sec": max_non_outro_hold,
         "max_outro_hold_limit_sec": max_outro_hold,
+        "active_stage_motion_ratio": round(active_motion_ratio, 3),
         "holds_detected": holds,
         "violations": violations,
+        "anti_ppt_layout": {
+            "ok": len(anti_ppt_violations) == 0,
+            "scene_stage_lumas": scene_lumas,
+            "stage_luma_span": luma_span,
+            "adjacent_structural_mad": adj_structural_mad,
+            "non_outro_lower_stage_stds": low_stds,
+            "dead_air_floor_scenes": f"{dead_air_count}/{len(low_stds)}",
+            "violations": anti_ppt_violations,
+        },
     }
 
 
@@ -422,20 +481,30 @@ def main():
     ap.add_argument("--storyboard", type=Path, default=None, help="Optional storyboard.json path")
     ap.add_argument("--plan", type=Path, default=None, help="Optional visual-match-plan.json path (auto-detected by slug)")
     ap.add_argument("--qa-dir", type=Path, default=None, help="Optional output directory for 1fps + 80% settled frames")
-    ap.add_argument("--max-hold", type=float, default=1.5, help="Max non-outro static hold seconds (default 1.5)")
+    ap.add_argument("--max-hold", type=float, default=1.75, help="Max non-outro active-stage static hold seconds (default 1.75)")
     ap.add_argument("--max-outro-hold", type=float, default=0.5, help="Max outro trailing static hold seconds (default 0.5)")
+    ap.add_argument("--min-active-ratio", type=float, default=0.55, help="Min fraction of 0.25s steps with active-stage motion (default 0.55)")
     args = ap.parse_args()
 
     if not args.mp4.exists():
         raise SystemExit(f"MP4 not found: {args.mp4}")
 
     meta = probe_video(args.mp4)
-    holds = check_stale_holds(args.mp4, meta["duration_sec"], args.max_hold, args.max_outro_hold)
+    is_portrait = int(meta.get("height") or 0) > int(meta.get("width") or 0)
+    holds_raw = check_stale_holds(
+        args.mp4,
+        meta["duration_sec"],
+        args.max_hold,
+        args.max_outro_hold,
+        is_portrait=is_portrait,
+        min_active_motion_ratio=args.min_active_ratio,
+    )
+    anti_ppt = holds_raw.pop("anti_ppt_layout")
+    holds = holds_raw
     audio = check_audio_continuity(args.mp4, meta["duration_sec"])
     web_compat = check_web_playback_compat(args.mp4)
     sb = check_storyboard_continuity(args.storyboard) if args.storyboard else {"ok": True, "violations": []}
     weapon_gate = check_weapon_plan_compliance(args.mp4, args.plan)
-    is_portrait = int(meta.get("height") or 0) > int(meta.get("width") or 0)
     visuals = (
         extract_qa_visuals(args.mp4, args.qa_dir, meta["duration_sec"], args.storyboard, is_portrait=is_portrait)
         if args.qa_dir
@@ -444,6 +513,7 @@ def main():
 
     all_violations = [
         *holds["violations"],
+        *anti_ppt["violations"],
         *audio["violations"],
         *web_compat["violations"],
         *sb["violations"],
@@ -454,6 +524,7 @@ def main():
         "passed": len(all_violations) == 0,
         "meta": meta,
         "stale_holds": holds,
+        "anti_ppt_layout": anti_ppt,
         "audio_continuity": audio,
         "web_playback_compat": web_compat,
         "storyboard_continuity": sb,

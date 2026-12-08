@@ -115,27 +115,47 @@ export const PortalZoomOut: React.FC<PortalZoomOutProps> = ({
 export interface PolarityWipeProps {
   /** Start frame of fast polarity snap wipe. */
   startFrame: number;
-  /** End frame of fast polarity snap wipe. */
+  /** Frame when incoming curtain covers 100% of screen. */
   endFrame: number;
-  /** Incoming solid color (default '#000000'). */
+  /**
+   * Optional frame when curtain finishes wiping away to reveal the new polarity scene underneath.
+   * Omit when used at the very end of an outgoing `<Sequence>`; set (e.g. `endFrame + 7`) when used mid-scene!
+   */
+  clearEndFrame?: number;
+  /** Wipe curtain solid color (default '#000000'). */
   color?: string;
 }
 
-/** Hard editorial polarity iris wipe (White -> Black or Black -> White snap). */
-export const PolarityWipe: React.FC<PolarityWipeProps> = ({ startFrame, endFrame, color = '#000000' }) => {
+/** Hard editorial polarity wipe (outgoing end-of-shot cover OR transient mid-shot shutter). */
+export const PolarityWipe: React.FC<PolarityWipeProps> = ({
+  startFrame,
+  endFrame,
+  clearEndFrame,
+  color = '#000000',
+}) => {
   const frame = useCurrentFrame();
   if (frame < startFrame) return null;
+  if (clearEndFrame !== undefined && frame > clearEndFrame) return null;
+
   const topPct = interpolate(frame, [startFrame, endFrame], [100, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const bottomPct =
+    clearEndFrame !== undefined && frame > endFrame
+      ? interpolate(frame, [endFrame, clearEndFrame], [0, 100], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 0;
+
   return (
     <div
       style={{
         position: 'absolute',
         inset: 0,
         background: color,
-        clipPath: `inset(${topPct.toFixed(1)}% 0 0 0)`,
+        clipPath: `inset(${topPct.toFixed(1)}% 0 ${bottomPct.toFixed(1)}% 0)`,
         zIndex: 35,
         pointerEvents: 'none',
       }}

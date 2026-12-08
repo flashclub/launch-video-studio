@@ -104,10 +104,23 @@ def main() -> None:
     subprocess.run(
         [
             npx_bin, "remotion", "render", "remotion/index.ts", args.comp, str(raw_mp4),
-            "--codec=h264", "--crf=18", "--pixel-format=yuv420p",
+            "--codec=h264", "--crf=18", "--pixel-format=yuv420p", "--color-space=bt709",
         ],
         cwd=str(STUDIO_ROOT),
         check=True,
+    )
+
+    # Probe raw pix_fmt; if Remotion emitted full-range `yuvj420p`, normalize to TV-range `yuv420p` for web/Safari/Telegram compat
+    raw_pix_fmt = subprocess.run(
+        [FFPROBE, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt", "-of", "default=noprint_wrappers=1:nokey=1", str(raw_mp4)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    video_enc_args = (
+        ["-c:v", "copy"]
+        if raw_pix_fmt == "yuv420p"
+        else ["-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
     )
 
     bgm_path = resolve_bgm(slug, args.bgm or None)
@@ -122,7 +135,7 @@ def main() -> None:
         f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,"
         f"equalizer=f=3100:t=q:w=1.2:g=-4.5,volume={args.bgm_volume:.2f},"
         f"afade=t=in:st=0:d=0.35,afade=t=out:st={fade_st:.3f}:d=0.44[bgm_pre];"
-        f"[bgm_pre][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=22:release=250[bgm_duck];"
+        f"[bgm_pre][vo_sc]sidechaincompress=threshold=0.025:ratio=3.5:attack=22:release=160[bgm_duck];"
         f"[vo_mix][bgm_duck]amix=inputs=2:normalize=0:duration=first:dropout_transition=0,"
         f"alimiter=limit=0.92:attack=5:release=50[aout]"
     )
@@ -133,7 +146,7 @@ def main() -> None:
             "-i", str(bgm_path),
             "-filter_complex", filter_graph,
             "-map", "0:v", "-map", "[aout]",
-            "-c:v", "copy",
+            *video_enc_args,
             *audio_enc_args,
             "-ar", "48000",
             "-brand", "mp42",
