@@ -45,7 +45,7 @@
 ### 第 1 步：克隆项目
 
 ```bash
-git clone <your-fork-or-repo-url> launch-video-studio
+git clone https://github.com/flashclub/launch-video-studio.git
 cd launch-video-studio
 ```
 

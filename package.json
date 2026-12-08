@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://github.com/flashclub/launch-video-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flashclub/launch-video-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/flashclub/launch-video-studio/issues"
+  },
   "description": "Antigravity-native open-source launch video engine — paste a GitHub repo or product URL, specify orientation & language, and deterministically produce a broadcast-grade Remotion launch film.",
   "scripts": {
     "setup": "bash setup.sh",
